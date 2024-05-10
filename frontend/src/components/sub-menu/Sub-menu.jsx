@@ -14,6 +14,7 @@ const App = ({ basketItems, setBasketItems }) => {
 
   useEffect(() => {
     categoriesApi.getSlider().then((data) => {
+      console.log(data);
       setSlider(
         data.map((el) => {
           return {
@@ -30,7 +31,7 @@ const App = ({ basketItems, setBasketItems }) => {
     });
   }, []);
   const settings = {
-    infinite: true,
+    infinite: usableSlider.length > 3,
     slidesToShow: 3,
     slidesToScroll: 1,
     nextArrow: (
