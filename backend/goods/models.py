@@ -93,7 +93,7 @@ class Goods(models.Model):
     class Meta:
         verbose_name = 'Блюдо'
         verbose_name_plural = 'Блюда'
-        ordering = ['title']
+        ordering = ['-pk']
 
     def __str__(self):
         return f'Блюдо {self.title}'
