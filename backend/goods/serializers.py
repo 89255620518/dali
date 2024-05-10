@@ -14,6 +14,7 @@ class GoodsSerializer(serializers.ModelSerializer):
     images = ImageSerializer(many=True, read_only=True)
     is_favorited = serializers.SerializerMethodField()
     is_in_shopping_cart = serializers.SerializerMethodField()
+    type= serializers.SerializerMethodField()
 
     class Meta:
         model = Goods
@@ -43,6 +44,9 @@ class GoodsSerializer(serializers.ModelSerializer):
 
     def get_is_in_shopping_cart(self, obj):
         return self.in_list(obj, ShoppingCart)
+
+    def get_type(self, obj):
+        return obj.type.name if obj.type else None
 
 
 class ShortGoodsSerializer(serializers.ModelSerializer):
