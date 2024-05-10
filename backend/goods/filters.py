@@ -1,7 +1,7 @@
 from django_filters.rest_framework import (ChoiceFilter, FilterSet,
                                            RangeFilter, filters)
 
-from .models import DishType, Goods, Promotion
+from .models import Goods
 
 
 class GoodsFilter(FilterSet):
