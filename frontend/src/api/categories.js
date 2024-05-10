@@ -1,83 +1,70 @@
 import axios from "axios";
 
+let allGoodsCache = null; // Глобальная переменная для хранения кэша
+
 export const categoriesApi = {
   getAll: async () => {
+    // Проверка кэша
+    if (allGoodsCache) {
+      return allGoodsCache;
+    }
+
     const res = await axios.get("https://dali-khinkali.ru/api/goods/");
-    return await res.data.results;
+    allGoodsCache = res.data.results; // Заполнение кэша
+    return allGoodsCache;
   },
   getBuisnessLunch: async () => {
     const all = await categoriesApi.getAll();
-    const BL = await all.filter((el) => el.type == "business_lunch");
-    return BL;
+    return all.filter((el) => el.type === "Бизнес ланч");
   },
   getSalads: async () => {
     const all = await categoriesApi.getAll();
-    const Salads = await all.filter((el) => el.type == "salads");
-    return Salads;
+    return all.filter((el) => el.type === "Салаты");
   },
   getSnacks: async () => {
     const all = await categoriesApi.getAll();
-    const Snacks = await all.filter((el) => el.type == "snacks");
-    return Snacks;
+    return all.filter((el) => el.type === "Закуски");
   },
   getSoups: async () => {
     const all = await categoriesApi.getAll();
-    const Soups = await all.filter((el) => el.type == "soups");
-    return Soups;
+    return all.filter((el) => el.type === "Супы");
   },
   getGarnish: async () => {
     const all = await categoriesApi.getAll();
-    const Garnish = await all.filter((el) => el.type == "side_dishes");
-    return Garnish;
+    return all.filter((el) => el.type === "Гарниры");
   },
-
   getBekery: async () => {
     const all = await categoriesApi.getAll();
-    const Bekery = await all.filter((el) => el.type == "bakery");
-    return Bekery;
+    return all.filter((el) => el.type === "Выпечка");
   },
-
   getHotDishes: async () => {
     const all = await categoriesApi.getAll();
-    const HotDishes = await all.filter((el) => el.type == "hot_dishes");
-    return HotDishes;
+    return all.filter((el) => el.type === "Горячие блюда");
   },
-
   getDishesOnTheGrill: async () => {
     const all = await categoriesApi.getAll();
-    const DishesOnTheGrill = await all.filter(
-      (el) => el.type == "dishes_grill"
-    );
-    return DishesOnTheGrill;
+    return all.filter((el) => el.type === "Блюда на мангале");
   },
-
   getSauces: async () => {
     const all = await categoriesApi.getAll();
-    const Sauces = await all.filter((el) => el.type == "sauces");
-    return Sauces;
+    return all.filter((el) => el.type === "Соусы");
   },
-
   getBread: async () => {
     const all = await categoriesApi.getAll();
-    const Bread = await all.filter((el) => el.type == "bread");
-    return Bread;
+    return all.filter((el) => el.type === "Хлеб");
   },
-
   getDessert: async () => {
     const all = await categoriesApi.getAll();
-    const Dessert = await all.filter((el) => el.type == "dessert");
-    return Dessert;
+    return all.filter((el) => el.type === "Десерты");
   },
-
   getDrinks: async () => {
     const all = await categoriesApi.getAll();
-    const DR = await all.filter((el) => el.type == "drinks");
-    return DR;
+    return all.filter((el) => el.type === "Напитки");
   },
   getSlider: async () => {
     const res = await axios.get(
       "https://dali-khinkali.ru/api/goods/?promotion=Новинки"
     );
-    return await res.data.results;
+    return res.data.results;
   },
 };
