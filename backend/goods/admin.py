@@ -1,10 +1,20 @@
 from django.contrib import admin
 
-from .models import Goods, Image, Order, Reservation
+from .models import DishType, Goods, Image, Order, Promotion, Reservation
 
 
 class PostImageAdmin(admin.StackedInline):
     model = Image
+
+
+@admin.register(DishType)
+class DishTypeAdmin(admin.ModelAdmin):
+    list_display = ('name',)
+
+
+@admin.register(Promotion)
+class PromotionAdmin(admin.ModelAdmin):
+    list_display = ('name',)
 
 
 @admin.register(Goods)

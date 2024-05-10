@@ -20,24 +20,37 @@ class Image(models.Model):
         return f'Картинка #{self.pk} для блюда {self.goods.title}'
 
 
+class DishType(models.Model):
+    name = models.CharField(
+        max_length=100,
+        verbose_name='Тип блюда'
+    )
+
+    class Meta:
+        verbose_name = 'Тип блюда'
+        verbose_name_plural = 'Типы блюд'
+        ordering = ['name']
+
+    def __str__(self):
+        return self.name
+
+
+class Promotion(models.Model):
+    name = models.CharField(
+        max_length=100,
+        verbose_name='Название акции'
+    )
+
+    class Meta:
+        verbose_name = 'Акция'
+        verbose_name_plural = 'Акции'
+        ordering = ['name']
+
+    def __str__(self):
+        return self.name
+
+
 class Goods(models.Model):
-    DISH_TYPE = (
-        ('hot_dishes', 'Горячие блюда'),
-        ('salads', 'Салаты'),
-        ('side_dishes', 'Гарниры'),
-        ('dessert', 'Десерты'),
-        ('drinks', 'Напитки'),
-        ('sauces', 'Соусы'),
-        ('dishes_grill', 'Блюда на мангале'),
-        ('bread', 'Хлеб'),
-        ('snacks', 'Закуски'),
-        ('soups', 'Супы'),
-        ('bakery', 'Выпечка'),
-        ('business_lunch', 'Бизнес ланч'),
-    )
-    PROMO_GOODS = (
-        ('new_items', 'Новинки'),
-    )
     title = models.CharField(
         max_length=355,
         verbose_name='Название блюда'
@@ -62,19 +75,19 @@ class Goods(models.Model):
         default=1,
         verbose_name='Количество блюда'
     )
-    type = models.CharField(
-        'Тип блюда',
-        max_length=50,
-        choices=DISH_TYPE,
+    type = models.ForeignKey(
+        DishType,
+        on_delete=models.SET_NULL,
+        null=True,
         blank=True,
-        null=True
+        verbose_name='Тип блюда'
     )
-    promotion = models.CharField(
-        'Акция блюда',
-        max_length=50,
-        choices=PROMO_GOODS,
+    promotion = models.ForeignKey(
+        Promotion,
+        on_delete=models.SET_NULL,
+        null=True,
         blank=True,
-        null=True
+        verbose_name='Акция блюда'
     )
 
     class Meta:
