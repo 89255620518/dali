@@ -14,7 +14,7 @@ class GoodsSerializer(serializers.ModelSerializer):
     images = ImageSerializer(many=True, read_only=True)
     is_favorited = serializers.SerializerMethodField()
     is_in_shopping_cart = serializers.SerializerMethodField()
-    type= serializers.SerializerMethodField()
+    type = serializers.SerializerMethodField()
 
     class Meta:
         model = Goods
