@@ -1,5 +1,4 @@
-from django_filters.rest_framework import (ChoiceFilter, FilterSet,
-                                           RangeFilter, filters)
+from django_filters.rest_framework import FilterSet, RangeFilter, filters
 
 from .models import Goods
 
