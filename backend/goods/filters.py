@@ -1,7 +1,6 @@
-from django_filters.rest_framework import (ChoiceFilter, FilterSet,
-                                           RangeFilter, filters)
+from django_filters.rest_framework import ChoiceFilter, FilterSet, RangeFilter, filters
 
-from .models import Goods
+from .models import Goods, DishType, Promotion
 
 
 class GoodsFilter(FilterSet):
@@ -27,12 +26,14 @@ class GoodsFilter(FilterSet):
     )
     price = RangeFilter(field_name='price')
     type = ChoiceFilter(
-        choices=Goods.DISH_TYPE,
-        field_name='type'
+        queryset=DishType.objects.all(),
+        field_name='type',
+        to_field_name='id'
     )
     promotion = ChoiceFilter(
-        choices=Goods.PROMO_GOODS,
-        field_name='promotion'
+        queryset=Promotion.objects.all(),
+        field_name='promotion',
+        to_field_name='id'
     )
     is_favorited = filters.BooleanFilter(method='get_is_favorited')
     is_in_shopping_cart = filters.BooleanFilter(
@@ -42,6 +43,11 @@ class GoodsFilter(FilterSet):
     def get_is_in_shopping_cart(self, queryset, name, value):
         if self.request.user.is_authenticated and value is True:
             return queryset.filter(shopping_cart_goods__user=self.request.user)
+        return queryset
+
+    def get_is_favorited(self, queryset, name, value):
+        if self.request.user.is_authenticated and value is True:
+            return queryset.filter(users_favorites__user=self.request.user)
         return queryset
 
     class Meta:
@@ -58,8 +64,3 @@ class GoodsFilter(FilterSet):
             'is_favorited',
             'is_in_shopping_cart'
         )
-
-    def get_is_favorited(self, queryset, name, value):
-        if self.request.user.is_authenticated and value is True:
-            return queryset.filter(users_favorites__user=self.request.user)
-        return queryset
