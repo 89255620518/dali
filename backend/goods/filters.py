@@ -26,15 +26,13 @@ class GoodsFilter(FilterSet):
         field_name='calories'
     )
     price = RangeFilter(field_name='price')
-    type = ChoiceFilter(
-        queryset=DishType.objects.all(),
-        field_name='type',
-        to_field_name='id'
+    type = filters.CharFilter(
+        lookup_expr='icontains',
+        field_name='type__name'
     )
-    promotion = ChoiceFilter(
-        queryset=Promotion.objects.all(),
-        field_name='promotion',
-        to_field_name='id'
+    promotion = filters.CharFilter(
+        lookup_expr='icontains',
+        field_name='promotion__name'
     )
     is_favorited = filters.BooleanFilter(method='get_is_favorited')
     is_in_shopping_cart = filters.BooleanFilter(

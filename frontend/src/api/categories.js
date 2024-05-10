@@ -76,7 +76,7 @@ export const categoriesApi = {
   },
   getSlider: async () => {
     const res = await axios.get(
-      "https://dali-khinkali.ru/api/goods/?promotion=new_items"
+      "https://dali-khinkali.ru/api/goods/?promotion=Новинки"
     );
     return await res.data.results;
   },
