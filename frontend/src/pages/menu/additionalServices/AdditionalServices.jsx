@@ -13,7 +13,7 @@ export default function AdditionalServices() {
   const services = [
     { name: "Поросенок", price: 3000, id: 1 },
     { name: "Кролик", price: 1500, id: 2 },
-    { name: "Гусь", price: 1500, id: 3 },
+    { name: "Индейка", price: 1500, id: 3 },
     { name: "Утка", price: 1500, id: 4 },
     { name: "Гусь", price: 1500, id: 5 },
   ];

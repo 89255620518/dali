@@ -70,9 +70,11 @@ option {
 }
 
 .backgroundHull img {
-  box-shadow: 70px 0 110px 0px black;
+  box-shadow: 70px 0 110px 0 black;
   margin-top: -110px;
   width: 100%;
+  border-radius: 20px;
+  height: 900px;
 }
 
 .backgroundBodyReserve {

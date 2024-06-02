@@ -35,11 +35,12 @@ export const HeaderKalyan = () => {
           </div>
           <div className={styles.RowKalyanRightNav}>
             <div className={styles.KalyanRightNavPhone}>
-              <img src={PhoneIcon} alt="" />
+              <img src={PhoneIcon} alt=""/>
               <div className={styles.NavRightKalyan}>+7 (968) 091-55-51</div>
+              <div className={styles.NavRightKalyan}>+7 (968) 091-55-52</div>
             </div>
             <div className={styles.KalyanRightNavTime}>
-              <img src={TimeIcon} alt="" />
+            <img src={TimeIcon} alt="" />
               <div>
                 <div className={styles.NavRightKalyan}>ВС-ЧТ: 11:00 - 1:00</div>
                 <div className={styles.NavRightKalyan}>ПТ-СБ: 11:00 - 3:00</div>

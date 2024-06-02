@@ -66,16 +66,17 @@ function Footer() {
               <div className="footer__column-title">Контакты</div>
               <div className="footer__column-workingMode">
                 <div className="footer__column-workingMode-icon contacts-icon">
-                  <AccessTimeIcon fontSize="medium" />
+                  <AccessTimeIcon fontSize="medium"/>
                 </div>
-                Режим работы: <br />
-                ВС-ЧТ C 11:00 до 1:00 <br />
+                Режим работы: <br/>
+                ВС-ЧТ C 11:00 до 1:00 <br/>
                 ПТ-СБ C 11:00 до 3:00
               </div>
               <div className="footer__column-address lato-semibold">
                 <div className="footer__column-address-icon contacts-icon">
-                  <PlaceIcon fontSize="medium" />
-                </div>{" "}
+                  <PlaceIcon fontSize="medium"/>
+                </div>
+                {" "}
                 ул. Ленина, 36А Орехово-Зуево, Московская обл.
               </div>
               <a
@@ -83,9 +84,20 @@ function Footer() {
                 href="tel:+79680915551"
               >
                 <div className="footer__column-phone-icon contacts-icon">
-                  <PhoneEnabledIcon fontSize="medium" />
-                </div>{" "}
+                  <PhoneEnabledIcon fontSize="medium"/>
+                </div>
+                {" "}
                 +7 (968) 091-55-51{" "}
+              </a>
+              <a
+                className="footer__column-phone lato-semibold"
+                href="tel:+79680915551"
+              >
+                <div className="footer__column-phone-icon contacts-icon">
+                  <PhoneEnabledIcon fontSize="medium"/>
+                </div>
+                {" "}
+                +7 (968) 091-55-52{" "}
               </a>
             </div>
             <div className="footer__column-projects">
@@ -94,7 +106,7 @@ function Footer() {
                 <Grid
                   container
                   direction="row"
-                  rowSpacing={{ xs: 5, md: 3 }}
+                  rowSpacing={{xs: 5, md: 3}}
                   spacing={{ xs: 3 }}
                 >
                   {images.map((imageData, index) => (
