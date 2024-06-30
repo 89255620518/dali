@@ -164,7 +164,7 @@ function Header({ Pages, basketItems, setBasketItems }) {
           <img
             src={logo}
             alt="Logo"
-            style={{ width: "100%", margin: "30px 0", padding: "0 15px" }}
+            style={{ width: "386px", margin: "30px 0", padding: "0 15px" }}
           />
         </Box>
       </AppBar>

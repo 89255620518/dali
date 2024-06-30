@@ -57,6 +57,7 @@ function Footer() {
               src={FooterLogo}
               className="footer__logo-image"
               alt="footer-logo"
+              style={{ width: "230px" }}
             />
             <img className="PeyKiperImages" src={PeyKiperr} alt="" />
           </a>
@@ -141,6 +142,7 @@ function Footer() {
               <Link
                 to="/PrivacyPolicy#privacyPolicy"
                 className="footer__copy-center-item__Link"
+                style={{ marginTop: 0 }}
               >
                 Политика конфиденциальности
               </Link>
