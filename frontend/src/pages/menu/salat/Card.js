@@ -31,7 +31,6 @@ const Card = ({ elem, basketItems, setBasketItems }) => {
 
     setAdd(true);
   }
-
   return (
     <div className="CardContainer">
       <div className={styles.cardSalat} key={elem.id}>
