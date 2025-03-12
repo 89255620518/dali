@@ -7,7 +7,37 @@ import BasketButton from "../../../components/basketButton/basketButton";
 
 
 const Card = ({ elem, basketItems, setBasketItems }) => {
+<<<<<<< HEAD
 
+=======
+  const [add, setAdd] = useState(false);
+  const token = localStorage.getItem("token");
+
+  function addToCart() {
+    const token = sessionStorage.getItem("auth_token");
+
+    const res = axios
+      .post(
+        `https://dali-khinkali.ru/api/goods/${Number(elem.id)}/shopping_cart/`,
+        null,
+        {
+          headers: {
+            authorization: `Token ${token}`,
+          },
+        }
+      )
+      .then((data) => {
+        console.log(data);
+        setBasketItems([
+          ...basketItems,
+          { goods: { ...elem, ...elem.all }, count: 1 },
+        ]);
+      })
+      .catch((err) => console.log(err));
+
+    setAdd(true);
+  }
+>>>>>>> 5e8094a802c2cdf3d90c666366f40c3051ac3cb2
   return (
     <div className="CardContainer">
       <div className={styles.cardSalat} key={elem.id}>
