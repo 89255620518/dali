@@ -6,7 +6,6 @@ import { categoriesApi } from "../../../api/categories";
 import Card from "./Card";
 export default function Salat({ basketItems, setBasketItems }) {
   const [usableSalads, setSalads] = useState([]);
-
   useEffect(() => {
     categoriesApi.getSalads().then((data) => {
       setSalads(

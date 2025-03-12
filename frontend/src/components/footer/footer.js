@@ -67,15 +67,15 @@ function Footer() {
               <div className="footer__column-title">Контакты</div>
               <div className="footer__column-workingMode">
                 <div className="footer__column-workingMode-icon contacts-icon">
-                  <AccessTimeIcon fontSize="medium"/>
+                  <AccessTimeIcon fontSize="medium" />
                 </div>
-                Режим работы: <br/>
-                ВС-ЧТ C 11:00 до 1:00 <br/>
+                Режим работы: <br />
+                ВС-ЧТ C 11:00 до 1:00 <br />
                 ПТ-СБ C 11:00 до 3:00
               </div>
               <div className="footer__column-address lato-semibold">
                 <div className="footer__column-address-icon contacts-icon">
-                  <PlaceIcon fontSize="medium"/>
+                  <PlaceIcon fontSize="medium" />
                 </div>
                 {" "}
                 ул. Ленина, 36А Орехово-Зуево, Московская обл.
@@ -85,7 +85,7 @@ function Footer() {
                 href="tel:+79680915551"
               >
                 <div className="footer__column-phone-icon contacts-icon">
-                  <PhoneEnabledIcon fontSize="medium"/>
+                  <PhoneEnabledIcon fontSize="medium" />
                 </div>
                 {" "}
                 +7 (968) 091-55-51{" "}
@@ -95,7 +95,7 @@ function Footer() {
                 href="tel:+79680915551"
               >
                 <div className="footer__column-phone-icon contacts-icon">
-                  <PhoneEnabledIcon fontSize="medium"/>
+                  <PhoneEnabledIcon fontSize="medium" />
                 </div>
                 {" "}
                 +7 (968) 091-55-52{" "}
@@ -107,13 +107,13 @@ function Footer() {
                 <Grid
                   container
                   direction="row"
-                  rowSpacing={{xs: 5, md: 3}}
+                  rowSpacing={{ xs: 5, md: 3 }}
                   spacing={{ xs: 3 }}
                 >
                   {images.map((imageData, index) => (
                     <Grid item xs={6} sm={6} md={4} lg={3} key={index}>
                       <div className="footer__column-projects-item">
-                        <Link to={imageData.link}>
+                        <Link to={imageData.link} target="_blank">
                           <img
                             src={imageData.src}
                             className="footer__column-projects-item-image"
@@ -150,7 +150,7 @@ function Footer() {
                 Не явяляется публичной офертой
               </div>
             </div>
-            
+
           </div>
           <div className="forPay">
             <Link className="footer__copy-center-item__Link" to={"/vozvrat"}>

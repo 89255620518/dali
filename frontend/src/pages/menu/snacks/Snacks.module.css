@@ -5,6 +5,7 @@
   margin-bottom: 70px;
   width: 100%;
   height: auto;
+  padding: 45px;
 }
 
 .containerCardSalats {
@@ -12,9 +13,11 @@
   width: 100%;
   max-width: 1920px;
   border-color: rgb(234, 223, 223);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-around;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: 50px;
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .cardSalat,
@@ -41,27 +44,47 @@
   visibility: visible;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 700px) {
   .containerCardSalats {
+    display: flex;
+    flex-direction: column;
     justify-content: center;
+  }
+
+  .content {
+    padding: 35px;
   }
 }
 
 .cardSalat {
   background: #eaeaea;
-  margin: 40px 20px 150px;
+  width: 100%;
+  min-height: 670px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   transition: all 0.5s;
   cursor: pointer;
+  border: 5px solid rgb(246, 144, 73);
 }
 
-@media (max-width: 921px) {
+@media (max-width: 1050px) {
+  .containerCardSalats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
   .cardSalat {
-    margin: 100px 10px 150px;
+    min-height: 550px;
+  }
+
+  .content {
+    padding: 25px;
   }
 }
 
-@media (max-width: 406px) {
+@media (max-width: 400px) {
   .cardSalat {
-    width: 355px;
+    min-height: 400px;
   }
 }

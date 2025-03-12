@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
@@ -72,8 +72,10 @@ function Header({ Pages, basketItems, setBasketItems }) {
   function handleClickScroll(url) {
     if (typeof url === "string") {
       const element = document.getElementById(url);
+
       if (element) {
         element.scrollIntoView({ behavior: "smooth" });
+        setIsModalOpen(false)
       }
     }
   }
@@ -82,10 +84,18 @@ function Header({ Pages, basketItems, setBasketItems }) {
     setAnchorElNav(null);
   };
 
+
+
   // Modal
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [headerModal, setHeaderModal] = useState(false);
+  useEffect(() => {
+    const modalState = localStorage.getItem("modalOpen");
+    if (modalState === "true") {
+      setIsModalOpen(true);
+    }
+  }, []);
 
   const handleModalClick = (e) => {
     if (e.target === e.currentTarget) {
@@ -95,10 +105,12 @@ function Header({ Pages, basketItems, setBasketItems }) {
 
   const openModal = () => {
     setIsModalOpen(true);
+    localStorage.setItem("modalOpen", "true");
   };
 
   const closeModal = () => {
     setIsModalOpen(false);
+    localStorage.setItem("modalOpen", "false");
   };
 
   // end modal
@@ -158,13 +170,14 @@ function Header({ Pages, basketItems, setBasketItems }) {
           position: "fixed",
           top: "0",
           zIndex: "100",
+          height: "100%",
         }}
       >
-        <Box>
+        <Box className={styles.boxImg}>
           <img
             src={logo}
             alt="Logo"
-            style={{ width: "386px", margin: "30px 0", padding: "0 15px" }}
+            style={{ position: "absolute", width: "100%", height: "100%" }}
           />
         </Box>
       </AppBar>
@@ -255,6 +268,9 @@ function Header({ Pages, basketItems, setBasketItems }) {
                 <HeaderModal
                   Pages={Pages}
                   pages={pages}
+                  closeHeaderModal={setHeaderModal}
+                  basketItems={basketItems}
+                  setBasketItems={setBasketItems}
                   handleCklick={handleCklick}
                   handleClickScroll={handleClickScroll}
                 />

@@ -63,6 +63,7 @@ input::placeholder {
   max-width: 1920px;
   width: 100%;
   margin: 0 auto;
+  /* padding: 0 50px; */
 }
 
 .goodCardAdd {
@@ -134,14 +135,22 @@ body.slick-prev:before,
 }
 
 .CardContainer {
-  height: 100vh;
-  margin: 0 0 120px 0
+  width: 100%;
+  height: 100%;
 }
 
 @media (max-width: 420px) {
   .CardContainer {
     height: 100%;
     margin: 0;
+  }
+
+  .titleCard {
+    font-size: 18px !important;
+  }
+
+  ._container {
+    padding: 0;
   }
 }
 
@@ -220,11 +229,17 @@ body.slick-prev:before,
   text-align: center;
   font-family: "Gilroy";
   font-size: calc(15px + 5 * ((100vw - 320px) / (1920 - 320)));
-
   font-weight: 800;
   padding: 20px 40px;
   line-height: 0%;
   text-decoration: none;
+}
+.btn:hover {
+  background: #000;
+  color: #ffffff;
+}
+.btn:active {
+  cursor: grabbing;
 }
 
 .slick-dots {
@@ -286,6 +301,10 @@ body.slick-prev:before,
   ._container .slick-next {
     right: -37px;
   }
+
+  .reserve__order__button {
+    margin-bottom: 20px;
+  }
 }
 
 /* !===== карточу товара ===== */
@@ -294,20 +313,23 @@ body.slick-prev:before,
 .imgBeverage {
   padding: 10px 0;
   border-radius: 423px;
+  width: 95%;
+  min-height: 400px;
+  position: relative;
 }
 
 .hoverBeverage {
   width: 100%;
-  min-width: 400px;
-  min-height: 400px;
+  position: absolute;
+  height: 100%;
 }
 
 @media (max-width: 405px) {
-  .hoverBeverage {
+  /* .hoverBeverage {
     width: 100%;
     min-width: 355px;
     min-height: 355px;
-  }
+  } */
 }
 
 .image.hoverBeverage:hover {
@@ -320,7 +342,7 @@ body.slick-prev:before,
 
 .reserve__title__subtitle {
   display: flex;
-  flex-wrap: wrap;
+  /* flex-wrap: wrap; */
   align-items: center;
   margin: 0 0 55px 0;
   width: 100%;
@@ -333,9 +355,9 @@ body.slick-prev:before,
 }
 
 /* !Отступ между линиями Дата__и__время */
-.css-4jnixx-MuiStack-root>.MuiTextField-root {
+/* .css-4jnixx-MuiStack-root>.MuiTextField-root {
   margin: 10px 4px 0 0;
-}
+} */
 
 .css-4jnixx-MuiStack-root>.MuiTextField-root {
   padding: 0px !important;
@@ -347,7 +369,8 @@ body.slick-prev:before,
   }
 
   .reserve__subtitle__left {
-    padding: 0 20px 20px 0;
+    padding: 0 !important;
+    min-width: 1px !important;
   }
 }
 
@@ -357,7 +380,7 @@ body.slick-prev:before,
   font-size: calc(18px + 18 * ((100vw - 320px) / (1920 - 320)));
   font-weight: 600;
   padding: 0 60px 5px 0;
-  min-width: 300px;
+  min-width: 420px;
 }
 
 /* ! Банкетный зал */
@@ -374,7 +397,7 @@ body.slick-prev:before,
   font-size: calc(15px + 11 * ((100vw - 320px) / (1920 - 320)));
   font-weight: 600;
   padding: 0 60px 0px 0;
-  min-width: 213px;
+  min-width: 250px;
 }
 
 .css-1rxz5jq-MuiSelect-select-MuiInputBase-input-MuiInput-input.css-1rxz5jq-MuiSelect-select-MuiInputBase-input-MuiInput-input.css-1rxz5jq-MuiSelect-select-MuiInputBase-input-MuiInput-input {
@@ -385,13 +408,13 @@ body.slick-prev:before,
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 0 0 120px 0;
-  padding: 0 0 82px 0;
+  /* margin: 0 0 120px 0;
+  padding: 0 0 82px 0; */
 }
 
 @media (max-width: 414px) {
   .reserve__buttton {
-    margin: 0;
+    margin-bottom: 20px !;
   }
 }
 
@@ -474,9 +497,31 @@ label+.css-v4u5dn-MuiInputBase-root-MuiInput-root {
     display: block;
   }
 
-  .image {
-    width: 355px;
-    height: 355px;
+  .imgBeverage {
+    min-height: 330px;
+  }
+
+  .price {
+    font-size: 14px;
+  }
+
+  .btn {
+    padding: 15px 20px;
+    font-size: 14px;
+  }
+
+  .btns {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px 20px;
+  }
+  .CardContainer {
+    height: auto;
+  }
+
+  ._container {
+    padding: 0;
   }
 }
 
@@ -508,6 +553,44 @@ label+.css-v4u5dn-MuiInputBase-root-MuiInput-root {
     top: -5px;
     font-size: 11px;
   }
+
+  .Kalyan__title {
+    margin: 20px 0;
+  }
+}
+
+@media (min-width: 670px) and (max-width: 850px) {
+  .CardContainer {
+    height: auto;
+  }
+  .cardTitle {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .imgBeverage {
+    min-height: 300px;
+  }
+
+  .btns {
+    padding: 0 10px 25px;
+  }
+
+  .btn {
+    font-size: 15px;
+    padding: 15px 20px;
+  }
+
+  .title,
+  .weight {
+    margin: 0;
+    font-size: 15px;
+    margin: 15px 0;
+  }
+
+  .price {
+    font-size: 15px;
+  }
 }
 
 /* Kalyan */
@@ -516,11 +599,7 @@ label+.css-v4u5dn-MuiInputBase-root-MuiInput-root {
   margin: 70px 0 100px 0;
 }
 
-@media (max-width: 767px) {
-  .Kalyan__title {
-    margin: 20px 0;
-  }
-}
+
 
 /* pages__omar__button */
 .pages__omar__button {
@@ -586,7 +665,11 @@ button.MuiButtonBase-root.MuiIconButton-root.MuiIconButton-edgeEnd.MuiIconButton
 /* Data and time */
 .css-4jnixx-MuiStack-root {
   margin: -20px 0 0 0 !important;
+
 }
+/* .css-4jnixx-MuiStack-root>.MuiTextField-root {
+  min-width: 297px !important;
+} */
 
 
 
@@ -599,6 +682,11 @@ button.MuiButtonBase-root.MuiIconButton-root.MuiIconButton-edgeEnd.MuiIconButton
   .css-19r6kue-MuiContainer-root {
     padding: 0 !important;
   }
+
+  .cardTitle {
+    padding: 15px;
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 899px) {
@@ -606,6 +694,19 @@ button.MuiButtonBase-root.MuiIconButton-root.MuiIconButton-edgeEnd.MuiIconButton
     top: 164px !important;
   }
 }
+
+/* @media (min-width: 600px) and (max-width: 1200px) {
+  .image {
+    width: 100%;
+    height: 100%;
+  }
+  .imgBeverage {
+    min-width: 320px;
+    min-height: 320px;
+  }
+
+
+} */
 
 @media (min-width: 0px) {
   .css-m3oe8z-MuiGrid-root {
@@ -645,7 +746,7 @@ button.MuiButtonBase-root.MuiIconButton-root.MuiIconButton-edgeEnd.MuiIconButton
 
 
 
-@media (max-width: 500px) {
+@media (max-width: 400px) {
   .css-1e6y48t-MuiButtonBase-root-MuiButton-root {
     margin: 230px 0 0 0 !important;
   }
@@ -656,6 +757,22 @@ button.MuiButtonBase-root.MuiIconButton-root.MuiIconButton-edgeEnd.MuiIconButton
 
   .css-hrg7rw-MuiFormControl-root-MuiTextField-root {
     width: 300px !important;
+  }
+
+  .cardTitle {
+    margin: 15px 0 10px;
+  }
+
+  .btn {
+    padding: 15px 20px;
+  }
+  .btns {
+    padding: 15px 10px;
+  }
+
+  .imgBeverage {
+    min-height: 250px;
+    width: 100%;
   }
 }
 

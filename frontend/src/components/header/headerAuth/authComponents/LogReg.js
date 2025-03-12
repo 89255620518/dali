@@ -1,6 +1,7 @@
 import React from "react";
 import Typography from "@mui/material/Typography";
-import InputMask from "react-input-mask";
+import InputAdornment from "@mui/material/InputAdornment";
+// import InputMask from "react-input-mask";
 import Box from "@mui/material/Box";
 import Badge, { BadgeProps } from "@mui/material/Badge";
 import { styled } from "@mui/material/styles";
@@ -53,7 +54,7 @@ const LogReg = ({
       aria-labelledby="modal-modal-title"
       aria-describedby="modal-modal-description"
     >
-      <Box sx={style}>
+      <Box className={styles.boxContainer} sx={style}>
         <Typography
           className="uppercase"
           sx={{ mb: 4 }}
@@ -68,11 +69,16 @@ const LogReg = ({
           style={{
             background: "#fff",
             borderRadius: "50px",
-            paddingLeft: "10px",
+            // paddingLeft: "10px",
           }}
           fullWidth
           placeholder="Почта или Телефон *"
           sx={{ "& fieldset": { border: "none" } }}
+          InputProps={{
+            sx: {
+              borderRadius: "50px", // Здесь вы задаете border-radius
+            },
+          }}
           onChange={(e) => setEmail(e.target.value)}
         />
         {signInError.email && (
@@ -90,12 +96,17 @@ const LogReg = ({
           style={{
             background: "#fff",
             borderRadius: "50px",
-            paddingLeft: "10px",
+            // paddingLeft: "10px",
           }}
           type="password"
           fullWidth
-          placeholder="Пароль"
+          placeholder="Пароль *"
           sx={{ mt: 2, "& fieldset": { border: "none" } }}
+          InputProps={{
+            sx: {
+              borderRadius: "50px", // Здесь вы задаете border-radius
+            },
+          }}
           onChange={(e) => setPassword(e.target.value)}
         />
 
@@ -119,7 +130,7 @@ const LogReg = ({
         >
           <Typography fontSize={"1.2rem"}>Еще нет аккаунта?</Typography>
 
-          <Button size="large" onClick={handleOpenSign}>
+          <Button className={styles.buttonReg} size="large" onClick={handleOpenSign}>
             <Typography className={styles.btn}>Зарегистрируйтесь!</Typography>
           </Button>
         </Grid>
@@ -132,7 +143,7 @@ const LogReg = ({
           ))}
 
         <Grid container justifyContent="center" sx={{ mt: 4 }}>
-          <Button
+          <Button className={styles.buttonAut}
             onClick={handleSignIn}
             style={{
               borderRadius: "30px",
@@ -152,7 +163,7 @@ const LogReg = ({
       aria-labelledby="modal-modal-title"
       aria-describedby="modal-modal-description"
     >
-      <Box sx={style}>
+      <Box className={styles.boxReg} sx={style}>
         <Typography
           align="center"
           sx={{ mb: 4 }}
@@ -165,7 +176,7 @@ const LogReg = ({
         </Typography>
 
         <Box sx={{ width: "100%" }}>
-          <Grid
+          <Grid className={styles.gridReg}
             container
             rowSpacing={1}
             columnSpacing={{ xs: 1, sm: 2, md: 3 }}
@@ -175,12 +186,17 @@ const LogReg = ({
                 style={{
                   background: "#fff",
                   borderRadius: "50px",
-                  paddingLeft: "10px",
+                  // paddingLeft: "10px",
                 }}
                 fullWidth
                 type="email"
-                placeholder="Почта"
+                placeholder="Почта *"
                 sx={{ mt: 2, "& fieldset": { border: "none" } }}
+                InputProps={{
+                  sx: {
+                    borderRadius: "50px", // Здесь вы задаете border-radius
+                  },
+                }}
                 onChange={(e) => setEmail(e.target.value)}
               />
               {signInError.email && (
@@ -209,14 +225,32 @@ const LogReg = ({
                 style={{
                   background: "#fff",
                   borderRadius: "50px",
-                  paddingLeft: "10px",
+                  // paddingLeft: "10px",
                 }}
                 fullWidth
                 placeholder="Телефон *"
                 type="phone"
                 sx={{ mt: 2, "& fieldset": { border: "none" } }}
+                InputProps={{
+                  startAdornment: <InputAdornment className={styles.inputFix} position="start">+7</InputAdornment>,
+                  sx: {
+                    borderRadius: "50px",
+                    // Здесь вы задаете border-radius
+                    paddingLeft: "0",
+                  },
+
+                  inputProps: {
+                    style: {
+                      paddingLeft: "40px",
+                    },
+                  },
+                }}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
+                inputProps={{
+                  pattern: "[0-9]*", // Позволяет вводить только цифры
+                  maxLength: 10, // Ограничение на количество цифр (если необходимо)
+                }}
               />
 
               {signInError.phone && (
@@ -238,11 +272,16 @@ const LogReg = ({
                 style={{
                   background: "#fff",
                   borderRadius: "50px",
-                  paddingLeft: "10px",
+
                 }}
                 fullWidth
                 placeholder="Имя *"
                 sx={{ mt: 2, "& fieldset": { border: "none" } }}
+                InputProps={{
+                  sx: {
+                    borderRadius: "50px", // Здесь вы задаете border-radius
+                  },
+                }}
                 onChange={(e) => setFirstName(e.target.value)}
               />
               {signInError.first_name && (
@@ -264,12 +303,17 @@ const LogReg = ({
                 style={{
                   background: "#fff",
                   borderRadius: "50px",
-                  paddingLeft: "10px",
+
                 }}
                 fullWidth
                 type="text"
-                placeholder="Фамилия"
+                placeholder="Фамилия *"
                 sx={{ mt: 2, "& fieldset": { border: "none" } }}
+                InputProps={{
+                  sx: {
+                    borderRadius: "50px", // Здесь вы задаете border-radius
+                  },
+                }}
                 onChange={(e) => setLastName(e.target.value)}
               />
               {signInError.last_name && (
@@ -291,12 +335,17 @@ const LogReg = ({
                 style={{
                   background: "#fff",
                   borderRadius: "50px",
-                  paddingLeft: "10px",
+                  // paddingLeft: "10px",
                 }}
                 fullWidth
                 type="password"
-                placeholder="Пароль"
+                placeholder="Пароль *"
                 sx={{ mt: 2, "& fieldset": { border: "none" } }}
+                InputProps={{
+                  sx: {
+                    borderRadius: "50px", // Здесь вы задаете border-radius
+                  },
+                }}
                 onChange={(e) => setPassword(e.target.value)}
               />
               {signInError.password && (
@@ -318,12 +367,17 @@ const LogReg = ({
                 style={{
                   background: "#fff",
                   borderRadius: "50px",
-                  paddingLeft: "10px",
+                  // paddingLeft: "10px",
                 }}
                 fullWidth
                 type="password"
-                placeholder="Повторить пароль"
+                placeholder="Повторить пароль *"
                 sx={{ mt: 2, "& fieldset": { border: "none" } }}
+                InputProps={{
+                  sx: {
+                    borderRadius: "50px", // Здесь вы задаете border-radius
+                  },
+                }}
                 onChange={(e) => setRePassword(e.target.value)}
               />
               {signInError.re_password && (
@@ -350,14 +404,14 @@ const LogReg = ({
           >
             <Typography fontSize={"1.2rem"}>Есть аккаунт?</Typography>
 
-            <Button size="large" onClick={handleOpen}>
+            <Button className={styles.buttonReg} size="large" onClick={handleOpen}>
               <Typography className={styles.btn}>Войдите!</Typography>
             </Button>
           </Grid>
 
           {/* //!зарегистрироваться!*/}
           <Grid container justifyContent="center" sx={{ mt: 4 }}>
-            <Button
+            <Button className={styles.buttonAut}
               style={{
                 borderRadius: "30px",
                 padding: "1rem 2.5rem",

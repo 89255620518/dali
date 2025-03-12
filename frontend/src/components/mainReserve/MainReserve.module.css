@@ -23,15 +23,25 @@
 .backgroundBodyReserve {
   background: #f69049;
   height: 100%;
-  padding-top: 85px;
-  margin: -104px 0 0 0;
+  padding: 100px;
 }
 
 .ContainerCenter {
-  display: flex;
+  display: flex !important;
+  flex-direction: column;
   justify-content: start;
   align-items: center;
+    /* border-radius: 30px;
+    width: 60%; */
 }
+/* .container__reserve {
+  display: flex !important;
+  flex-direction: column;
+    box-shadow: 10px 10px 15px 5px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    border-radius: 30px;
+  align-items: center;
+} */
 
 @media (max-width: 1176px) {
   .ContainerCenter {
@@ -115,6 +125,7 @@ select:after {
   flex-direction: column;
   margin: 0 45px 0 0;
   /* min-width: 300px !important; */
+  width: 100%;
 }
 
 
@@ -127,11 +138,19 @@ select:after {
     width: 100%;
   }
 
-
+  .ContainerCenter {
+    align-items: stretch;
+  }
 
   .ReserveOption {
-    min-width: 300px;
-    width: 50%;
+    width: 100%;
+  }
+
+  .backgroundBodyReserve {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 
@@ -154,6 +173,9 @@ TextField {
 .deliver__pages__title {
   margin: 30px 0 0 0;
 }
+.css-1ed1o9w-MuiList-root-MuiMultiSectionDigitalClockSection-root {
+  width: 100%;
+}
 
 .css-1c2i806-MuiFormLabel-root-MuiInputLabel-root.Mui-error {
   color: white !important;
@@ -161,4 +183,9 @@ TextField {
 
 label+.css-v4u5dn-MuiInputBase-root-MuiInput-root {
   padding: 10px 0 0 0 !important;
+}
+
+.no-scroll {
+  overflow: hidden !important;
+  height: 100%;
 }

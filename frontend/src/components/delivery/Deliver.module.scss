@@ -62,7 +62,7 @@
   background: #f69049;
   padding: 10px;
   border-radius: 10px;
-  margin: 40px 0 0 0 ;
+  margin: 40px 0 0 0;
 }
 
 .DeliveryCard p {
@@ -129,66 +129,91 @@
     align-items: flex-start;
   }
 }
+
 .DeliveryCard {
-    display: flex;
-    flex-direction: column;
-    gap: 50px;
-    max-width: 407px;
-    padding-top: 20px;
-    height: 530px;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  max-width: 407px;
+  padding-top: 20px;
+  height: 530px;
+  align-items: center;
 }
 
 .title {
-    font-family: "Poppins";
-    font-style: normal;
-    font-weight: 600;
-    font-size: 40px;
-    line-height: 104.5%;
-    color: #ffffff;
-    text-align: left;
-    margin: 0;
-    margin-bottom: 20px;
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 104.5%;
+  color: #ffffff;
+  text-align: left;
+  margin: 0;
 }
 
 .info_text {
-    font-family: "Poppins";
-    font-style: normal;
-    font-weight: 400;
-    font-size: 25px;
-    line-height: 180%;
-    color: #ffffff;
-    margin: 0;
-    margin-top: 20px;
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 25px;
+  line-height: 180%;
+  color: #ffffff;
+  margin: 0;
 }
 
 @media screen and (max-width: 1400px) {
-    .DeliveryCard {
-      justify-content: start;
-      align-items: center;
-      flex-direction: column;
-      max-width: 600px;
-      
-    }
+  .DeliveryCard {
+    justify-content: start;
+    align-items: center;
+    flex-direction: column;
+    max-width: 600px;
+
+  }
 }
 
 @media screen and (max-width: 776px) {
-    .DeliveryCard {
-        flex-direction: column;
-        width: 500px;
-    }
-    .dir{
-      flex-direction: column;
-        max-width: 600px;
-        margin-top: 20px;
-    }
+  .DeliveryCard {
+    flex-direction: column;
+    width: 500px;
+  }
+
+  .dir {
+    flex-direction: column;
+    margin-top: 20px;
+  }
 }
+
+@media (min-width: 600px) and (max-width: 1050px) {
+  .gridImg {
+    min-height: 800px !important;
+
+    img {
+      width: 78% !important;
+    }
+  }
+}
+
+.gridImg {
+  width: 100%;
+  position: relative;
+  min-height: 500px;
+  top: 50px;
+}
+
 @media screen and (max-width: 576px) {
-    .DeliveryCard {
-        flex-direction: column;
-        max-width: 330px;
-    }
+  .DeliveryCard {
+    flex-direction: column;
+    width: 90%;
+  }
+
+  .gridImg {
+    position: relative;
+    width: 95%;
+    min-height: 450px;
+    top: 28px;
+  }
 }
+
 .dir {
   display: flex;
   justify-content: center;

@@ -32,16 +32,16 @@ export default function Businesslunch({ basketItems, setBasketItems }) {
       <div
         className={styles.containerBackground}
         style={{
-          background: `center no-repeat url(${TimeBackgroundLunch}) #51413a`,
+          background: `no-repeat url(${TimeBackgroundLunch})`,
           width: "100%",
-          height: "100vh",
+          height: "100%",
           backgroundSize: "cover",
         }}
       >
         <div className={styles.ContainerLunchTitle}>
           <div className={styles.LunchTime}>
             Ежедневно
-            <br />с 12:00 до 16:00
+            <br />с 11:30 до 16:00
           </div>
         </div>
       </div>
