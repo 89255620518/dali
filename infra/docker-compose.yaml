@@ -19,7 +19,7 @@ services:
       - "8000:8000"
     volumes:
       - static_value:/app/backend_static/
-      - media_value:/app/backend_media/
+      - media_value:/app/media/
 
   nginx:
     image: nginx:1.21.3-alpine
