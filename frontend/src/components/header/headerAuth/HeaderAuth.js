@@ -36,9 +36,10 @@ const style = {
   left: "50%",
   transform: "translate(-50%, -50%)",
   minWidth: 400,
-  bgcolor: "#242424",
+  backdropFilter: "blur(14px)",
+  boxShadow: "2px 2px 3px 6px #F69049",
   borderRadius: "50px",
-  boxShadow: 24,
+  // boxShadow: 24,
   color: "#fff",
   p: "80px 70px",
 };
@@ -52,7 +53,8 @@ const styleSuccess = {
   bgcolor: "rgba(36, 36, 36, 0.7)",
   borderRadius: "50px",
   border: "none",
-  boxShadow: 24,
+  boxShadow: "2px 2px 3px 6px #F69049",
+  // boxShadow: 24,
   color: "#fff",
   p: "80px 70px",
 };
@@ -72,7 +74,7 @@ const HeaderAuth = () => {
     sessionStorage["auth_token"]
       ? sessionStorage.getItem("auth_token")
       : // .slice(1, sessionStorage.getItem("auth_token").length - 1)
-        null
+      null
   );
 
   const [email, setEmail] = useState("");
@@ -150,8 +152,9 @@ const HeaderAuth = () => {
   };
 
   const handleSignUp = async () => {
+    const fixedCountryCode = "+7";
     let userData = {
-      phone,
+      phone: `${fixedCountryCode}${phone}`,
       first_name,
       last_name,
       email,
@@ -165,6 +168,14 @@ const HeaderAuth = () => {
       setSignInError([]);
       console.log(response.data.auth_token, "00000000");
       handleCloseSign();
+
+      setUserInfo({
+        phone: userData.phone,
+        first_name: userData.first_name,
+        last_name: userData.last_name,
+        id: response.data.id, // Предполагается, что ID пользователя возвращается с сервера
+        email: userData.email,
+      });
 
       setSuccess(true);
       setTimeout(() => {
@@ -204,7 +215,7 @@ const HeaderAuth = () => {
         .then(() => {
           !userInfo.first_name && setUseEffectStopper((prev) => prev + 1);
         });
-    return () => {};
+    return () => { };
   }, [token, useEffectStopper]);
 
   return (

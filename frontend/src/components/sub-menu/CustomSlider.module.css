@@ -48,7 +48,9 @@
   border-radius: 410px;
   background: lightgray -161.911px -45.981px / 184.121% 122.897% no-repeat,
     lightgray 0% 0% / 15.0634765625px 15.0634765625px repeat;
-  width: 400px;
+  width: 96% !important;
+  margin: 0px auto;
+  padding-top: 20px;
   height: 411px;
 }
 

@@ -14,9 +14,53 @@ import { banquetHullApi } from "../../api/banquetApi";
 const MainReserve = () => {
   const [successCard, setSuccessCard] = useState(false);
   //! предупреждение для поля если она не зопльнено
-  const [validationMessage, setValidationMessage] = useState("");
+  const [validationMessage, setValidationMessage] = useState({
+    name: "",
+    phone: "",
+    date: "",
+    time: "",
+    guestsCount: ""
+  });
   //! Молальное окно прошло успешно
   const [sucessCardReserveTable, setSucessCardReserveTable] = useState(false);
+  // const [errors, setErrors] = useState({});
+
+  // const handlerReserveTable = () => {
+  //   let errorMessages = {};
+  //   if (!name.trim()) {
+  //     errorMessages = { ...errorMessages, name: "обязательное поле" };
+  //   }
+  //   if (!phone.trim()) {
+  //     errorMessages = { ...errorMessages, phone: "обязательное поле" };
+  //   }
+  //   if (!date) {
+  //     errorMessages = { ...errorMessages, date: "обязательное поле" };
+  //   }
+  //   if (!time) {
+  //     errorMessages = {
+  //       ...errorMessages,
+  //       time: "Некоректное время: Заведение работает с 11:00 до 3:00",
+  //     };
+  //   }
+
+  //   if (Number(guestsCount) <= 0 || Number(guestsCount) > maxGuests) {
+  //     errorMessages = {
+  //       ...errorMessages,
+  //       guestsCount: `Введите корректное число гостей (не более ${maxGuests})`,
+  //     };
+  //   }
+
+  //   if (Object.keys(errorMessages).length > 0) {
+  //     setErrors(errorMessages);
+  //     return;
+  //   }
+
+  //   setSucessCardReserveTable(true);
+  //   setTimeout(() => {
+  //     setSucessCardReserveTable(false);
+  //     setErrors({});
+  //   }, 4000);
+  // };
 
   //! ///////////////////////////////////
 
@@ -56,39 +100,63 @@ const MainReserve = () => {
   };
 
   const BanquetHallPreOrder = (e) => {
-    if (false) {
-      setValidationMessage("Это обязательное поле");
-
-      return;
-    } else {
-      // BanquetHallPreOrder(true);
-
-      const token = localStorage.getItem("token");
-      const data = {
-        date: date,
-        count_people: guestsCountArr,
-        event: "Событие",
-        hall: "Зал",
-        first_name: name,
-        email_user: "---",
-        phone: phone,
-        additional_services: optional,
-      };
-      banquetHullApi(token, data)
-        .then((data) => {
-          setSuccessCard(true);
-          setSucessCardReserveTable(true);
-        })
-        .then(() => {
-          setTimeout(() => {
-            setSucessCardReserveTable(false);
-            setValidationMessage(false);
-            // window.location.reload();
-          }, 2500);
-        })
-        .catch((err) => alert(err));
+    e.preventDefault();
+    let errors = { name: "", phone: "", date: "", time: "", guestsCount: "" };
+    if (!name.trim()) {
+      errors.name = "Имя - обязательное поле.";
     }
-  };
+    if (!phone.trim()) {
+      errors.phone = "Телефон - обязательное поле.";
+    }
+    if (!date) {
+      errors.date = "Дата - обязательное поле.";
+    }
+    if (!time) {
+      errors.time = "Некорректное время: Заведение работает с 11:00 до 3:00.";
+    }
+
+    if (!guestsCount) {
+      errors.guestsCount = "Количество гостей - обязательное поле.";
+    }
+
+    if (Object.values(errors).some(error => error !== "")) {
+      setValidationMessage(errors);
+      return;
+    }
+
+    const token = localStorage.getItem("token");
+    const data = {
+      date: date,
+      count_people: guestsCount,
+      event: "Событие",
+      hall: "Зал",
+      first_name: name,
+      email_user: "---",
+      phone: phone,
+      additional_services: optional,
+    };
+    banquetHullApi(token, data)
+      .then((data) => {
+        setSuccessCard(true);
+        setSucessCardReserveTable(true);
+      })
+      .then(() => {
+        setTimeout(() => {
+          setSucessCardReserveTable(false);
+          setValidationMessage({
+            name: "",
+            phone: "",
+            date: "",
+            time: "",
+            guestsCount: ""
+          });
+          // window.location.reload();
+        }, 3000);
+      })
+      .catch((err) => alert(err));
+
+  }
+
   const guestsCountArr = [
     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
     22, 23, 24, 25, 26, 27, 28, 29, 30,
@@ -96,12 +164,12 @@ const MainReserve = () => {
 
   return (
     <>
-      <div>
+      <div id="hall">
         <div className={styles.backgroundBodyReserve}>
           <h3 className="title__pages_all">Банкетный зал</h3>
-          <Container>
-            <div className={styles.RowHull}>
-              <div className="container__reserve">
+          <Container className={styles.containerHall}>
+            <div className={styles.rowHull}>
+              <div className={`container__reserve ${styles.containerReserve}`}>
                 {/* Дата__и__время */}
                 <div className="reserve__title__subtitle">
                   <div className="reserve__subtitle__left__hull">
@@ -124,13 +192,13 @@ const MainReserve = () => {
                                 "calc(15px + 11 * ((100vw - 320px) / (1920 - 320)));",
                               fontFamily: "Lato",
                               marginLeft: "6px",
+                              top: "-16px",
                             },
                           }}
                           label="Выбрать дату"
                           variant="standard"
                           onChange={handler.date}
                         />
-
                         <TimePicker
                           // !Убрать border у data and time
                           slotProps={{ textField: { variant: "standard" } }}
@@ -144,6 +212,7 @@ const MainReserve = () => {
                                 "calc(15px + 11 * ((100vw - 320px) / (1920 - 320)));",
                               fontFamily: "Lato",
                               marginLeft: "6px",
+                              top: "-16px",
                             },
                           }}
                           label="Выбрать время"
@@ -152,9 +221,13 @@ const MainReserve = () => {
                         />
                       </DemoContainer>
                     </LocalizationProvider>
-                    {validationMessage && (
-                      <div style={{ color: "red" }}>{validationMessage}</div>
+                    {validationMessage.date && (
+                      <div style={{ color: "red" }}>{validationMessage.date}</div>
                     )}
+                    {validationMessage.time && (
+                      <div style={{ color: "red" }}>{validationMessage.time}</div>
+                    )}
+
                   </div>
                 </div>
 
@@ -180,8 +253,8 @@ const MainReserve = () => {
                       variant="standard"
                       onChange={handler.name}
                     />
-                    {validationMessage && (
-                      <div style={{ color: "red" }}>{validationMessage}</div>
+                    {validationMessage.name && (
+                      <div style={{ color: "red" }}>{validationMessage.name}</div>
                     )}
                   </div>
                 </div>
@@ -208,13 +281,13 @@ const MainReserve = () => {
                       variant="standard"
                       onChange={handler.phone}
                     />
-                    {validationMessage && (
-                      <div style={{ color: "red" }}>{validationMessage}</div>
+                    {validationMessage.phone && (
+                      <div style={{ color: "red" }}>{validationMessage.phone}</div>
                     )}
                   </div>
                 </div>
 
-                {/* Число гостей   */}
+                {/* Чисо гостей   */}
                 <div className="reserve__title__subtitle">
                   <div className={styles.SelectReserveSelectRow}>
                     <div className="reserve__subtitle__left__hull">
@@ -234,8 +307,8 @@ const MainReserve = () => {
                           return <option value={el}>{`${el}`}</option>;
                         })}
                       </select>
-                      {validationMessage && (
-                        <div style={{ color: "red" }}>{validationMessage}</div>
+                      {validationMessage.guestsCount && (
+                        <div style={{ color: "red" }}>{validationMessage.guestsCount}</div>
                       )}
                     </div>
                   </div>
@@ -292,8 +365,8 @@ const MainReserve = () => {
               </div>
             </div>
           </Container>
-        </div>
-      </div>
+        </div >
+      </div >
     </>
   );
 };

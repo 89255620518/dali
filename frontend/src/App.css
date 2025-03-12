@@ -3,6 +3,10 @@
   min-height: 100vh;
   /*background: linear-gradient(0deg, rgba(0, 0, 0, 0.50) 0%, rgba(0, 0, 0, 0.50) 100%), url('./assets/images/background.png'), lightgray 50% / cover no-repeat;*/
 }
+.no-scroll {
+  overflow: hidden !important;
+  height: 100%;
+}
 
 
 .uppercase{

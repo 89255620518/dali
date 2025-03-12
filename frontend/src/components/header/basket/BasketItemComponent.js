@@ -5,25 +5,12 @@ import styles from "../Header.module.css";
 const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
   const [productCounts, setProductCounts] = useState(product.count);
   const token = sessionStorage.getItem("auth_token");
-  const increaseCount = (productId) => {
-    setProductCounts((prevCounts) => ({
-      ...prevCounts,
-      [productId]: (prevCounts[productId] || 0) + 1,
-    }));
-  };
 
-  const decreaseCount = (productId) => {
-    if (productCounts[productId] > 1) {
-      setProductCounts((prevCounts) => ({
-        ...prevCounts,
-        [productId]: prevCounts[productId] - 1,
-      }));
-    }
-  };
+  console.log(token, 'basket')
 
   useEffect(() => {
     console.log(product, basketItems, setBasketItems);
-  }, []);
+  }, [basketItems, product, setBasketItems]);
 
   const [deleted, setDeleted] = useState(false);
 
@@ -35,19 +22,19 @@ const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
           // setDeleted(true)
         })
         .then(() => {
-          setBasketItems(basketItems.filter((item) => item != product));
+          setBasketItems(basketItems.filter((item) => item !== product));
         });
     },
     increase: () => {
       // API
       basketApi
-        .countPatch(product.goods.id, token, productCounts + 1)
+        .countPatch(product.goods.id, token, product.count + 1)
         .then((data) => {
           setProductCounts((prev) => Number(prev) + 1);
         })
         .then(() => {
           const newBasket = basketItems.map((el) => {
-            if (el.goods.id == product.goods.id) {
+            if (el.goods.id === product.goods.id) {
               return { ...el, count: el.count + 1 };
             } else {
               return { ...el };
@@ -58,18 +45,20 @@ const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
         })
         .catch((err) => console.log(err));
     },
+
+
     decrease: () => {
       // productCounts > 1;
 
-      if (productCounts > 1) {
+      if (product.count > 1) {
         basketApi
-          .countPatch(product.goods.id, token, productCounts - 1)
+          .countPatch(product.goods.id, token, product.count - 1)
           .then((data) => {
             setProductCounts((prev) => Number(prev) - 1);
           })
           .then(() => {
             const newBasket = basketItems.map((el) => {
-              if (el.goods.id == product.goods.id) {
+              if (el.goods.id === product.goods.id) {
                 return { ...el, count: el.count - 1 };
               } else {
                 return { ...el };
@@ -83,15 +72,16 @@ const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
         handler.delete();
       }
     },
-  };
-  const [img, setImg] = useState(product.goods.images[0].images);
-  useEffect(() => {
-    if (!product.goods.images[0].images.split("://").includes("http")) {
-      setImg(`https://dali-khinkali.ru${product.goods.images[0].images}`);
+  }
 
-      console.log(img, "image");
-    }
-  }, [img]);
+  //const [img, setImg] = useState(product.goods.images[0].images);
+  //useEffect(() => {
+  // if (!product.goods.images[0].images.split("://").includes("http")) {
+  //   setImg(`https://dali-khinkali.ru${product.goods.images[0].images}`);
+
+  //  console.log(img, "image");
+  //}
+  //}, [img, product.goods.images]);
 
   return (
     <>
@@ -99,7 +89,7 @@ const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
         <div key={product.goods.id}>
           <div className={styles.productTitlePriceRow}>
             <div className={styles.imgBasket}>
-              <img src={`${img}`} alt="" />
+              {/*<img src={`${img}`} alt="" />*/}
               <div className={styles.titlePrice}>
                 <p className={styles.price}>{product.goods.price} руб.</p>
                 <div className={styles.cardTitle}>{product.goods.title}</div>
@@ -109,7 +99,7 @@ const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
               <button className={styles.decrease} onClick={handler.decrease}>
                 -
               </button>
-              <span className={styles.countBasket}>{productCounts}</span>
+              <span className={styles.countBasket}>{product.count}</span>
               <button className={styles.increase} onClick={handler.increase}>
                 +
               </button>
@@ -127,9 +117,13 @@ const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
         </div>
       ) : (
         ""
-      )}
+      )
+      }
+
     </>
-  );
-};
+  )
+}
+
+
 
 export default BasketItemComponent;

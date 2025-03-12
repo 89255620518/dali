@@ -380,7 +380,7 @@ export const KalyanReserve = () => {
                       type="number"
                       placeholder="Число гостей"
                       required
-                      max={placeLimit == "Зал" ? 26 : 50}
+                      max={placeLimit === "Зал" ? 26 : 50}
                     />
 
                     {errors.guestsCount && (
@@ -411,11 +411,11 @@ export const KalyanReserve = () => {
                     placeholder="По желанию"
                     color="black"
                     variant="standard"
-                    value={name}
-                    onChange={handler.name}
+                    value={optional}
+                    onChange={handler.optional}
                   />
-                  {errors.name && (
-                    <div style={{ color: "red" }}>{errors.name}</div>
+                  {errors.optional && (
+                    <div style={{ color: "red" }}>{errors.optional}</div>
                   )}
                 </div>
               </div>

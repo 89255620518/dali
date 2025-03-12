@@ -30,6 +30,11 @@ const App = ({ basketItems, setBasketItems }) => {
       );
     });
   }, []);
+  
+  // useEffect(() => {
+  //   // Вместо получения данных из API используйте импортированный массив Images
+  //   setSlider(Images);
+  // }, []);
   const settings = {
     infinite: usableSlider.length > 3,
     slidesToShow: 3,

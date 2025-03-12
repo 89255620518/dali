@@ -71,14 +71,13 @@ const MainReserve = () => {
   };
 
   const [date, setDate] = useState("");
-  const [time, setTime] = useState("");
+  const [time, setTime] = useState(null);
   const [guestsCount, setGuestsCount] = useState(0);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [optional, setOptional] = useState("");
   const [place, setPlace] = useState("");
   const [placeLimit, setPlaceLimit] = useState("");
-
   const [hall, setHall] = useState("");
 
   const handler = {
@@ -97,11 +96,17 @@ const MainReserve = () => {
         const elevenAM = dayjs().hour(11).minute(0);
         const threeAM = dayjs().hour(3).minute(0);
 
-        if (time.isBefore(elevenAM) && time.isAfter(threeAM)) {
-          alert("Некоректное время: Заведение работает с 11:00 до 3:00");
+        if (time.isAfter(threeAM) && time.isBefore(elevenAM)) {
+          alert("Некорректное время: Заведение работает с 11:00 до 3:00");
+          setTime(null); // Сбрасываем значение
+
         } else {
-          setTime(`${timeValue["$d"]}`.slice(15, 34));
+          const formattedTime = time.format('HH:mm');
+          // setTime(timeValue["$d"]);// Сохраняем корректное время
+          setTime(formattedTime);
         }
+      } else {
+        setTime(null); // Если timeValue не валидно, сбрасываем значение
       }
     },
 
@@ -112,6 +117,7 @@ const MainReserve = () => {
       } else {
       }
     },
+
 
     guestsCount: (e) => {
       const enteredGuestsCount = Number(e.target.value);
@@ -128,6 +134,11 @@ const MainReserve = () => {
         setGuestsCount(enteredGuestsCount);
       }
     },
+    closeModal: () => {
+      setIsModalOpen(false);
+      // Set showTableNumber based on the current place
+      setShowTableNumber(place === "Зал" || place === "Веранда");
+    },
 
     place: (e) => {
       const selectedOption = e.target.value;
@@ -140,6 +151,9 @@ const MainReserve = () => {
       setShowTableNumber(
         e.target.value === "Зал" || e.target.value === "Веранда"
       );
+      if (e.target.value === closeModal) {
+        return;
+      }
 
       if (e.target.value === "Зал") {
         setHall("hall");
@@ -151,6 +165,11 @@ const MainReserve = () => {
       } else {
         setIsModalOpen(false);
       }
+    },
+    closeModal: () => {
+      // Сбросить выбор места при закрытии модального окна
+      setShowTableNumber() // Или setPlace("Выбрать"), если хотите установить значение по умолчанию
+      setIsModalOpen(false);
     },
     placeZal: (num) => {
       setPlace(num);
@@ -169,6 +188,7 @@ const MainReserve = () => {
         comment: optional,
         status: "booked",
       };
+      console.log(date, time)
       const token = localStorage.getItem("token");
       reserveApi
         .reserveTable(token, data)
@@ -180,10 +200,23 @@ const MainReserve = () => {
     },
   };
 
+  useEffect(() => {
+    if (isModalOpen) {
+      document.body.classList.add('no-scroll');
+    } else {
+      document.body.classList.remove('no-scroll');
+    }
+
+    // Очистка эффекта при размонтировании компонента
+    return () => {
+      document.body.classList.remove('no-scroll');
+    };
+  }, [isModalOpen]);
+
   return (
     <>
       <div>
-        <div className={styles.backgroundBodyReserve}>
+        <div id="table-reserve" className={styles.backgroundBodyReserve}>
           <h3 className="title__pages_all">Резерв стола</h3>
 
           <Container className={styles.ContainerCenter}>
@@ -244,13 +277,14 @@ const MainReserve = () => {
                         sx={{
                           width: "100%",
                           svg: { color: "#fff" },
-                          input: { color: "#fff" },
+                          input: { color: "#fff", height: "63px", fontSize: "30px" },
                           label: {
                             color: "#fff",
                             fontSize:
-                              "calc(15px + 12 * ((100vw - 320px) / (1920 - 320)))",
+                              "calc(20px + 12 * ((100vw - 320px) / (1920 - 320)))",
                             fontFamily: "Lato",
                             marginLeft: "6px",
+                            // height: "73px !important",
                           },
                         }}
                         label="Выбрать дату"
@@ -273,22 +307,30 @@ const MainReserve = () => {
                         sx={{
                           width: "100%",
                           svg: { color: "#fff" },
-                          input: { color: "#fff" },
+                          input: { color: "#fff", height: "63px", fontSize: "30px" },
                           label: {
                             color: "#fff",
                             fontSize:
-                              "calc(15px + 12 * ((100vw - 320px) / (1920 - 320)))",
+                              "calc(25px + 12 * ((100vw - 320px) / (1920 - 320)))",
                             fontFamily: "Lato",
                             marginLeft: "6px",
+                            // height: "73px !important",
                           },
+                          fontSize: "40px",
                         }}
                         label="Выбрать время"
+                        role="option"
                         ampm={false}
+                        value={time ? dayjs(time) : null}
+                        // onChange={handler.time}
                         onChange={handler.time}
+
                       />
-                      {errors.time && (
-                        <div style={{ color: "red" }}>{errors.time}</div>
-                      )}
+                      {
+                        errors.time && (
+                          <div style={{ color: "red" }}>{errors.time}</div>
+                        )
+                      }
                     </div>
                   </DemoContainer>
                 </LocalizationProvider>
@@ -303,8 +345,10 @@ const MainReserve = () => {
                       sx: {
                         "& input": {
                           color: "#fff",
-                          width: "479px",
+                          width: "500px",
                           fontFamily: "Lato",
+                          fontSize: "30px",
+                          height: "73px",
                         },
                       },
                     }}
@@ -334,6 +378,8 @@ const MainReserve = () => {
                           color: "#fff",
                           width: "479px",
                           fontFamily: "Lato",
+                          fontSize: "30px",
+                          height: "73px",
                         },
                       },
                     }}
@@ -365,7 +411,7 @@ const MainReserve = () => {
                       type="number"
                       placeholder="Число гостей"
                       required
-                      max={placeLimit == "Зал" ? 26 : 50}
+                      max={placeLimit === "Зал" ? 26 : 50}
                     />
 
                     {errors.guestsCount && (
@@ -383,8 +429,10 @@ const MainReserve = () => {
                     sx: {
                       "& input": {
                         color: "#fff",
-                        minWidth: "346px !important",
+                        minWidth: "100% !important",
                         fontFamily: "Lato",
+                        fontSize: "30px",
+                        height: "73px",
                       },
                     },
                   }}

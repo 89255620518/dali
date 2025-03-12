@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import Basket from "../../../assets/img/basket__icon.png";
 import Delete from "../../../assets/img/deleteBasket.png";
@@ -20,13 +20,36 @@ const BasketComponent = ({
     }
   };
 
-  const overAllPriceCalc = () => {
-    var overAll = 0;
-    for (let i = 0; i < basketItems.length; i++) {
-      overAll +=
-        Number(basketItems[i].goods.price) * Number(basketItems[i].count);
+  const basketRef = useRef(null); // Создаем ref для модального окна
+
+  // Обработчик кликов вне модального окна
+  const handleClickOutside = (event) => {
+    if (!basketRef.current.contains(event.target)) {
+      closeModal(); // Закрываем модальное окно
     }
-    return overAll;
+  };
+
+  useEffect(() => {
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+
+  console.log(basketItems)
+  // const overAllPriceCalc = () => {
+  //   var overAll = 0;
+  //   for (let i = 0; i < basketItems.length; i++) {
+  //     overAll +=
+  //       Number(basketItems[i].goods.price) * Number(basketItems[i].count);
+  //   }
+  //   return overAll;
+  // };
+  const overAllPriceCalc = () => {
+    return basketItems.reduce((total, item) => {
+      return total + Number(item.goods.price) * Number(item.count);
+    }, 0);
   };
 
   const [overAllPrice, setOverAllPrice] = useState(0);
@@ -80,6 +103,8 @@ const BasketComponent = ({
     setPriceGoods(countGoods);
     let totalprice = priceGoods.reduce((prev, price) => prev + price, 0);
     setFinalPrice(totalprice);
+    console.log(setFinalPrice(totalprice), 'ssss')
+
   }, [basketItems]);
 
   const CreateOrder = () => {
@@ -136,7 +161,7 @@ const BasketComponent = ({
 
   return (
     <div>
-      <div className={styles.modal} onClick={handleModalClick}>
+      <div ref={basketRef} className={styles.modal} onClick={handleModalClick}>
         <div
           className={styles.modalContent}
           onClick={(e) => e.stopPropagation()}
@@ -182,7 +207,7 @@ const BasketComponent = ({
               basketItems={basketItems}
             />
           ))}
-        {basketItems.length == 0 ? (
+        {basketItems.length === 0 ? (
           <div className={styles.BasketEmpty}>
             <img src={IconBadket} alt="" />
             Корзина пуста
@@ -190,7 +215,7 @@ const BasketComponent = ({
             <p style={{ fontSize: "20px" }}>
               Перейдите в меню что бы добавить блюда в корзину
               <br />
-              <Link
+              <Link className={styles.menuLink}
                 style={{
                   border: "1px solid black",
                   padding: "5px",
@@ -207,10 +232,10 @@ const BasketComponent = ({
             </p>
           </div>
         ) : null}
-        <div className={styles.BoxDeliveryBasket}>
+        {/* <div className={styles.BoxDeliveryBasket}>
           <div>Доставка</div>
           <span>200 руб.</span>
-        </div>
+        </div> */}
         <span
           style={{
             background: "#D9D9D9",
@@ -223,7 +248,8 @@ const BasketComponent = ({
         <div className={styles.sumBasket}>
           <div className={styles.sumBasketTotal}>Итого:</div>
           <span className={styles.sumBasketTotal}>
-            {overAllPrice + 200} руб.
+            {/* {overAllPrice + 200} руб. */}
+            {overAllPrice} руб.
           </span>
         </div>
         <div className={styles.buttonBasketOrder}>

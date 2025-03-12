@@ -255,6 +255,7 @@
   .taxi__order-info {
     width: 100%;
     margin-bottom: 40px;
+    text-align: center;
   }
 }
 
@@ -273,6 +274,7 @@
 
   .taxi__order-button {
     font-size: calc(25px + 29 * ((100vw - 320px) / (1920 - 320)));
+    padding: 18px 50px !important;
   }
 
   .taxi__form-input {
@@ -295,11 +297,36 @@
   left: -11px;
   border: 1px solid black;
   border-radius: 10px;
+  width: 250px;
+  justify-items: center;
+
+  button {
+    border-radius: 20px;
+    width: 200px;
+    height: 60px;
+  }
 }
 
 
 .css-1yq5fb3-MuiButtonBase-root-MuiIconButton-root {
   background: url(../../assets/img//SelectForm.png) no-repeat center;
+}
+
+.MuiList-root {
+  width: 100% !important; /* Убедитесь, что стиль имеет приоритет */
+  display: flex;
+    flex-direction: column;
+    align-items: center;
+    li{
+      font-size: 40px !important;
+    }
+}
+.css-16b5y55-MuiPickersLayout-contentWrapper {
+  width: 100%;
+  padding: 0 20px;
+}
+.my-custom-menu-item {
+  font-size: 40px; /* Задайте желаемый размер шрифта */
 }
 
 /* taxi */
@@ -308,7 +335,6 @@
   width: 48% !important;
   background: red;
 }
-
 .css-v4u5dn-MuiInputBase-root-MuiInput-root:before {
   right: 56px !important
 } */

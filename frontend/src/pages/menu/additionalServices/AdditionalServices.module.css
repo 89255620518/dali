@@ -8,7 +8,11 @@
 }
 
 .AddServicesSelect {
-  margin: 100px 0 0 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px;
+  gap: 20px;
 }
 
 .boxRow {
@@ -26,8 +30,9 @@
 }
 
 .serviceNameBox {
-  margin: 0 40px 50px 0;
-  min-width: 348px;
+  display: flex;
+  align-items: center;
+  min-width: 348px !important;
   font-size: calc(20px + 5 *((100vw - 320px) / (1920 - 320)));
 }
 
@@ -39,15 +44,67 @@
 
 @media (max-width: 578px) {
   .rowAddServices {
-    flex-direction: column;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .boxRow {
+    width: 100%;
   }
 
   .serviceNameBox {
     margin: 10px 0 10px 0;
+    min-width: 0 !important;
+    font-size: 15px;
+  }
+
+  .subTitleP {
+    font-size: 16px;
+    text-align: center;
+    padding: 15px;
+  }
+
+  .counterIncrement,
+  .counterDecrement {
+    font-size: 25px !important;
+    width: 35px !important;
+    height: 35px !important;
+  }
+
+  .liCount {
+    font-size: 19px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
   }
 
   .AddServicesSelect {
-    padding: 0 0 10px 7px;
+    padding: 20px;
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .totalAddServices {
+    display: flex;
+    justify-content: center;
+  }
+
+  .textareaServices {
+    min-width: 0 !important;
+    font-size: 18px !important;
+  }
+
+  .centerTextArea {
+    padding: 20px;
+  }
+
+  .btnAddServies {
+    font-size: 15px;
+    padding: 15px 30px;
   }
 
 }
@@ -201,6 +258,21 @@ textarea::placeholder {
   height: 50px;
 }
 
+.counterIncrement:hover {
+  color: #ffffff;
+  background: #000;
+}
+.counterDecrement:hover {
+  color: #ffffff;
+  background: #000;
+}
+
+.counterIncrement:active {
+  cursor: grabbing;
+}
+.counterDecrement:active {
+  cursor: grabbing;
+}
 
 
 .subTitle {

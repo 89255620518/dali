@@ -102,7 +102,7 @@ export default function AdditionalServices() {
 
       <div className="_container">
         <div className={styles.subTitle}>
-          <p>
+          <p className={styles.subTitleP}>
             Наша услуга представляет собой идеальное решение для занятых людей,
             ценящих вкус и качество в каждом приеме пищи, но не имеющих
             достаточно времени на подготовку. Мы замаринуем и приготовим ваше
@@ -117,7 +117,7 @@ export default function AdditionalServices() {
                     <li key={index} className={styles.serviceNameBox}>
                       {service.name} - {service.price} руб
                     </li>
-                    <li style={{ listStyle: "none" }}>
+                    <li className={styles.liCount} style={{ listStyle: "none" }}>
                       <button
                         className={styles.counterDecrement}
                         onClick={() => decrementCounter(index)}

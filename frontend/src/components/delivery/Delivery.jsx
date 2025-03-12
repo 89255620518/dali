@@ -44,14 +44,16 @@ export default function Delivery() {
             padding="50px 0"
           >
             {/* Img Delivery */}
-            <Grid p={4} container item xs={12} lg={3} justifyContent="center">
+            <Grid className={Styles.gridImg} p={4} container item xs={12} lg={3} justifyContent="center">
               <img
                 alignItems="center"
                 justifyContent="center"
                 src={DeliveryMobile}
                 alt=""
                 style={{
-                  minWidth: "344px",
+                  width: "100%",
+                  position: "absolute",
+                  height: "100%",
                   // height: "550.12px",
                   zIndex: "2",
                   filter: "drophadow(0px 4px 100px #000)",
@@ -89,6 +91,7 @@ export default function Delivery() {
                     borderRadius: "10px",
                     zIndex: "1",
                     background: "#F69049",
+                    padding: "11px 16px !important",
                     "&:hover": {
                       background: "black",
                     },

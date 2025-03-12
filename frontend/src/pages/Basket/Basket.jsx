@@ -43,13 +43,13 @@ export default function Basket({ basketItems, setBasketItems }) {
   });
   const token = localStorage.getItem("token");
   useEffect(() => {
-    userId == 0 &&
+    userId === 0 &&
       userApi.get(token).then((data) => {
         setUserId(data.id);
         setUData(data);
       });
 
-    userId != 0 &&
+    userId !== 0 &&
       userApi
         .getAdress(token, userId)
         .then((data) =>
@@ -110,7 +110,8 @@ export default function Basket({ basketItems, setBasketItems }) {
       0
     );
     const dostavka = delivery_amount;
-    return totalKarzinkaPrice + totalCountInfoPrice + dostavka;
+    // return totalKarzinkaPrice + totalCountInfoPrice + dostavka;
+    return totalKarzinkaPrice + totalCountInfoPrice;
   };
 
   useEffect(() => {
@@ -130,6 +131,7 @@ export default function Basket({ basketItems, setBasketItems }) {
   const [oplata, setOplata] = useState("");
 
   const deliveryTime = delTime + " " + delTimeSum;
+  console.log(deliveryTime, 'cccccc');
 
   const tokenTwo = localStorage.getItem("token");
 
@@ -159,7 +161,8 @@ export default function Basket({ basketItems, setBasketItems }) {
     let priceGood = karzinkaTovar.map((el) => el.price * el.count);
     setPriceGood(priceGood);
 
-    let totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0) + 200;
+    // let totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0) + 200;
+    let totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0);
     setFinalPrice(totalPrice);
 
     // const goodsDisc = karzinkaTovar.map(el => el.title)
@@ -266,6 +269,8 @@ export default function Basket({ basketItems, setBasketItems }) {
         setmodal(false);
       });
   };
+
+ 
 
   const fetchDeliveryAddress = async () => {
     try {
@@ -435,13 +440,13 @@ export default function Basket({ basketItems, setBasketItems }) {
                   </div>
                 </div>
 
-                <div className={b.basket__item__priborTwo}>
+                {/* <div className={b.basket__item__priborTwo}>
                   <p className={b.basket__item__pribor__title}>Доставка</p>
 
                   <p className={b.basket__item__pribor__title}>
                     {delivery_amount} руб.
                   </p>
-                </div>
+                </div> */}
 
                 <div className={b.basket__item__footer}>
                   <p className={b.basket__item__footer__price}>

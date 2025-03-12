@@ -19,6 +19,50 @@
   transform: translate(-50%, -50%);
   z-index: 910000;
 }
+.closedModal {
+  position: absolute;
+  width: 10%;
+  height: 10%;
+  left: 0;
+  top: 209px;
+  padding-left: 30px;
+}
+.closedModal:hover {
+  cursor: pointer;
+  opacity: 0.5;
+}
+.closedModal:active {
+  cursor: grabbing;
+}
+@media (min-width: 1800px) {
+  .closedModal {
+    top: 130px;
+  }
+}
+@media (min-width: 1600px) {
+  .containerHull {
+    height: 1350px;
+    width: 2220px;
+    position: relative;
+    top: 0;
+    left: 0;
+    transform: translate(0);
+  }
+  .closedModal {
+    top: 82px;
+  }
+  .PagesModalZal {
+    overflow: auto;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 21314;
+    backdrop-filter: blur(19px);
+  }
+}
 
 .containerColumn {
   width: 100%;

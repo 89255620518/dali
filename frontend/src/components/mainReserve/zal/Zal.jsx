@@ -7,6 +7,7 @@ import Stol_5 from "../../../assets/img/ZalStol__5.png";
 import Stol_4 from "../../../assets/img/ZalStol__4.png";
 // STYLE
 import "../../../assets/general-styles/styles.css";
+import closedImg from '../../../assets/images/closed.svg'
 
 export default function Zal({ closeModal, handler }) {
   const inHandler = {
@@ -39,6 +40,7 @@ export default function Zal({ closeModal, handler }) {
   return (
     <div className={styles.PagesModalZal}>
       <div className={styles.containerHull}>
+        <img onClick={closeModal} className={styles.closedModal} src={closedImg} alt="close" />
         <div className={styles.containerColumn}>
           <div className={styles.containerRow}>
             <div

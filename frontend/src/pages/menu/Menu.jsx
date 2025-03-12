@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "../../assets/general-styles/styles.css";
 import styles from "./Menu.module.css";
 import Salat from "./salat/Salat";
@@ -28,7 +28,14 @@ const Pages = [
 ];
 
 const Menu = ({ basketItems, setBasketItems }) => {
-  const [cardProducts, setCardProducts] = useState("Салаты");
+  const [cardProducts, setCardProducts] = useState(() => {
+    return localStorage.getItem("selectedPage") || "Салаты";
+  });
+
+  useEffect(() => {
+    // Store the selected page in localStorage whenever it changes
+    localStorage.setItem("selectedPage", cardProducts);
+  }, [cardProducts]);
 
   const renderSwitch = (param) => {
     switch (param) {
@@ -103,7 +110,7 @@ const Menu = ({ basketItems, setBasketItems }) => {
           ))}
         </div>
         <hr
-          style={{ border: "3px solid black", margin: "5px 0 0 0" }}
+          style={{ border: "3px solid black", margin: "5px 50px 0", width: "95%" }}
           className={styles.hrLine}
         />
         {renderSwitch(cardProducts)}

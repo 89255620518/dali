@@ -3,6 +3,7 @@ import styles from "./Veranda.module.css";
 import Stol_10_13 from "../../../assets/img/Stol__6__10.png";
 import Stol_6__9__1__5 from "../../../assets/img/stol__4__6Veranda.png";
 import "../../../assets/general-styles/styles.css";
+import closedImg from '../../../assets/images/closed.svg';
 
 export default function Veranda({ closeModal, handler }) {
   const inHandlerVeranda = {
@@ -67,6 +68,7 @@ export default function Veranda({ closeModal, handler }) {
   return (
     <div className={styles.PagesModalVeranda}>
       <div className={styles.reserveVeranda}>
+        <img onClick={closeModal} className={styles.closedModal} src={closedImg} alt="closev" />
         <div className={styles.reserveVerandaContaienr}>
           {/* Столы от 11 до 14 */}
           <div className={styles.reserveVerandaColumn_10__13}>

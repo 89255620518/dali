@@ -18,7 +18,8 @@ import Delivery from "./components/delivery/Delivery";
 import { HeaderKalyan } from "./components/omar-xayam/kalyan/HeaderKalyan";
 import Basket from "./pages/Basket/Basket";
 import { Vozvrat } from "./components/footer/vozvrat/Vozvrat";
-import {PayRull} from './components/footer/vozvrat/PayRull'
+import { PayRull } from './components/footer/vozvrat/PayRull'
+import YandexMetrika from "./components/yandexMetrika/yandexMetrika";
 function App() {
   const [add, setAdd] = useState(false);
 
@@ -147,6 +148,7 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <div className="App">
+        <YandexMetrika />
         <Router>
           <ScrollToTop />
           <Header
