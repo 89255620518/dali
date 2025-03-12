@@ -32,7 +32,7 @@ services:
       - ./nginx/dali-khinkali.key:/etc/nginx/dali-khinkali.key
       - frontend_build:/usr/share/nginx/html/
       - static_value:/var/html/backend_static/
-      - media_value:/var/html/backend_media/
+      - media_value:/var/html/media/
     restart: always
     depends_on:
       - backend
