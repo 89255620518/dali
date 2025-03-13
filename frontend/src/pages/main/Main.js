@@ -18,6 +18,7 @@ import Delivery from "../../components/delivery/Delivery";
 import Omar from "../../components/omar-xayam/OmarXayam";
 import CustomSlider from "../../components/sub-menu/Sub-menu";
 import { Ifrem } from "../../components/taxi/ifrem/Ifrem";
+import { Helmet } from "react-helmet";
 
 const Item = styled(Paper)(({ theme }) => ({
   backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
@@ -30,6 +31,11 @@ const Item = styled(Paper)(({ theme }) => ({
 const Main = ({ basketItems, setBasketItems }) => {
   return (
     <div id="/home#homePages">
+      <Helmet>
+        <title>Кафе грузинской кухни Дали-Хинкали с летней верандой</title>
+        <meta name="description" content="Бесплатная доставка по Орехово-Зуевскому району." />
+        <meta name="yandex-verification" content="c2e397d2d61662dc" />
+      </Helmet>
       <br />
       <Container maxWidth="xl" className={styles.bannerContainer}>
         <Banner

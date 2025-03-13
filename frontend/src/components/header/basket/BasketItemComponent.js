@@ -6,10 +6,8 @@ const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
   const [productCounts, setProductCounts] = useState(product.count);
   const token = sessionStorage.getItem("auth_token");
 
-  console.log(token, 'basket')
-
   useEffect(() => {
-    console.log(product, basketItems, setBasketItems);
+
   }, [basketItems, product, setBasketItems]);
 
   const [deleted, setDeleted] = useState(false);
@@ -40,7 +38,6 @@ const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
               return { ...el };
             }
           });
-          console.log(newBasket);
           setBasketItems(newBasket);
         })
         .catch((err) => console.log(err));
@@ -64,7 +61,6 @@ const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
                 return { ...el };
               }
             });
-            console.log(newBasket);
             setBasketItems(newBasket);
           })
           .catch((err) => console.log(err));
@@ -74,14 +70,24 @@ const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
     },
   }
 
-  //const [img, setImg] = useState(product.goods.images[0].images);
-  //useEffect(() => {
-  // if (!product.goods.images[0].images.split("://").includes("http")) {
-  //   setImg(`https://dali-khinkali.ru${product.goods.images[0].images}`);
+  const imgSrc = product.goods?.images?.[0]?.images;
+  const [img, setImg] = useState(imgSrc || '');
 
-  //  console.log(img, "image");
-  //}
-  //}, [img, product.goods.images]);
+  useEffect(() => {
+    if (imgSrc && !imgSrc.split("://").includes("http")) {
+      setImg(`https://dali-khinkali.ru${imgSrc}`);
+      console.log(img, "image");
+    }
+  }, [img, imgSrc]);
+
+  // const [img, setImg] = useState(product.goods.images[0].images);
+  // useEffect(() => {
+  //   if (!product.goods.images[0].images.split("://").includes("http")) {
+  //     setImg(`https://dali-khinkali.ru${product.goods.images[0].images}`);
+
+  //     console.log(img, "image");
+  //   }
+  // }, [img, product.goods.images]);
 
   return (
     <>
@@ -89,7 +95,8 @@ const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
         <div key={product.goods.id}>
           <div className={styles.productTitlePriceRow}>
             <div className={styles.imgBasket}>
-              {/*<img src={`${img}`} alt="" />*/}
+              {/* <img src={`${img}`} alt='' /> */}
+              <img src={img} alt={product.goods.title || 'Product Image'} />
               <div className={styles.titlePrice}>
                 <p className={styles.price}>{product.goods.price} руб.</p>
                 <div className={styles.cardTitle}>{product.goods.title}</div>

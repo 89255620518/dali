@@ -198,7 +198,7 @@ export default function Delivery() {
 
           <div className={Styles.info}>
             <p className={Styles.title}>Доставка</p>
-            <p className={Styles.info_text}>Цена за доставку по Орехово-Зуевский район - 250руб до 1000руб</p>
+            <p className={Styles.info_text}></p>
             
           </div>
         </div>

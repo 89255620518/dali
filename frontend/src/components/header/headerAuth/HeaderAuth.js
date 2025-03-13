@@ -145,6 +145,7 @@ const HeaderAuth = () => {
 
       const data = await response.data["auth_token"];
       localStorage.setItem("token", data);
+      window.location.reload();
     } catch (error) {
       setSignInError(error.response.data);
       console.log(error.response.data);

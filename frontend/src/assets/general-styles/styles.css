@@ -397,7 +397,7 @@ body.slick-prev:before,
   font-size: calc(15px + 11 * ((100vw - 320px) / (1920 - 320)));
   font-weight: 600;
   padding: 0 60px 0px 0;
-  min-width: 250px;
+  min-width: 270px;
 }
 
 .css-1rxz5jq-MuiSelect-select-MuiInputBase-input-MuiInput-input.css-1rxz5jq-MuiSelect-select-MuiInputBase-input-MuiInput-input.css-1rxz5jq-MuiSelect-select-MuiInputBase-input-MuiInput-input {
@@ -449,16 +449,22 @@ label+.css-v4u5dn-MuiInputBase-root-MuiInput-root {
   margin-right: -7px !important;
   margin-top: -16px !important;
 }
+.css-1lugbff-MuiPickersLayout-root {
+  display: flex !important;
+  flex-direction: column;
+}
 
 .css-1e6y48t-MuiButtonBase-root-MuiButton-root {
-  font-size: calc(15px + 10 * ((100vw - 320px) / (1920 - 320))) !important;
+  /* font-size: calc(15px + 10 * ((100vw - 320px) / (1920 - 320))) !important; */
   color: #fff !important;
   text-align: center !important;
   font-family: "Lato" !important;
   font-weight: 600 !important;
   text-transform: uppercase !important;
-  padding: 23px 55px !important;
+  font-size: 14px !important;
+  padding: 15px 35px !important;
   background: black !important;
+  width: 100% !important;
 }
 
 .css-1e6y48t-MuiButtonBase-root-MuiButton-root:hover {
@@ -725,18 +731,72 @@ button.MuiButtonBase-root.MuiIconButton-root.MuiIconButton-edgeEnd.MuiIconButton
   display: flex !important;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
-  position: absolute;
+  align-items: stretch;
+  padding: 10px;
+  position: absolute !important;
   left: 0;
   right: 0;
   bottom: 0;
   top: 0;
   width: 40% !important;
   height: 420px;
+
+  @media (max-width: 500px) {
+    position: relative !important;
+    height: auto !important;
+    padding: 24px !important;
+    margin: 0 !important;
+    max-height: none;
+  }
+
+  span {
+
+    @media (max-width: 500px) {
+      font-size: 9px;
+      width: 100%;
+      text-align: center;
+    } 
+  }
+
+  h4 {
+
+    @media (max-width: 500px) {
+      font-size: 16px;
+    }
+  }
 }
 
-.css-cwhad8-MuiDateCalendar-root {
-  width: 342px !important;
+@media (max-width: 1050px) {
+  .css-cwhad8-MuiDateCalendar-root {
+    position: relative !important;
+    width: 100% !important;
+  }
+
+  .css-1ys9rbi-MuiClock-wrapper {
+    position: absolute !important;
+    right: 110px !important;
+
+    @media (max-width: 500px) {
+      right: 92px !important;
+    } 
+  }
+
+  .css-1m3ruz6-MuiTimeClock-root {
+    width: 100% !important;
+  }
+
+  .css-2x8kvt-MuiPickersArrowSwitcher-root-MuiTimeClock-arrowSwitcher {
+    position: absolute !important;
+    width: 59px;
+    right: 101px !important;
+    top: -13px !important;
+
+    @media (max-width: 500px) {
+      position: absolute !important;
+      top: -12px !important;
+      right: 120px !important;
+    }
+  }
 }
 
 .css-hrg7rw-MuiFormControl-root-MuiTextField-root {

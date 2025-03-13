@@ -6,12 +6,13 @@ import "../../assets/general-styles/styles.css";
 
 
 
-const BasketButton = ({ elem, basketItems, setBasketItems }) => {
+const BasketButton = ({ elem, basketItems = [], setBasketItems }) => {
     const [add, setAdd] = useState(false);
     const token = localStorage.getItem("token");
+    const isTokenValid = token && token.length > 5;
     const currentItem = basketItems.find(item => item.goods.id === elem.id);
     const currentCount = currentItem ? currentItem.count : 0;
-    console.log(elem)
+
     useEffect(() => {
         const updateCartOnServer = async () => {
             if (currentCount > 0) {
@@ -34,7 +35,13 @@ const BasketButton = ({ elem, basketItems, setBasketItems }) => {
         updateCartOnServer();
     }, [currentCount, elem.id, token]);
 
+
+
     const addToCart = async () => {
+        if (!isTokenValid) {
+            alert("Пожалуйста зарегистрируйтесь!!");
+            return; // Прерываем выполнение функции
+        }
         const isInBasket = basketItems.some(item => item.goods.id === elem.id);
         try {
             await axios.post(
@@ -130,7 +137,7 @@ const BasketButton = ({ elem, basketItems, setBasketItems }) => {
                         type="button"
                         className="btn"
                         onClick={() =>
-                            token.length > 5
+                            isTokenValid
                                 ? addToCart()
                                 : alert("Пожалуйста зарегистрируйтесь!!")
                         }

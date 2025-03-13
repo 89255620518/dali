@@ -66,21 +66,71 @@ export default function Basket({ basketItems, setBasketItems }) {
   }, [adress.delivery_address.length, uData]);
 
   //
+  // async function removeBasket(id) {
+  //   try {
+  //     await axios.delete(
+  //       `https://dali-khinkali.ru/api/goods/${id}/shopping_cart/`,
+  //       {
+  //         headers: {
+  //           "content-type": "application/json",
+  //           authorization: `Token ${localStorage.getItem("token")}`,
+  //         },
+  //       }
+  //     );
+  //     setkarzinkaTovar((prevKarzinkaTovar) =>
+  //       prevKarzinkaTovar.filter((item) => item.id !== id)
+  //     );
+
+  //     const updatedCountInfo = countInfo.filter(item => item.goods.id !== id);
+  //     setCountInfo(updatedCountInfo);
+  //   } catch (err) {}
+  // }
+  const fetchCartData = async () => {
+    try {
+      const response = await axios.get('https://dali-khinkali.ru/api/shopping_cart/', {
+        headers: {
+          authorization: `Token ${localStorage.getItem("token")}`,
+        },
+      });
+      setkarzinkaTovar(response.data);
+    } catch (error) {
+      console.error("Ошибка при загрузке данных корзины:", error);
+    }
+  };
+
+  useEffect(() => {
+    fetchCartData();
+  }, []);
+
   async function removeBasket(id) {
     try {
-      await axios.delete(
-        `https://dali-khinkali.ru/api/goods/${id}/shopping_cart/`,
-        {
-          headers: {
-            "content-type": "application/json",
-            authorization: `Token ${localStorage.getItem("token")}`,
-          },
+        const response = await axios.delete(
+            `https://dali-khinkali.ru/api/goods/${id}/shopping_cart/`,
+            {
+                headers: {
+                    "content-type": "application/json",
+                    authorization: `Token ${localStorage.getItem("token")}`,
+                },
+            }
+        );
+
+        // Проверьте, было ли удаление успешным
+        if (response.status === 204) { // 204 No Content указывает на успех
+            setkarzinkaTovar((prevKarzinkaTovar) =>
+                prevKarzinkaTovar.filter((item) => item.id !== id)
+            );
+
+            const updatedCountInfo = countInfo.filter(item => item.goods.id !== id);
+            setCountInfo(updatedCountInfo);
+            await fetchCartData();
+        } else {
+            console.error("Не удалось удалить товар из базы данных.");
         }
-      );
-      setkarzinkaTovar((prevKarzinkaTovar) =>
-        prevKarzinkaTovar.filter((item) => item.id !== id)
-      );
-    } catch (err) {}
+        
+    } catch (err) {
+        console.error("Ошибка при удалении товара:", err);
+        // При желании, можно показать сообщение об ошибке пользователю
+    }
   }
 
   const [instrumentation, setInstrumentation] = useState(1);
@@ -102,14 +152,14 @@ export default function Basket({ basketItems, setBasketItems }) {
   // Функция для рассчета общей цены корзины
   const calculateTotalCartPrice = () => {
     const totalKarzinkaPrice = karzinkaTovar.reduce(
-      (total, item) => total + item.price * item.count,
+      (total, item) => total + item.price ,
       0
     );
     const totalCountInfoPrice = countInfo.reduce(
       (total, item) => total + item.count * item.goods.price,
       0
     );
-    const dostavka = delivery_amount;
+    // const dostavka = delivery_amount;
     // return totalKarzinkaPrice + totalCountInfoPrice + dostavka;
     return totalKarzinkaPrice + totalCountInfoPrice;
   };
@@ -131,7 +181,6 @@ export default function Basket({ basketItems, setBasketItems }) {
   const [oplata, setOplata] = useState("");
 
   const deliveryTime = delTime + " " + delTimeSum;
-  console.log(deliveryTime, 'cccccc');
 
   const tokenTwo = localStorage.getItem("token");
 
@@ -163,7 +212,7 @@ export default function Basket({ basketItems, setBasketItems }) {
 
     // let totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0) + 200;
     let totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0);
-    setFinalPrice(totalPrice);
+    setFinalPrice(totalPrice, "sseerrdd");
 
     // const goodsDisc = karzinkaTovar.map(el => el.title)
     // const goodId = karzinkaTovar.map(el => el.id)
@@ -407,11 +456,13 @@ export default function Basket({ basketItems, setBasketItems }) {
                           countInfo={countInfo}
                           setCountInfo={setCountInfo}
                           {...info}
+                          basketItems={basketItems}
+                          setBasketItems={setBasketItems}
                           setkarzinkaTovar={setkarzinkaTovar}
                           removeBasket={removeBasket}
                           karzinkaTovar={karzinkaTovar}
                           setTotalCartPrice={setTotalCartPrice}
-                          key={index}
+                          key={info.id}
                         />
                       );
                     })
@@ -452,7 +503,6 @@ export default function Basket({ basketItems, setBasketItems }) {
                   <p className={b.basket__item__footer__price}>
                     {totalCartPrice} руб.
                   </p>
-
                   <button
                     className={b.basket__item__footer__button}
                     onClick={handleSubmit}

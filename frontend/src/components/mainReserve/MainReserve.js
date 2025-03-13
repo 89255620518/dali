@@ -47,7 +47,7 @@ const MainReserve = () => {
     if (!time) {
       errorMessages = {
         ...errorMessages,
-        time: "Некоректное время: Заведение работает с 11:00 до 3:00",
+        time: "Некоректное время: Заведение работает с 11:00 до 23:00",
       };
     }
 
@@ -70,7 +70,7 @@ const MainReserve = () => {
     }, 4000);
   };
 
-  const [date, setDate] = useState("");
+  const [date, setDate] = useState("open");
   const [time, setTime] = useState(null);
   const [guestsCount, setGuestsCount] = useState(0);
   const [name, setName] = useState("");
@@ -93,11 +93,11 @@ const MainReserve = () => {
     time: (timeValue) => {
       if (timeValue && timeValue["$d"]) {
         const time = dayjs(timeValue["$d"]);
-        const elevenAM = dayjs().hour(11).minute(0);
-        const threeAM = dayjs().hour(3).minute(0);
+        const startTime = dayjs().hour(23).minute(0); // 23:00 текущего дня
+        const endTime = dayjs().add(1, 'day').hour(11).minute(0);
 
-        if (time.isAfter(threeAM) && time.isBefore(elevenAM)) {
-          alert("Некорректное время: Заведение работает с 11:00 до 3:00");
+        if (time.isAfter(startTime) && time.isBefore(endTime)) {
+          alert("Некорректное время: Заведение работает с 11:00 до 23:00");
           setTime(null); // Сбрасываем значение
 
         } else {
