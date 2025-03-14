@@ -54,21 +54,54 @@
 	min-width: 365px;
 }
 
-@media (max-width: 395px) {
+@media (max-width: 505px) {
 	.RowKalyanRightNav {
 		flex-direction: column;
-		padding: 30px 48px 0;
+		width: 100%;
+		display: flex;
+		align-items: center;
+		gap: 20px;
 		margin: 0 0 0 -20px;
+		min-width: 0 !important;
 	}
 
 	.KalyanNav {
 		padding: 20px 0 70px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
 	}
 
 	.PagesKalyan {
 		padding: 0 0 100px 0;
 	}
 
+	.KalyanRightNavPhone {
+		width: 100%;
+		justify-content: center;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.KalyanRightNavTime {
+		flex-direction: column;
+	}
+
+	.NavRightKalyanContain {
+		text-align: center;
+	}
+
+	.KalyanRightNavPhone {
+		margin: 0 !important;
+	}
+
+	.KalyanHeader {
+		text-align: center !important;
+	}
+
+	.containerHeader {
+		padding: 10px !important;
+	}
 }
 
 .KalyanNavRow {

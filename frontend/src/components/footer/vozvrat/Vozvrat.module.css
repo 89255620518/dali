@@ -4,11 +4,16 @@
 }
 
 .DelTitle {
-  margin: 260px 0 0 0;
+  margin: 190px 0 0 0;
   width: 100%;
   text-align: center;
   color: black;
   display: block;
+}
+
+.containerVozvrat {
+  display: flex !important;
+  flex-direction: column !important;
 }
 
 @media (max-width: 750px) {
@@ -46,6 +51,28 @@
 .FormVozvratInput input::placeholder {
   font-size: 10px;
   font-size: calc(15px + 12 * ((100vw - 320px) / (1920 - 320)));
+}
+
+.FormVozvratformRight {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.FormVozvratformRight_p {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.FormVozvratformRight_ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+}
+.FormVozvratformRight_ul_p {
+  padding: 10px;
 }
 
 .FormVozvratformRight ul li {

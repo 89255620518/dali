@@ -330,6 +330,15 @@
     width: 100% !important;
     gap: 20px !important;
   }
+
+  .css-15v8kdh-MuiPickersFadeTransitionGroup-root-MuiDateCalendar-viewTransitionContainer {
+    width: 100% !important;
+  }
+
+  .css-12p2adl-MuiDayCalendar-monthContainer {
+    width: 100% !important;
+    height: 100% !important;
+  }
 }
 
 

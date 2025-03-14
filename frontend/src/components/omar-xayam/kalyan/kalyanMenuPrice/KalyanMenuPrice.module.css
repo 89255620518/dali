@@ -84,9 +84,37 @@
 	padding: 170px 0 170px 0;
 }
 
-@media (max-width: 414px) {
+@media (max-width: 504px) {
+	.KalyanMenuPriceContainer {
+		padding: 0;
+	}
+
+	.BoxKalyanPrice {
+		flex-direction: column;
+    	gap: 60px;
+		padding: 10px;
+    	text-align: center;
+	}
+
 	.BtnBoxKalyanPrice {
 		padding: 40px 0;
+	}
+
+	.SubBoxKalyanPrice p,
+	.SubBoxKalyanPrice span:nth-child(2) {
+		font-size: 20px;
+	}
+
+	.SubBoxKalyanPrice {
+		margin: 0;
+		min-width: 0;
+		width: 100%;
+	}
+
+	.SubBoxKalyanPrice span:nth-child(3),
+	.SubBoxKalyanPrice span:nth-child(4),
+	.SubBoxKalyanPrice span:nth-child(5) {
+		font-size: 20px;
 	}
 }
 

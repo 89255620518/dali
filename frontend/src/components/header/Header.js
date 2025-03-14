@@ -58,7 +58,7 @@ const pages = [
   { name: "Резерв стола", url: "/home#table-reserve" },
   { name: "Банкеты", url: "/home#hall" },
   { name: "Доставка", url: "/home#delivery" },
-  { name: "КАЛЬЯН", url: "/home#kalyan" },
+  // { name: "КАЛЬЯН", url: "/home#kalyan" },
   { name: "Такси", url: "/home#taxi" },
   { name: "Контакты", url: "/home#contacts" },
 ];

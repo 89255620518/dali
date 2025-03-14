@@ -80,9 +80,18 @@
 	text-align: center;
 }
 
-@media (max-width: 495px) {
+@media (max-width: 500px) {
 	.WhyChooseUsPagesCenter {
 		flex-direction: column;
+	}
+
+	.WhyChooseUsPages {
+		padding: 10px;
+    	text-align: center;
+	}
+
+	.KalyanTitle {
+		font-size: 25px;
 	}
 }
 

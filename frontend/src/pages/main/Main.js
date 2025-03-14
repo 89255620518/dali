@@ -42,6 +42,7 @@ const Main = ({ basketItems, setBasketItems }) => {
           url={"/main-menu"}
           background={bannerFist}
           title="Основное меню"
+          description="Меню"
         />
         <Banner url={"/drinks"} background={bannerSecond} title="Напитки" />
         <Banner
@@ -63,7 +64,7 @@ const Main = ({ basketItems, setBasketItems }) => {
 
       <MainHall />
 
-      <Omar />
+      {/* <Omar /> */}
 
       <Taxi />
       {/* <Ifrem /> */}

@@ -41,9 +41,10 @@ export const HeaderKalyan = () => {
             </div>
             <div className={styles.KalyanRightNavTime}>
             <img src={TimeIcon} alt="" />
-              <div>
-                <div className={styles.NavRightKalyan}>ВС-ЧТ: 11:00 - 1:00</div>
-                <div className={styles.NavRightKalyan}>ПТ-СБ: 11:00 - 3:00</div>
+              <div className={styles.NavRightKalyanContain}>
+                <div className={styles.NavRightKalyan}>Часы работы:</div>
+                <div className={styles.NavRightKalyan}> с 11:00 до 23:00</div>
+                <div className={styles.NavRightKalyan}>ежедневно без выходных</div>
               </div>
             </div>
           </div>

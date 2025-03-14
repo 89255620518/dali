@@ -1,6 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./footer.css";
+import visa from '../footer/vozvrat/img/visa.png'
+import paykeeper from '../footer/vozvrat/img/paykeeper.png'
+import masterCard from '../footer/vozvrat/img/Mastercard.png'
+import mir from '../footer/vozvrat/img/mir.png'
 
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
@@ -19,30 +23,30 @@ import FooterLogo from "../../assets/img/footer-logo.png";
 import Image1 from "../../assets/img/image-1.png";
 import Image2 from "../../assets/img/image-2.png";
 import Image3 from "../../assets/img/image-3.png";
-import Image4 from "../../assets/img/image-4.png";
+// import Image4 from "../../assets/img/image-4.png";
 import Image5 from "../../assets/img/image-5.png";
 import Image6 from "../../assets/img/image-6.png";
 import Image7 from "../../assets/img/image-7.png";
 import Image8 from "../../assets/img/tyteda.png";
 import Image9 from "../../assets/img/poyu.png";
-import Image10 from "../../assets/img/image-10.png";
+// import Image10 from "../../assets/img/image-10.png";
 import Image11 from "../../assets/img/image-11.png";
 import Image12 from "../../assets/img/image-12.png";
 import Image13 from "../../assets/img/image-9.png";
-import PeyKiperr from "../../assets/img/PeyKiper.svg";
+// import PeyKiperr from "../../assets/img/PeyKiper.svg";
 
 function Footer() {
   const images = [
     { src: Image1, link: "https://frantsuz-club.ru/" },
     { src: Image2, link: "https://comicadze.ru/" },
     { src: Image3, link: "https://corp-pitanie.https//tyteda.ru/api/" },
-    { src: Image4, link: "#" },
+    // { src: Image4, link: "#" },
     { src: Image5, link: "https://xn--80aamqmn7eb2e.xn--p1ai/" },
     { src: Image6, link: "#" },
     { src: Image7, link: "https://pominki-dostavka.ru/" },
     { src: Image8, link: "https://tyteda.ru/" },
     { src: Image9, link: "https://poyuvsegda.ru" },
-    { src: Image10, link: "#" },
+    // { src: Image10, link: "#" },
     { src: Image11, link: "https://reiting.moscow/" },
     { src: Image12, link: "https://frantsuz.ru/" },
     { src: Image13, link: "https://wetop.ru/" },
@@ -52,15 +56,45 @@ function Footer() {
     <footer className="footer" id="/home#contacts">
       <div className="footer__wrapper wrapper">
         <div className="footer__body">
-          <a className="footer__logo" href="#">
-            <img
-              src={FooterLogo}
-              className="footer__logo-image"
-              alt="footer-logo"
-              style={{ width: "230px" }}
-            />
-            <img className="PeyKiperImages" src={PeyKiperr} alt="" />
-          </a>
+          <div className="footer__body_links">
+            <Link to={"/home#homePages"}>
+              <img
+                src={FooterLogo}
+                className="footer__logo-image"
+                alt="footer-logo"
+                style={{ width: "230px" }}
+              />
+            </Link>
+
+            <div className="forPay">
+              <Link className="footer__copy-center-item__Link" to={"/vozvrat"}>
+                Возврат
+              </Link>
+              <Link className="footer__copy-center-item__Link" to={"/payRull"}>
+                правила оплаты
+              </Link>
+            </div>
+
+            <div className="footer__body_banks">
+              <div className="footer__body_banks_imgs">
+                <img src={paykeeper} className="footer__body_banks_img" alt="paykeeper" />
+              </div>
+
+              <div className="footer__body_banks_imgs">
+                <img src={visa} className="footer__body_banks_img" alt="visa" />
+              </div>
+
+              <div className="footer__body_banks_imgs">
+                <img src={masterCard} className="footer__body_banks_img" alt="masterCard" />
+              </div>
+
+              <div className="footer__body_banks_imgs">
+                <img src={mir} className="footer__body_banks_img" alt="mir" />
+              </div>
+
+            </div>
+          </div>
+          {/* <img className="PeyKiperImages" src={PeyKiperr} alt="" /> */}
 
           <div className="footer__columns">
             <div className="footer__column-contacts">
@@ -70,8 +104,8 @@ function Footer() {
                   <AccessTimeIcon fontSize="medium" />
                 </div>
                 Режим работы: <br />
-                ВС-ЧТ C 11:00 до 1:00 <br />
-                ПТ-СБ C 11:00 до 3:00
+                с 11:00 до 23:00 <br />
+                ежедневно без выходных
               </div>
               <div className="footer__column-address lato-semibold">
                 <div className="footer__column-address-icon contacts-icon">
@@ -152,17 +186,9 @@ function Footer() {
             </div>
 
           </div>
-          <div className="forPay">
-            <Link className="footer__copy-center-item__Link" to={"/vozvrat"}>
-              Возврат
-            </Link>
-            <Link className="footer__copy-center-item__Link" to={"/payRull"}>
-              правила оплаты
-            </Link>
-          </div>
         </div>
       </div>
-    </footer>
+    </footer >
   );
 }
 

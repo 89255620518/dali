@@ -129,14 +129,17 @@ select:after {
   background: red;
 }
 
-@media (max-width: 495px) {
+@media (max-width: 500px) {
+  .ContainerCenter {
+    padding: 0 !important;
+  }
+  
   .spanReserve {
     width: 100%;
   }
 
   .ReserveOption {
-    width: 50%;
-    min-width: 342px;
+    width: 100%;
   }
 
   .css-9w8grg-MuiInputBase-root-MuiInput-root input {
@@ -145,12 +148,6 @@ select:after {
 
   .css-9w8grg-MuiInputBase-root-MuiInput-root input {
     min-width: 346px;
-  }
-}
-
-@media (max-width: 414px) {
-  .ReserveOption {
-    min-width: 382px
   }
 }
 

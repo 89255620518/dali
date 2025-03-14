@@ -3,7 +3,8 @@ import './Pay.scss';
 
 
 import carta from './img/oplataBK.9dec8bb78131831928b0.jpg'
-import visa from './img/visa.bb74fc72c054ea62677c.jpg'
+import visa from './img/visa.bb74fc72c054ea62677c.jpg';
+import Footer from '../footer';
 
 
 export const PayRull = () => {
@@ -11,7 +12,7 @@ export const PayRull = () => {
 
         <>
 
-            <section className='section__oplata' style={{marginTop:'160px',padding:'20px'}}>
+            <section className='section__oplata' style={{ marginTop: '160px', padding: '20px' }}>
 
                 <div className='container'>
 
@@ -101,12 +102,57 @@ export const PayRull = () => {
 
                             <img src={visa} className='oplata__img' alt="" />
 
+                            <div className="reqviziti">
+                                <h2 className='oplata__subtitle'>Реквизиты</h2>
+
+                                <table>
+                                    <tr>
+                                        <td>Название компании</td>
+                                        <td>ИП Авалян В.Г.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ИНН</td>
+                                        <td>502807103555</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ОГРН</td>
+                                        <td>316501200053892</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Телефон:</td>
+                                        <td>+7 (968) 091-55-51</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Режим работы:</td>
+                                        <td>11:00 - 23:00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Почтовый адрес:</td>
+                                        <td>Московская область, Орехово-Зуево, ул. Ленина, д 36 а</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Физический адрес:</td>
+                                        <td>Московская область, Орехово-Зуево, ул. Ленина, д 36 а</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Юридический адрес:</td>
+                                        <td>143960, Московская область, г. Реутов, ул. Гагарина, дом 40, кв. 100</td>
+                                    </tr>
+                                    <tr>
+                                        <td>e-mail:</td>
+                                        <td>bcf2018@inbox.ru</td>
+                                    </tr>
+                                </table>
+                            </div>
+
                         </div>
 
                     </div>
 
                 </div>
             </section>
+
+            <Footer />
 
         </>
 

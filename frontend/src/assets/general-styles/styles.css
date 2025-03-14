@@ -503,6 +503,10 @@ label+.css-v4u5dn-MuiInputBase-root-MuiInput-root {
     display: block;
   }
 
+  .css-1x51dt5-MuiInputBase-input-MuiInput-input {
+    width: 100% !important;
+  }
+
   .imgBeverage {
     min-height: 330px;
   }

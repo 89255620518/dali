@@ -49,6 +49,10 @@
 
 	.KalyanReserveVideo video {
 		width: 100%;
+	} 
+
+	.KalyanReservePages {
+		padding: 10px !important;
 	}
 }
 
