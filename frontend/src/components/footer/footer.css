@@ -140,6 +140,16 @@
 .footer__column-address:not(:last-child) {
   margin-bottom: 37px;
   width: 500px;
+  gap: 15px;
+  color: #ffffff;
+  align-items: center !important;
+}
+.footer__column-address:hover {
+  cursor: pointer;
+  opacity: 0.5;
+}
+.footer__column-address:active {
+  cursor: grabbing;
 }
 
 .footer__column-phone {
@@ -204,7 +214,7 @@
   }
 } */
 
-@media (min-width: 505px) and (max-width: 1054px) {
+@media (min-width: 505px) and (max-width: 800px) {
   .footer__body_links {
     flex-direction: column !important;
     gap: 40px;

@@ -132,7 +132,7 @@ function Taxi() {
         </div>
       </div>
 
-      {/* <Modal
+      <Modal
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
@@ -295,7 +295,7 @@ function Taxi() {
             )}
           </div>
         </div>
-      </Modal> */}
+      </Modal>
     </div>
   );
 }

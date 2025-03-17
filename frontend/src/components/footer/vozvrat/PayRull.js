@@ -140,7 +140,7 @@ export const PayRull = () => {
                                     </tr>
                                     <tr>
                                         <td>e-mail:</td>
-                                        <td>bcf2018@inbox.ru</td>
+                                        <td>info@dali-khinkali.ru</td>
                                     </tr>
                                 </table>
                             </div>

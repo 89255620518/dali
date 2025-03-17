@@ -13,7 +13,6 @@ export default function Basket({ basketItems, setBasketItems }) {
 
   const [totalCartPrice, setTotalCartPrice] = useState(0);
   const [address, setAddress] = useState("");
-
   useEffect(() => {
     axios
       .get("https://dali-khinkali.ru/api/goods/basket/", {
@@ -22,7 +21,9 @@ export default function Basket({ basketItems, setBasketItems }) {
           authorization: `Token ${sessionStorage.getItem("auth_token")}`,
         },
       })
-      .then((data) => setkarzinkaTovar(data.data))
+      .then((data) => {
+        setkarzinkaTovar(data.data);// Логирование данных корзины
+      })
       .catch(() => setkarzinkaTovar([]));
   }, []);
 
@@ -63,8 +64,7 @@ export default function Basket({ basketItems, setBasketItems }) {
         .then(() => {
           console.log(userId, address, "--------------");
         });
-  }, [adress.delivery_address.length, uData]);
-
+  }, [address, adress.delivery_address.length, token, uData, userId]);
   //
   // async function removeBasket(id) {
   //   try {
@@ -174,9 +174,36 @@ export default function Basket({ basketItems, setBasketItems }) {
 
   // const [address, setAddress] = useState('')
 
-  const [delTime, setDelTime] = useState("");
+  // const [delTime, setDelTime] = useState("");
 
-  const [delTimeSum, setDelTimeSum] = useState("");
+  // const [delTimeSum, setDelTimeSum] = useState("");
+
+  const [delTime, setDelTime] = useState(localStorage.getItem("delTime") || "");
+  const [delTimeSum, setDelTimeSum] = useState(localStorage.getItem("delTimeSum") || "");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  useEffect(() => {
+    localStorage.setItem("delTime", delTime);
+  }, [delTime]);
+
+  useEffect(() => {
+    localStorage.setItem("delTimeSum", delTimeSum);
+  }, [delTimeSum]);
+
+  const handleTimeChange = (event) => {
+    const selectedTime = event.target.value;
+    setDelTimeSum(selectedTime);
+
+    // Проверка, находится ли время в диапазоне с 23:00 до 11:00
+    const [hours, minutes] = selectedTime.split(":").map(Number);
+    const totalMinutes = hours * 60 + minutes;
+
+    if (totalMinutes >= 23 * 60 || totalMinutes < 11 * 60) {
+      setErrorMessage("Заведение не работает в это время.");
+    } else {
+      setErrorMessage(""); // Сбросить сообщение об ошибке, если время допустимо
+    }
+  };
 
   const [oplata, setOplata] = useState("");
 
@@ -203,51 +230,46 @@ export default function Basket({ basketItems, setBasketItems }) {
   const [priceCount, setPriceCount] = useState([]);
 
   useEffect(() => {
-    setGoodsDisc(karzinkaTovar.map((el) => el.title));
-    setGoodId(karzinkaTovar.map((el) => el.id));
-    setCountGood(karzinkaTovar.map((el) => el.count));
-
-    let priceGood = karzinkaTovar.map((el) => el.price * el.count);
+    setGoodsDisc(karzinkaTovar.map((el) => el.goods.title));
+    setGoodId(karzinkaTovar.map((el) => el.goods.id));
+    setCountGood(karzinkaTovar.map((el) => el.goods.count));
+    let priceGood = karzinkaTovar.map((el) => el.goods.price);
     setPriceGood(priceGood);
 
     // let totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0) + 200;
     let totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0);
     setFinalPrice(totalPrice, "sseerrdd");
-
-    // const goodsDisc = karzinkaTovar.map(el => el.title)
-    // const goodId = karzinkaTovar.map(el => el.id)
-    // const countGood = karzinkaTovar.map(el => el.count)
-    // const priceGood = karzinkaTovar.map(el => el.price * el.count)
-
-    // setGoodsDisc(goodsDisc)
-    // setGoodId(goodId)
-    // setCountGood(countGood)
-    // setPriceGood(priceGood)
-
-    // const totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0) + 200
-    // setPriceCount(totalPrice)
-    // setFinalPrice(totalPrice)
-
-    // console.log({
-    //     decription: `${goodDisc}`,
-    //     goods_id: goodId,
-    //     count_goods: countGood,
-    //     price_goods: priceGood,
-    //     final_price: `${finalPrice}`,
-    // });
   }, [karzinkaTovar]);
-
+  
   const handleSubmit = (e) => {
     e.preventDefault();
-    // https://tyteda.ru
+    if (goodId.includes(null)) {
+      console.error("Некоторые goods_id равны null:", goodId);
+      return; 
+    }
+
+    if (karzinkaTovar.length === 0) {
+      setError("Ваша корзина пуста. Добавьте товары перед оформлением заказа.");
+      return;
+    }
+
+    // Проверка на наличие null в goods_id
+    if (goodId.includes(null)) {
+        console.error("Некоторые goods_id равны null:", goodId);
+        return; 
+    }
+    const goodsToSend = Array.isArray(goodId) ? goodId : [goodId];
+
     axios
       .request({
-        url: "https://tyteda.ru/api/send-order/",
+        url: "https://dali-khinkali.ru/api/send-order/",
         data: {
           decription: `${goodDisc}`,
-          goods_id: goodId,
+          goods_id: goodsToSend,
           count_goods: countGood,
           price_goods: priceGood,
+          address: adress.delivery_address,
+          delivery_time: deliveryTime,
           final_price: `${finalPrice}`,
         },
         headers: {
@@ -259,7 +281,7 @@ export default function Basket({ basketItems, setBasketItems }) {
       .then((response) => {
         axios
           .request({
-            url: "https://tyteda.ru/api/payment/",
+            url: "https://dali-khinkali.ru/api/payment/",
             method: "POST",
             data: {
               service_name: `${goodDisc}`,
@@ -285,7 +307,7 @@ export default function Basket({ basketItems, setBasketItems }) {
       .then((res) => {
         axios
           .patch(
-            "https://tyteda.ru/api/users/me/",
+            "https://dali-khinkali.ru/api/users/me/",
             {
               delivery_address: address, // Обновление адреса доставки в модели пользователя
             },
@@ -308,22 +330,26 @@ export default function Basket({ basketItems, setBasketItems }) {
           });
       })
       .catch((err) => {
-        if (err.response.status === 400) {
-          const errorResponse = err.response.data.error;
-          setError(errorResponse || null);
+        if (err.response) {
+          if (err.response.status === 400) {
+            const errorResponse = err.response.data.error;
+            setError(errorResponse || null);
+          } else {
+            setError("Произошла неизвестная ошибка.");
+            console.log(err, "error on payment");
+          }
         } else {
-          setError("Произошла неизвестная ошибка.");
-          console.log(err, "error on payment");
+          // Обработка случаев, когда нет ответа (например, ошибка сети)
+          setError("Ошибка сети или сервер недоступен.");
+          console.log("Сетевая ошибка:", err);
         }
         setmodal(false);
       });
   };
 
- 
-
   const fetchDeliveryAddress = async () => {
     try {
-      const response = await axios.get("https://tyteda.ru/api/users/me/", {
+      const response = await axios.get("https://dali-khinkali.ru/api/users/me/", {
         headers: {
           Authorization: `Token ${tokenTwo}`,
           "Content-Type": "application/json",
@@ -417,9 +443,13 @@ export default function Basket({ basketItems, setBasketItems }) {
                     type="time"
                     className={b.basket__item__form__label__time}
                     value={delTimeSum}
-                    onChange={(event) => setDelTimeSum(event.target.value)}
+                    // onChange={(event) => setDelTimeSum(event.target.value)}
+                    onChange={handleTimeChange}
                   />
                 </label>
+                {errorMessage && (
+                  <p style={{ color: "red", marginTop: "5px" }}>{errorMessage}</p>
+                )}
 
                 <label className={b.basket__item__form__labelTwo}>
                   <p className={b.basket__item__form__label__text}>

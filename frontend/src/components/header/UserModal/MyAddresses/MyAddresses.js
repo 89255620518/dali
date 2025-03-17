@@ -44,13 +44,15 @@ function MyAddresses({ setPersonalModal }) {
       floor: floor,
       comment: comment,
     });
+
+    console.log(address)
   };
   const [userId, setUserId] = useState(0);
   const token = localStorage.getItem("token");
   useEffect(() => {
-    userId == 0 && userApi.get(token).then((data) => setUserId(data.id));
+    userId === 0 && userApi.get(token).then((data) => setUserId(data.id));
 
-    userId != 0 &&
+    userId !== 0 &&
       userApi
         .getAdress(token, userId)
         .then((data) =>
@@ -64,7 +66,7 @@ function MyAddresses({ setPersonalModal }) {
         .then(() => {
           console.log(userId, address, "--------------");
         });
-  }, [userId, address.delivery_address.length]);
+  }, [userId, address.delivery_address.length, token, address]);
 
   return (
     <div className={styles.MyDetails}>

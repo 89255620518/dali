@@ -20,6 +20,7 @@ import Basket from "./pages/Basket/Basket";
 import { Vozvrat } from "./components/footer/vozvrat/Vozvrat";
 import { PayRull } from './components/footer/vozvrat/PayRull'
 import YandexMetrika from "./components/yandexMetrika/yandexMetrika";
+import { Helmet } from "react-helmet";
 function App() {
   const [add, setAdd] = useState(false);
 
@@ -148,6 +149,11 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <div className="App">
+        <Helmet>
+          <title>Дали-Хинкали кафе грузинской кухни с летней верандой</title>
+          <meta name="description" content="Бесплатная доставка по Орехово-Зуевскому району." />
+          <meta name="yandex-verification" content="c2e397d2d61662dc" />
+        </Helmet>
         <YandexMetrika />
         <Router>
           <ScrollToTop />

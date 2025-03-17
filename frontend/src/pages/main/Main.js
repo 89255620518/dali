@@ -32,7 +32,7 @@ const Main = ({ basketItems, setBasketItems }) => {
   return (
     <div id="/home#homePages">
       <Helmet>
-        <title>Кафе грузинской кухни Дали-Хинкали с летней верандой</title>
+        <title>Дали-Хинкали кафе грузинской кухни с летней верандой</title>
         <meta name="description" content="Бесплатная доставка по Орехово-Зуевскому району." />
         <meta name="yandex-verification" content="c2e397d2d61662dc" />
       </Helmet>

@@ -155,6 +155,7 @@ const BasketComponent = ({
   // const route = useRou
   const sendToBasket = () => {
     window.location.href = "/Basket";
+    closeModal()
   };
   //////////// Молальное окно прошло успешно
   // const [sucessCardReserveTable, setSucessCardReserveTable] = useState(false);
