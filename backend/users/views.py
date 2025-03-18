@@ -25,7 +25,6 @@ class TokenCreateByPhoneView(APIView):
     def post(self, request):
         phone = request.data.get('phone')
         password = request.data.get('password')
-        
 
         if phone is None or password is None:
             return Response(
@@ -64,17 +63,14 @@ def send_order(request):
     price_goods = request.data.get('price_goods', [])
     final_price = request.data.get('final_price', '')
     goods_list = Goods.objects.filter(pk__in=goods_ids)
-
     first_name = user.first_name
     last_name = user.last_name
     phone = user.phone
     email_user = user.email
-
     message = (f"ЗАКАЗ ОТ {last_name} {first_name}\n\n"
                f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\n"
                f"КОММЕНТАРИЙ ОТ ПОЛЬЗОВАТЕЛЯ:\n{description}\n\n"
                f"ЗАКАЗ:\nДАТА ЗАКАЗА: {date}\nАДРЕС ДОСТАВКИ:{address}\n\n\n")
-
     for i, goods in enumerate(goods_list):
         message += (f"ТОВАР {i + 1}:\n"
                     f"НАЗВАНИЕ: {goods.title}\n"
@@ -154,10 +150,8 @@ def send_reservetable(request):
     table_number = request.data.get('table_number', '')
     count_people = request.data.get('count_people', '')
     additional_services = request.data.get('additional_services', '')
-
     if hall not in ['Зал', 'Веранда']:
-        return Response({'error': 'Некорректный выбор зала. Пожалуйста, выберите "Зал" или "Веранда".'}, status=400)
-    
+        return Response({'выберите "Зал" или "Веранда".'}, status=400)
     message = (f"БРОНИРОВАНИЕ СТОЛА ОТ {first_name}\n\n"
                f"НОМЕР ТЕЛЕФОНА: {phone}\n"
                f"ПОЧТА: {email_user}\n"
@@ -167,7 +161,6 @@ def send_reservetable(request):
                f"СОБЫТИЕ: {event}\n"
                f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {date}\n\n"
                f"ДОП. УСЛУГИ: {additional_services}")
-    
     send_mail(
         f"БРОНИРОВАНИЕ СТОЛА ОТ {first_name}",
         message,
