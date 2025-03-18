@@ -75,15 +75,12 @@ const MainReserve = () => {
   const handler = {
     name: (e) => {
       setName(e.target.value);
-      console.log(name);
     },
     phone: (e) => {
       setPhone(e.target.value);
-      console.log(phone);
     },
     optional: (e) => {
       setOptional(e.target.value);
-      console.log(optional);
     },
     time: (e) => {
       setTime(`${e["$d"]}`.slice(15, 34));

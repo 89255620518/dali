@@ -1,5 +1,6 @@
 import base64
 from datetime import datetime
+import locale
 
 import requests
 from django.conf import settings
@@ -24,6 +25,7 @@ class TokenCreateByPhoneView(APIView):
     def post(self, request):
         phone = request.data.get('phone')
         password = request.data.get('password')
+        
 
         if phone is None or password is None:
             return Response(
@@ -51,6 +53,7 @@ class TokenCreateByPhoneView(APIView):
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def send_order(request):
+    locale.setlocale(locale.LC_TIME, 'ru_RU.UTF-8')
     user = request.user
     now = datetime.now()
     date = now.strftime("%d %B %Y, %A %H:%M")
@@ -91,6 +94,7 @@ def send_order(request):
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def send_taxi(request):
+    locale.setlocale(locale.LC_TIME, 'ru_RU.UTF-8')
     date = request.data.get('date', '')
     time = request.data.get('time', '')
     first_name = request.data.get('first_name', '')
@@ -112,6 +116,7 @@ def send_taxi(request):
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def send_banquet(request):
+    locale.setlocale(locale.LC_TIME, 'ru_RU.UTF-8')
     date = request.data.get('date', '')
     first_name = request.data.get('first_name', '')
     phone = request.data.get('phone', '')
@@ -134,10 +139,47 @@ def send_banquet(request):
     )
     return Response({'success': 'Сообщение успешно отправлено'})
 
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def send_reservetable(request):
+    locale.setlocale(locale.LC_TIME, 'ru_RU.UTF-8')
+
+    date = request.data.get('date', '')
+    first_name = request.data.get('first_name', '')
+    phone = request.data.get('phone', '')
+    email_user = request.data.get('email_user', '')
+    event = request.data.get('event', '')
+    hall = request.data.get('hall', '')
+    table_number = request.data.get('table_number', '')
+    count_people = request.data.get('count_people', '')
+    additional_services = request.data.get('additional_services', '')
+
+    if hall not in ['Зал', 'Веранда']:
+        return Response({'error': 'Некорректный выбор зала. Пожалуйста, выберите "Зал" или "Веранда".'}, status=400)
+    
+    message = (f"БРОНИРОВАНИЕ СТОЛА ОТ {first_name}\n\n"
+               f"НОМЕР ТЕЛЕФОНА: {phone}\n"
+               f"ПОЧТА: {email_user}\n"
+               f"ЗАЛ: {hall}\n"
+               f"СТОЛ: {table_number}\n"
+               f"КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
+               f"СОБЫТИЕ: {event}\n"
+               f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {date}\n\n"
+               f"ДОП. УСЛУГИ: {additional_services}")
+    
+    send_mail(
+        f"БРОНИРОВАНИЕ СТОЛА ОТ {first_name}",
+        message,
+        settings.DEFAULT_FROM_EMAIL,
+        [settings.DEFAULT_FROM_EMAIL],
+        fail_silently=False,
+    )
+    return Response({'success': 'Сообщение успешно отправлено'})
 
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def send_hookah(request):
+    locale.setlocale(locale.LC_TIME, 'ru_RU.UTF-8')
     hall = request.data.get('hall', '')
     date = request.data.get('date', '')
     time = request.data.get('time', '')

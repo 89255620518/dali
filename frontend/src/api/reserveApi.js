@@ -22,12 +22,12 @@ export const reserveApi = {
     const headers =
       `${token}`.length > 5
         ? {
-            Authorization: `Token ${token}`,
-            "Content-Type": "application/json",
-          }
+          Authorization: `Token ${token}`,
+          "Content-Type": "application/json",
+        }
         : {
-            "Content-Type": "application/json",
-          };
+          "Content-Type": "application/json",
+        };
     const res = await axios.request({
       url: `${url}/send-hookah/`,
       method: "POST",
@@ -41,12 +41,12 @@ export const reserveApi = {
     const headers =
       `${token}`.length > 5
         ? {
-            Authorization: `Token ${token}`,
-            "Content-Type": "application/json",
-          }
+          Authorization: `Token ${token}`,
+          "Content-Type": "application/json",
+        }
         : {
-            "Content-Type": "application/json",
-          };
+          "Content-Type": "application/json",
+        };
     const res = await axios.request({
       url: `${url}/reservations/`,
       method: "POST",
@@ -59,12 +59,12 @@ export const reserveApi = {
     const headers =
       `${token}`.length > 5
         ? {
-            Authorization: `Token ${token}`,
-            "Content-Type": "application/json",
-          }
+          Authorization: `Token ${token}`,
+          "Content-Type": "application/json",
+        }
         : {
-            "Content-Type": "application/json",
-          };
+          "Content-Type": "application/json",
+        };
     const res = await axios.request({
       url: `${url}/send-taxi/`,
       method: "POST",

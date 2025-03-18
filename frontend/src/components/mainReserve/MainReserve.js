@@ -11,7 +11,7 @@ import Zal from "./zal/Zal";
 import Veranda from "./veranda/Veranda";
 import Regsuccessfully from "./regsuccessfully/Regsuccessfully";
 import dayjs from "dayjs";
-import { reserveApi } from "../../api/reserveApi";
+import { ReserveTableApi } from "../../api/reserveTable";
 import { MobileDatePicker } from "@mui/x-date-pickers/MobileDatePicker";
 
 const MainReserve = () => {
@@ -21,14 +21,22 @@ const MainReserve = () => {
   };
 
   const [showTableNumber, setShowTableNumber] = useState(false);
+  // const [successCard, setSuccessCard] = useState(false);
   //! предупреждение для поля если она не зопльнено
-  const [validationMessage, setValidationMessage] = useState("");
+  const [validationMessage, setValidationMessage] = useState({
+    name: "",
+    phone: "",
+    date: "",
+    time: "",
+    guestsCount: ""
+  });
   const [errors, setErrors] = useState({});
 
   //! Молальное окно прошло успешно
   const [sucessCardReserveTable, setSucessCardReserveTable] = useState(false);
 
   const handlerReserveTable = () => {
+
     let errorMessages = {};
     const maxGuests = place === "Зал" ? 26 : 50;
 
@@ -79,6 +87,7 @@ const MainReserve = () => {
   const [place, setPlace] = useState("");
   const [placeLimit, setPlaceLimit] = useState("");
   const [hall, setHall] = useState("");
+  const [successCard, setSuccessCard] = useState(false);
 
   const handler = {
     name: (e) => {
@@ -179,24 +188,46 @@ const MainReserve = () => {
     },
     submit: () => {
       const data = {
-        room_type: hall,
-        table_number: place,
-        date_time: `${date} ${time}`,
-        num_people: guestsCount,
-        name: name,
+        date: `${date} ${time}`, // Combine date and time
+        first_name: name,        // Use first_name instead of name
         phone: phone,
-        comment: optional,
-        status: "booked",
+        email_user: "",          // Add email_user if needed
+        event: "Событие",        // This might be a constant or from user input
+        hall: hall,              // This should be the selected hall
+        table_number: place,     // This should be the selected table number
+        count_people: guestsCount,
+        additional_services: optional, // Use optional for additional services
       };
-      console.log(date, time)
+
       const token = localStorage.getItem("token");
-      reserveApi
-        .reserveTable(token, data)
-        .then((data) => {
-          handlerReserveTable(true);
+      // reserveApi(token, data)
+      //   .then((data) => {
+      //     setSuccessCard(true);
+      //     setSucessCardReserveTable(true);
+      //   })
+      //   .then(() => {
+      //     setTimeout(() => {
+      //       setSucessCardReserveTable(false);
+      //       setValidationMessage({
+      //         name: "",
+      //         phone: "",
+      //         date: "",
+      //         time: "",
+      //         guestsCount: ""
+      //       });
+      //       // window.location.reload();
+      //     }, 3000);
+      //   })
+      //   .catch((err) => alert(err));
+      // handlerReserveTable();
+      ReserveTableApi(token, data)
+        .then((response) => {
+          if (response.status === 200) {
+            setSuccessCard(true);
+            setSucessCardReserveTable(true);
+          }
         })
-        .catch((err) => alert(err.message));
-      handlerReserveTable();
+        .catch((err) => alert(err));
     },
   };
 
