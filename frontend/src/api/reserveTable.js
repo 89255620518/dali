@@ -3,7 +3,7 @@ import axios from "axios";
 export const ReserveTableApi = async (token, data) => {
     try {
         const res = await axios.request({
-            url: "https://dali-khinkali.ru/api/send_reservetable/",
+            url: "https://dali-khinkali.ru/api/reservetable/",
             data: JSON.stringify(data),
             headers: {
                 Authorization: `Token ${token}`,

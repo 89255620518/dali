@@ -144,7 +144,6 @@ def send_reservetable(request):
     date = request.data.get('date', '')
     first_name = request.data.get('first_name', '')
     phone = request.data.get('phone', '')
-    email_user = request.data.get('email_user', '')
     event = request.data.get('event', '')
     hall = request.data.get('hall', '')
     table_number = request.data.get('table_number', '')
@@ -154,7 +153,6 @@ def send_reservetable(request):
         return Response({'выберите "Зал" или "Веранда".'}, status=400)
     message = (f"БРОНИРОВАНИЕ СТОЛА ОТ {first_name}\n\n"
                f"НОМЕР ТЕЛЕФОНА: {phone}\n"
-               f"ПОЧТА: {email_user}\n"
                f"ЗАЛ: {hall}\n"
                f"СТОЛ: {table_number}\n"
                f"КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
