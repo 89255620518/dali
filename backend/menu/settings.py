@@ -183,4 +183,3 @@ EMAIL_HOST_PASSWORD = '1234567Asd!'
 EMAIL_USE_SSL = True
 DEFAULT_FROM_EMAIL = 'zakaz@dali-khinkali.ru'
 SERVER_EMAIL = 'zakaz@dali-khinkali.ru'
-
