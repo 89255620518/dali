@@ -21,6 +21,7 @@ import { Vozvrat } from "./components/footer/vozvrat/Vozvrat";
 import { PayRull } from './components/footer/vozvrat/PayRull'
 import YandexMetrika from "./components/yandexMetrika/yandexMetrika";
 import { Helmet } from "react-helmet";
+import OplataInfo from "./components/footer/vozvrat/OplataInfo";
 function App() {
   const [add, setAdd] = useState(false);
 
@@ -71,6 +72,7 @@ function App() {
     { component: <HeaderKalyan />, url: "/kalyan" },
     { component: <Vozvrat />, url: "/vozvrat" },
     { component: <PayRull />, url: "/payRull" },
+    { component: <OplataInfo />, url: "/payInfo" },
     {
       component: (
         <Delivery

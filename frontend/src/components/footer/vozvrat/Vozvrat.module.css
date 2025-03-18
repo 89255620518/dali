@@ -91,3 +91,60 @@
 .buttonVozvrat:hover {
   background: #3dbb1e;
 }
+
+.section__oplata {
+  padding: 200px 50px;
+}
+
+.section__container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.oplata__title {
+  font-size: 30px;
+}
+
+.oplata {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.oplata__item {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.oplata__text {
+  font-size: 20px;
+}
+
+@media (max-width: 500px) {
+  .section__oplata {
+    padding: 200px 15px;
+  }
+
+  .oplata__title {
+    font-size: 20px;
+  }
+  .oplata__text {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 501px) and (max-width: 800px) {
+  .section__oplata {
+    padding: 200px 25px;
+  }
+
+  .oplata__title {
+    font-size: 25px;
+  }
+  .oplata__text {
+    font-size: 18px;
+  }
+}

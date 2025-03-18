@@ -313,6 +313,9 @@
     padding: 30px;
   }
 
+  .forPay {
+    flex-direction: column;
+  }
   
 }
 
@@ -340,6 +343,11 @@
 
   .footer__logo {
     margin-bottom: 80px;
+  }
+
+  .footer__body_links {
+    flex-direction: column !important;
+    gap: 50px !important;
   }
 }
 
@@ -394,6 +402,7 @@
   flex-direction: row;
   height: 100%;
   align-items: center;
+  gap: 25px;
 }
 .footer__body_banks {
   display: flex;

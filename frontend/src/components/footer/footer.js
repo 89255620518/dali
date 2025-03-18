@@ -67,11 +67,14 @@ function Footer() {
             </Link>
 
             <div className="forPay">
+              <Link className="footer__copy-center-item__Link" to={"/payRull"}>
+                Правила оплаты
+              </Link>
+              <Link className="footer__copy-center-item__Link" to={"/payInfo"}>
+                Оплата
+              </Link>
               <Link className="footer__copy-center-item__Link" to={"/vozvrat"}>
                 Возврат
-              </Link>
-              <Link className="footer__copy-center-item__Link" to={"/payRull"}>
-                правила оплаты
               </Link>
             </div>
 
