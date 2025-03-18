@@ -293,13 +293,14 @@
 
 .css-cwhad8-MuiDateCalendar-root,
 .css-1g7nc1s-MuiPickersLayout-root {
-  position: absolute;
+  width: 100%;
+    position: relative;
   top: 1px;
   background: white;
   left: -11px;
   border: 1px solid black;
   border-radius: 10px;
-  width: 250px;
+  /* width: 250px; */
   justify-items: center;
 
   button {

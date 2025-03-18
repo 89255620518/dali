@@ -6,7 +6,7 @@ from users.models import User
 
 class Image(models.Model):
     images = models.ImageField(
-        upload_to='backend_media/',
+        upload_to='backend_media',
         verbose_name='Изображение'
     )
     goods = models.ForeignKey(

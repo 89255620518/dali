@@ -18,7 +18,7 @@ urlpatterns = [
     ),
     path('send-order/', send_order, name='send_order'),
     path('send-banquet/', send_banquet, name='send_banquet'),
-    path('send_reservetable/', send_reservetable, name='send_reservetable'),
+    path('send-reservetable/', send_reservetable, name='send_reservetable'),
     path('send-hookah/', send_hookah, name='send_hookah'),
     path('payment/', payment, name='payment'),
     path('send-taxi/', send_taxi, name='send_taxi'),
