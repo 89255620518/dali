@@ -139,6 +139,7 @@ def send_banquet(request):
     )
     return Response({'success': 'Сообщение успешно отправлено'})
 
+
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def send_reservetable(request):
@@ -175,6 +176,7 @@ def send_reservetable(request):
         fail_silently=False,
     )
     return Response({'success': 'Сообщение успешно отправлено'})
+
 
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
