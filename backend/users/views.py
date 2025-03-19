@@ -261,16 +261,18 @@ def payment(request):
         )
 
     # В этой переменной прямая ссылка на оплату с заданными параметрами
+    # invoice_link = f"{server_paykeeper}/invoice/{invoice_id}"
+    link = f"{server_paykeeper}/bill/{invoice_id}/"
     invoice_id = invoice_data['invoice_id']
-    invoice_link = f"{server_paykeeper}/invoice/{invoice_id}"
 
-    send_payment_confirmation(request.user, invoice_link, 'success')
+    send_payment_confirmation(request.user, link, 'success')
 
     # return Response({'success': f'{link}'})
     return Response(
         {
             'success': 'Платеж успешно инициирован.',
-            'invoice_id': invoice_id
+            'invoice_id': invoice_id,
+            'invoice_link': link
         },
         status=status.HTTP_200_OK
     )
