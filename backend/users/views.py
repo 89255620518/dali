@@ -160,8 +160,7 @@ def send_payment_confirmation(user, invoice_link, payment_status):
     first_name = user.first_name
     last_name = user.last_name
     email_user = user.email
-    
-    # Сообщение для пользователя
+
     if payment_status == 'success':
         user_message = (f"Уважаемый(ая) {first_name} {last_name},\n\n"
                         f"Ваш заказ успешно оплачен.\n"
@@ -170,10 +169,9 @@ def send_payment_confirmation(user, invoice_link, payment_status):
     else:
         user_message = (f"Уважаемый(ая) {first_name} {last_name},\n\n"
                         f"К сожалению, ваш заказ не был оплачен.\n"
-                        f"Пожалуйста, проверьте информацию и попробуйте снова.\n\n"
+                        f"Пожалуйста, попробуйте снова.\n\n"
                         f"Если у вас есть вопросы, свяжитесь с нами.")
 
-    
     # Отправка сообщения пользователю
     send_mail(
         f"Подтверждение оплаты от {last_name} {first_name}",
@@ -182,13 +180,14 @@ def send_payment_confirmation(user, invoice_link, payment_status):
         [email_user],
         fail_silently=False,
     )
-    
-    # Сообщение для владельца сайта
-    owner_message = (f"Заказ от {last_name} {first_name} {'успешно' if payment_status == 'success' else 'не'} оплачен.\n"
-                     f"Ссылка на счет: {invoice_link}\n"
-                     f"Email клиента: {email_user}")
-    
-    # Отправка сообщения владельцу сайта
+
+    owner_message = (
+        f"Заказ от {last_name} {first_name} "
+        f"{'успешно' if payment_status == 'success' else 'не'} оплачен.\n"
+        f"Ссылка на счет: {invoice_link}\n"
+        f"Email клиента: {email_user}"
+    )
+
     send_mail(
         f"Уведомление о платеже от {last_name} {first_name}",
         owner_message,
