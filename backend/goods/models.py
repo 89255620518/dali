@@ -2,7 +2,6 @@ from django.core.validators import validate_email
 from django.db import models
 from django.core.mail import send_mail
 from django.conf import settings
-from django.core.exceptions import ValidationError
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
@@ -257,6 +256,7 @@ class Reservation(models.Model):
     def __str__(self):
         return (f"Резерв стола пользователем: {self.user.email} "
                 f"для {self.num_people} человек на {self.date_time}")
+
     def send_confirmation_email(self):
         message = (f"БРОНИРОВАНИЕ СТОЛА ОТ {self.name}\n\n"
                    f"НОМЕР ТЕЛЕФОНА: {self.phone}\n"
@@ -273,7 +273,7 @@ class Reservation(models.Model):
             [settings.DEFAULT_FROM_EMAIL],
             fail_silently=False,
         )
-        
+
         
 @receiver(post_save, sender=Reservation)
 def reservation_created(sender, instance, created, **kwargs):
