@@ -9,6 +9,7 @@ from django.dispatch import receiver
 
 from users.models import User
 
+
 class Image(models.Model):
     images = models.ImageField(
         upload_to='backend_media/',
