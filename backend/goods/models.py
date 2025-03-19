@@ -1,14 +1,13 @@
+from datetime import datetime
 
+from django.conf import settings
+from django.core.mail import send_mail
 from django.core.validators import validate_email
 from django.db import models
-from datetime import datetime
-from django.core.mail import send_mail
-from django.conf import settings
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
 from users.models import User
-
 
 class Image(models.Model):
     images = models.ImageField(
