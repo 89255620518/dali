@@ -125,7 +125,6 @@ const MainReserve = () => {
     const data = {
       date: date,
       count_people: guestsCount,
-      event: "Событие",
       hall: "Зал",
       first_name: name,
       email_user: "---",

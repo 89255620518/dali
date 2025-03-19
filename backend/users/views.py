@@ -113,13 +113,12 @@ def send_banquet(request):
     first_name = request.data.get('first_name', '')
     phone = request.data.get('phone', '')
     email_user = request.data.get('email_user', '')
-    event = request.data.get('event', '')
     hall = request.data.get('hall', '')
     count_people = request.data.get('count_people', '')
     additional_services = request.data.get('additional_services', '')
     message = (f"БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}\n\n"
                f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\nЗАЛ: {hall}\n"
-               f"КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\nСОБЫТИЕ: {event}\n"
+               f"КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
                f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {date}\n\n"
                f"ДОП. УСЛУГИ: {additional_services}")
     send_mail(

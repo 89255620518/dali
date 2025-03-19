@@ -198,7 +198,7 @@ export default function Basket({ basketItems, setBasketItems }) {
     const [hours, minutes] = selectedTime.split(":").map(Number);
     const totalMinutes = hours * 60 + minutes;
 
-    if (totalMinutes >= 23 * 60 || totalMinutes < 11 * 60) {
+    if (totalMinutes >= 23 * 60 || totalMinutes < 12 * 60) {
       setErrorMessage("Заведение не работает в это время.");
     } else {
       setErrorMessage(""); // Сбросить сообщение об ошибке, если время допустимо
