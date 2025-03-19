@@ -65,7 +65,7 @@ def send_order(request):
     last_name = user.last_name
     phone = user.phone
     email_user = user.email
-    message = (f"ЗАКАЗ ОТ {last_name} {first_name}\n\n"
+    message = (f"ЗАКАЗ НА ДОСТАВКУ ОТ {last_name} {first_name}\n\n"
                f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\n"
                f"КОММЕНТАРИЙ ОТ ПОЛЬЗОВАТЕЛЯ:\n{description}\n\n"
                f"ЗАКАЗ:\nДАТА ЗАКАЗА: {date}\nАДРЕС ДОСТАВКИ:{address}\n\n\n")
@@ -284,7 +284,7 @@ def payment(request):
     }
     server_paykeeper = "https://tyteda-1.server.paykeeper.ru"
 
-    user = request.user 
+    user = request.user
     price = request.data.get('price')
     num_order = request.data.get('num_order', '')
     user_data = request.user
