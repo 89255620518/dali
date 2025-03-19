@@ -195,14 +195,7 @@ const MainReserve = () => {
         num_people: guestsCount,
         name: name,
         phone: phone,
-        // date: `${date} ${time}`, // Combine date and time
-        // first_name: name,        // Use first_name instead of name
-        // phone: phone,        // Add email_user if needed
-        // event: "Событие",        // This might be a constant or from user input
-        // hall: hall,              // This should be the selected hall
-        // table_number: place,     // This should be the selected table number
-        // count_people: guestsCount,
-        // additional_services: optional, // Use optional for additional services
+        comment: optional,
       };
 
       const token = localStorage.getItem("token");

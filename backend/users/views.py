@@ -156,6 +156,48 @@ def send_hookah(request):
     return Response({'success': 'Сообщение успешно отправлено'})
 
 
+def send_payment_confirmation(user, invoice_link, payment_status):
+    first_name = user.first_name
+    last_name = user.last_name
+    email_user = user.email
+    
+    # Сообщение для пользователя
+    if payment_status == 'success':
+        user_message = (f"Уважаемый(ая) {first_name} {last_name},\n\n"
+                        f"Ваш заказ успешно оплачен.\n"
+                        f"Ссылка на счет: {invoice_link}\n\n"
+                        f"Спасибо за покупку!")
+    else:
+        user_message = (f"Уважаемый(ая) {first_name} {last_name},\n\n"
+                        f"К сожалению, ваш заказ не был оплачен.\n"
+                        f"Пожалуйста, проверьте информацию и попробуйте снова.\n\n"
+                        f"Если у вас есть вопросы, свяжитесь с нами.")
+
+    
+    # Отправка сообщения пользователю
+    send_mail(
+        f"Подтверждение оплаты от {last_name} {first_name}",
+        user_message,
+        settings.DEFAULT_FROM_EMAIL,
+        [email_user],
+        fail_silently=False,
+    )
+    
+    # Сообщение для владельца сайта
+    owner_message = (f"Заказ от {last_name} {first_name} {'успешно' if payment_status == 'success' else 'не'} оплачен.\n"
+                     f"Ссылка на счет: {invoice_link}\n"
+                     f"Email клиента: {email_user}")
+    
+    # Отправка сообщения владельцу сайта
+    send_mail(
+        f"Уведомление о платеже от {last_name} {first_name}",
+        owner_message,
+        settings.DEFAULT_FROM_EMAIL,
+        [settings.DEFAULT_FROM_EMAIL],  # Убедитесь, что вы добавили этот адрес в настройки
+        fail_silently=False,
+    )
+
+
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
 def payment(request):
@@ -209,11 +251,18 @@ def payment(request):
     invoice_data = invoice_response.json()
 
     # В ответе должно быть поле invoice_id, иначе - ошибка
+    # if 'invoice_id' not in invoice_data:
+    #     raise Exception("Invoice ID not found.")
+    # invoice_id = invoice_data['invoice_id']
     if 'invoice_id' not in invoice_data:
-        raise Exception("Invoice ID not found.")
-    invoice_id = invoice_data['invoice_id']
+        send_payment_confirmation(request.user, '', 'failed')
+        return Response({'error': 'Invoice ID not found.'}, status=status.HTTP_400_BAD_REQUEST)
 
     # В этой переменной прямая ссылка на оплату с заданными параметрами
-    link = f"{server_paykeeper}/bill/{invoice_id}/"
+    invoice_id = invoice_data['invoice_id']
+    invoice_link = f"{server_paykeeper}/invoice/{invoice_id}"
 
-    return Response({'success': f'{link}'})
+    send_payment_confirmation(request.user, invoice_link, 'success')
+
+    # return Response({'success': f'{link}'})
+    return Response({'success': 'Платеж успешно инициирован.', 'invoice_id': invoice_id}, status=status.HTTP_200_OK)
