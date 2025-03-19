@@ -274,9 +274,8 @@ class Reservation(models.Model):
             fail_silently=False,
         )
 
-        
+
 @receiver(post_save, sender=Reservation)
 def reservation_created(sender, instance, created, **kwargs):
     if created:
         instance.send_confirmation_email()
-        
