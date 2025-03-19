@@ -30,7 +30,7 @@ const Item = styled(Paper)(({ theme }) => ({
 
 const Main = ({ basketItems, setBasketItems }) => {
   return (
-    <div id="/home#homePages">
+    <div id="/">
       <Helmet>
         <title>Дали-Хинкали кафе грузинской кухни с летней верандой</title>
         <meta name="description" content="Бесплатная доставка по Орехово-Зуевскому району." />
