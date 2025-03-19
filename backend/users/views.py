@@ -197,6 +197,81 @@ def send_payment_confirmation(user, invoice_link, payment_status):
     )
 
 
+# @api_view(["POST"])
+# @permission_classes([IsAuthenticated])
+# def payment(request):
+#     user = "admin"
+#     password = "2a0bc5f99012"
+#     base64_auth = base64.b64encode(f"{user}:{password}".encode()).decode()
+#     headers = {
+#         'Content-Type': 'application/x-www-form-urlencoded',
+#         'Authorization': f'Basic {base64_auth}'
+#     }
+#     server_paykeeper = "https://tyteda-1.server.paykeeper.ru"
+
+#     price = request.data.get('price')
+#     num_order = request.data.get('num_order', '')
+#     user_data = request.user
+#     client_id = user_data.last_name + ' ' + user_data.first_name
+#     client_email = user_data.email
+#     service_name = request.data.get('service_name', '')
+#     client_phone = user_data.phone
+#     if not price or not num_order or not service_name:
+#         return Response(
+#             {'error': 'Отсутствуют обязательные поля в запросе'},
+#             status=status.HTTP_400_BAD_REQUEST
+#         )
+#     payment_data = {
+#         "pay_amount": int(price),
+#         "clientid": client_id,
+#         "orderid": num_order,
+#         "client_email": client_email,
+#         "service_name": service_name,
+#         "client_phone": f"{client_phone}"
+#     }
+
+#     # Готовим первый запрос на получение токена безопасности
+#     uri = "/info/settings/token/"
+#     token_response = requests.get(server_paykeeper + uri, headers=headers)
+#     token_data = token_response.json()
+
+#     # В ответе должно быть заполнено поле token, иначе - ошибка
+#     if 'token' not in token_data:
+#         raise Exception("Token not found.")
+#     token = token_data['token']
+
+#     # Готовим запрос 3.4 JSON API на получение счёта
+#     uri = "/change/invoice/preview/"
+#     invoice_response = requests.post(
+#         f"{server_paykeeper}{uri}",
+#         headers=headers,
+#         data=payment_data
+#     )
+#     invoice_data = invoice_response.json()
+
+#     # Формируем список POST параметров
+#     payment_data['token'] = token
+#     invoice_response = requests.post(
+#         server_paykeeper + uri,
+#         headers=headers,
+#         data=payment_data
+#     )
+#     invoice_data = invoice_response.json()
+
+#     # В ответе должно быть поле invoice_id, иначе - ошибка
+#     if 'invoice_id' not in invoice_data:
+#         send_payment_confirmation(request.user, '', 'failed')
+#         return Response(
+#             {'error': 'Invoice ID not found.'},
+#             status=status.HTTP_400_BAD_REQUEST
+#         )
+
+#     invoice_id = invoice_data['invoice_id']
+#     link = f"{server_paykeeper}/bill/{invoice_id}/"
+
+#     send_payment_confirmation(request.user, link, 'success')
+
+#     return Response({'success': f'{link}'})
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
 def payment(request):
@@ -209,6 +284,7 @@ def payment(request):
     }
     server_paykeeper = "https://tyteda-1.server.paykeeper.ru"
 
+    user = request.user 
     price = request.data.get('price')
     num_order = request.data.get('num_order', '')
     user_data = request.user
@@ -216,11 +292,13 @@ def payment(request):
     client_email = user_data.email
     service_name = request.data.get('service_name', '')
     client_phone = user_data.phone
+
     if not price or not num_order or not service_name:
         return Response(
             {'error': 'Отсутствуют обязательные поля в запросе'},
             status=status.HTTP_400_BAD_REQUEST
         )
+
     payment_data = {
         "pay_amount": int(price),
         "clientid": client_id,
@@ -242,12 +320,6 @@ def payment(request):
 
     # Готовим запрос 3.4 JSON API на получение счёта
     uri = "/change/invoice/preview/"
-    invoice_response = requests.post(
-        f"{server_paykeeper}{uri}",
-        headers=headers,
-        data=payment_data
-    )
-    invoice_data = invoice_response.json()
 
     # Формируем список POST параметров
     payment_data['token'] = token
@@ -260,15 +332,25 @@ def payment(request):
 
     # В ответе должно быть поле invoice_id, иначе - ошибка
     if 'invoice_id' not in invoice_data:
-        send_payment_confirmation(request.user, '', 'failed')
-        return Response(
-            {'error': 'Invoice ID not found.'},
-            status=status.HTTP_400_BAD_REQUEST
-        )
-
+        raise Exception("Invoice ID not found.")
     invoice_id = invoice_data['invoice_id']
+
+    # В этой переменной прямая ссылка на оплату с заданными параметрами
     link = f"{server_paykeeper}/bill/{invoice_id}/"
 
-    send_payment_confirmation(request.user, link, 'success')
-
     return Response({'success': f'{link}'})
+
+
+def payment_webhook(request):
+    # Извлечение необходимых данных из запроса
+    payment_status = request.data.get('payment_status')
+
+    user = request.user
+
+    if payment_status == 'success':
+        invoice_link = request.data.get('invoice_link')
+        send_payment_confirmation(user, invoice_link, 'success')
+    else:
+        send_payment_confirmation(user, '', 'failed')
+
+    return Response({'status': 'received'}, status=status.HTTP_200_OK)
