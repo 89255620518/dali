@@ -1,12 +1,18 @@
 from django.core.validators import validate_email
 from django.db import models
+from django.core.mail import send_mail
+from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+
 
 from users.models import User
 
 
 class Image(models.Model):
     images = models.ImageField(
-        upload_to='backend_media',
+        upload_to='backend_media/',
         verbose_name='Изображение'
     )
     goods = models.ForeignKey(
@@ -251,3 +257,26 @@ class Reservation(models.Model):
     def __str__(self):
         return (f"Резерв стола пользователем: {self.user.email} "
                 f"для {self.num_people} человек на {self.date_time}")
+    def send_confirmation_email(self):
+        message = (f"БРОНИРОВАНИЕ СТОЛА ОТ {self.name}\n\n"
+                   f"НОМЕР ТЕЛЕФОНА: {self.phone}\n"
+                   f"ПОЧТА: {self.user.email}\n"
+                   f"ТИП ПОМЕЩЕНИЯ: {self.room_type}\n"
+                   f"НОМЕР СТОЛА: {self.table_number}\n"
+                   f"КОЛИЧЕСТВО ГОСТЕЙ: {self.num_people}\n"
+                   f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {self.date_time}\n\n"
+                   f"КОММЕНТАРИЙ: {self.comment or 'Нет комментариев'}")
+        send_mail(
+            f"БРОНИРОВАНИЕ СТОЛА ОТ {self.name}",
+            message,
+            settings.DEFAULT_FROM_EMAIL,
+            [settings.DEFAULT_FROM_EMAIL],
+            fail_silently=False,
+        )
+        
+        
+@receiver(post_save, sender=Reservation)
+def reservation_created(sender, instance, created, **kwargs):
+    if created:
+        instance.send_confirmation_email()
+        

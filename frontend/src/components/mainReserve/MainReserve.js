@@ -12,6 +12,7 @@ import Veranda from "./veranda/Veranda";
 import Regsuccessfully from "./regsuccessfully/Regsuccessfully";
 import dayjs from "dayjs";
 import { ReserveTableApi } from "../../api/reserveTable";
+import { reserveApi } from '../../api/reserveApi';
 import { MobileDatePicker } from "@mui/x-date-pickers/MobileDatePicker";
 
 const MainReserve = () => {
@@ -188,45 +189,53 @@ const MainReserve = () => {
     },
     submit: () => {
       const data = {
-        date: `${date} ${time}`, // Combine date and time
-        first_name: name,        // Use first_name instead of name
-        phone: phone,        // Add email_user if needed
-        event: "Событие",        // This might be a constant or from user input
-        hall: hall,              // This should be the selected hall
-        table_number: place,     // This should be the selected table number
-        count_people: guestsCount,
-        additional_services: optional, // Use optional for additional services
+        room_type: hall,
+        table_number: place,
+        date_time: `${date} ${time}`,
+        num_people: guestsCount,
+        name: name,
+        phone: phone,
+        // date: `${date} ${time}`, // Combine date and time
+        // first_name: name,        // Use first_name instead of name
+        // phone: phone,        // Add email_user if needed
+        // event: "Событие",        // This might be a constant or from user input
+        // hall: hall,              // This should be the selected hall
+        // table_number: place,     // This should be the selected table number
+        // count_people: guestsCount,
+        // additional_services: optional, // Use optional for additional services
       };
 
       const token = localStorage.getItem("token");
-      // reserveApi(token, data)
-      //   .then((data) => {
-      //     setSuccessCard(true);
-      //     setSucessCardReserveTable(true);
-      //   })
-      //   .then(() => {
-      //     setTimeout(() => {
-      //       setSucessCardReserveTable(false);
-      //       setValidationMessage({
-      //         name: "",
-      //         phone: "",
-      //         date: "",
-      //         time: "",
-      //         guestsCount: ""
-      //       });
-      //       // window.location.reload();
-      //     }, 3000);
+      console.log(token, 'token', data, 'data')
+      reserveApi.reserveTable(token, data)
+        .then((data) => {
+          setSuccessCard(true);
+          setSucessCardReserveTable(true);
+        })
+        .then(() => {
+          setTimeout(() => {
+            setSucessCardReserveTable(false);
+            setValidationMessage({
+              name: "",
+              phone: "",
+              date: "",
+              time: "",
+              guestsCount: ""
+            });
+            // window.location.reload();
+          }, 3000);
+        })
+        .catch((err) => alert(err));
+      handlerReserveTable();
+      // ReserveTableApi(token, data)
+      //   .then((response) => {
+      //     if (response.status === 200) {
+      //       setSuccessCard(true);
+      //       setSucessCardReserveTable(true);
+      //     }
       //   })
       //   .catch((err) => alert(err));
       // handlerReserveTable();
-      ReserveTableApi(token, data)
-        .then((response) => {
-          if (response.status === 200) {
-            setSuccessCard(true);
-            setSucessCardReserveTable(true);
-          }
-        })
-        .catch((err) => alert(err));
     },
   };
 
