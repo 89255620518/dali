@@ -1,4 +1,3 @@
-
 from django.core.validators import validate_email
 from django.db import models
 from datetime import datetime
@@ -8,6 +7,7 @@ from django.db.models.signals import post_save
 from django.dispatch import receiver
 
 from users.models import User
+
 
 
 class Image(models.Model):
@@ -259,7 +259,7 @@ class Reservation(models.Model):
                 f"для {self.num_people} человек на {self.date_time}")
 
     def format_datetime(self):
-        
+
         original_format = "%a %b %d %Y %H:%M"
         new_format = "%d %B %Y %H:%M"
 
