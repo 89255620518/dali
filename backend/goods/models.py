@@ -1,3 +1,4 @@
+
 from django.core.validators import validate_email
 from django.db import models
 from datetime import datetime
@@ -7,7 +8,6 @@ from django.db.models.signals import post_save
 from django.dispatch import receiver
 
 from users.models import User
-
 
 
 class Image(models.Model):
