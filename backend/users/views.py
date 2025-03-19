@@ -264,7 +264,6 @@ def payment(request):
     # invoice_link = f"{server_paykeeper}/invoice/{invoice_id}"
     invoice_id = invoice_data['invoice_id']
     link = f"{server_paykeeper}/bill/{invoice_id}/"
-    
 
     send_payment_confirmation(request.user, link, 'success')
 
