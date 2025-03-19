@@ -192,7 +192,7 @@ def send_payment_confirmation(user, invoice_link, payment_status):
         f"Уведомление о платеже от {last_name} {first_name}",
         owner_message,
         settings.DEFAULT_FROM_EMAIL,
-        [settings.DEFAULT_FROM_EMAIL],  # Убедитесь, что вы добавили этот адрес в настройки
+        [settings.DEFAULT_FROM_EMAIL],
         fail_silently=False,
     )
 
@@ -255,7 +255,10 @@ def payment(request):
     # invoice_id = invoice_data['invoice_id']
     if 'invoice_id' not in invoice_data:
         send_payment_confirmation(request.user, '', 'failed')
-        return Response({'error': 'Invoice ID not found.'}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(
+            {'error': 'Invoice ID not found.'},
+            status=status.HTTP_400_BAD_REQUEST
+        )
 
     # В этой переменной прямая ссылка на оплату с заданными параметрами
     invoice_id = invoice_data['invoice_id']
@@ -264,4 +267,10 @@ def payment(request):
     send_payment_confirmation(request.user, invoice_link, 'success')
 
     # return Response({'success': f'{link}'})
-    return Response({'success': 'Платеж успешно инициирован.', 'invoice_id': invoice_id}, status=status.HTTP_200_OK)
+    return Response(
+        {
+            'success': 'Платеж успешно инициирован.',
+            'invoice_id': invoice_id
+        },
+        status=status.HTTP_200_OK
+    )
