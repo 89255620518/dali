@@ -30,6 +30,10 @@ export default function Businesslunch({ basketItems, setBasketItems }) {
 
   return (
     <>
+      <Helmet>
+        <title>Дали-Хинкали бизнес-ланч грузинской кухни </title>
+        <meta name="description" content="Бизнес-ланч от 250р в Дали-Хинкали позволяет сэкономить время и деньги, не жертвуя качеством." />
+      </Helmet>
       <div
         className={styles.containerBackground}
         style={{
@@ -39,10 +43,6 @@ export default function Businesslunch({ basketItems, setBasketItems }) {
           backgroundSize: "cover",
         }}
       >
-        <Helmet>
-          <title>Дали-Хинкали бизнес-ланч грузинской кухни </title>
-          <meta name="description" content="Бизнес-ланч от 250р в Дали-Хинкали позволяет сэкономить время и деньги, не жертвуя качеством." />
-        </Helmet>
         <div className={styles.ContainerLunchTitle}>
           <div className={styles.LunchTime}>
             Ежедневно

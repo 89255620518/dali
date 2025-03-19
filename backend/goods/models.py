@@ -1,3 +1,4 @@
+
 from django.core.validators import validate_email
 from django.db import models
 from datetime import datetime
@@ -5,7 +6,6 @@ from django.core.mail import send_mail
 from django.conf import settings
 from django.db.models.signals import post_save
 from django.dispatch import receiver
-
 
 from users.models import User
 
@@ -257,15 +257,15 @@ class Reservation(models.Model):
     def __str__(self):
         return (f"Резерв стола пользователем: {self.user.email} "
                 f"для {self.num_people} человек на {self.date_time}")
-    
+
     def format_datetime(self):
-        # Предполагаем, что self.date_time - это строка в формате 'Wed Mar 26 2025 12:00'
-        original_format = "%a %b %d %Y %H:%M"
-        new_format = "%d %B %Y %H:%M"  # Формат: '26 марта 2025 12:00'
         
+        original_format = "%a %b %d %Y %H:%M"
+        new_format = "%d %B %Y %H:%M"
+
         # Преобразуем строку в объект datetime
         dt = datetime.strptime(self.date_time, original_format)
-        
+
         # Преобразуем объект datetime обратно в строку в новом формате
         return dt.strftime(new_format)
 
