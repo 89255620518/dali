@@ -242,14 +242,20 @@ def payment(request):
 
     # Готовим запрос 3.4 JSON API на получение счёта
     uri = "/change/invoice/preview/"
-    invoice_response = requests.post(server_paykeeper + uri, headers=headers, data=payment_data)
+    invoice_response = requests.post(
+        f"{server_paykeeper}{uri}",
+        headers=headers,
+        data=payment_data
+    )
     invoice_data = invoice_response.json()
 
     # Формируем список POST параметров
     payment_data['token'] = token
-    invoice_response = requests.post(server_paykeeper + uri, 
-                                    headers=headers,
-                                    data=payment_data)
+    invoice_response = requests.post(
+        server_paykeeper + uri, 
+        headers=headers,
+        data=payment_data
+    )
     invoice_data = invoice_response.json()
 
     # В ответе должно быть поле invoice_id, иначе - ошибка
