@@ -252,7 +252,7 @@ def payment(request):
     # Формируем список POST параметров
     payment_data['token'] = token
     invoice_response = requests.post(
-        server_paykeeper + uri, 
+        server_paykeeper + uri,
         headers=headers,
         data=payment_data
     )
