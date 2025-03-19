@@ -242,17 +242,17 @@ def payment(request):
 
     # Готовим запрос 3.4 JSON API на получение счёта
     uri = "/change/invoice/preview/"
+    invoice_response = requests.post(server_paykeeper + uri, headers=headers, data=payment_data)
+    invoice_data = invoice_response.json()
 
     # Формируем список POST параметров
     payment_data['token'] = token
-    invoice_response = requests.post(server_paykeeper + uri, headers=headers,
-                                     data=payment_data)
+    invoice_response = requests.post(server_paykeeper + uri, 
+                                    headers=headers,
+                                    data=payment_data)
     invoice_data = invoice_response.json()
 
     # В ответе должно быть поле invoice_id, иначе - ошибка
-    # if 'invoice_id' not in invoice_data:
-    #     raise Exception("Invoice ID not found.")
-    # invoice_id = invoice_data['invoice_id']
     if 'invoice_id' not in invoice_data:
         send_payment_confirmation(request.user, '', 'failed')
         return Response(
@@ -260,19 +260,9 @@ def payment(request):
             status=status.HTTP_400_BAD_REQUEST
         )
 
-    # В этой переменной прямая ссылка на оплату с заданными параметрами
-    # invoice_link = f"{server_paykeeper}/invoice/{invoice_id}"
     invoice_id = invoice_data['invoice_id']
     link = f"{server_paykeeper}/bill/{invoice_id}/"
 
     send_payment_confirmation(request.user, link, 'success')
 
-    # return Response({'success': f'{link}'})
-    return Response(
-        {
-            'success': 'Платеж успешно инициирован.',
-            'invoice_id': invoice_id,
-            'invoice_link': link
-        },
-        status=status.HTTP_200_OK
-    )
+    return Response({'success': f'{link}'})
