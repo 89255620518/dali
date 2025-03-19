@@ -1,5 +1,6 @@
 from django.core.validators import validate_email
 from django.db import models
+from datetime import datetime
 from django.core.mail import send_mail
 from django.conf import settings
 from django.db.models.signals import post_save
@@ -256,15 +257,27 @@ class Reservation(models.Model):
     def __str__(self):
         return (f"Резерв стола пользователем: {self.user.email} "
                 f"для {self.num_people} человек на {self.date_time}")
+    
+    def format_datetime(self):
+        # Предполагаем, что self.date_time - это строка в формате 'Wed Mar 26 2025 12:00'
+        original_format = "%a %b %d %Y %H:%M"
+        new_format = "%d %B %Y %H:%M"  # Формат: '26 марта 2025 12:00'
+        
+        # Преобразуем строку в объект datetime
+        dt = datetime.strptime(self.date_time, original_format)
+        
+        # Преобразуем объект datetime обратно в строку в новом формате
+        return dt.strftime(new_format)
 
     def send_confirmation_email(self):
+        formatted_date_time = self.format_datetime()
         message = (f"БРОНИРОВАНИЕ СТОЛА ОТ {self.name}\n\n"
                    f"НОМЕР ТЕЛЕФОНА: {self.phone}\n"
                    f"ПОЧТА: {self.user.email}\n"
                    f"ТИП ПОМЕЩЕНИЯ: {self.room_type}\n"
                    f"НОМЕР СТОЛА: {self.table_number}\n"
                    f"КОЛИЧЕСТВО ГОСТЕЙ: {self.num_people}\n"
-                   f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {self.date_time}\n\n"
+                   f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {formatted_date_time}\n\n"
                    f"КОММЕНТАРИЙ: {self.comment or 'Нет комментариев'}")
         send_mail(
             f"БРОНИРОВАНИЕ СТОЛА ОТ {self.name}",

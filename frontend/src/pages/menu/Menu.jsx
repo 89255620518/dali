@@ -12,6 +12,7 @@ import DishesOnTheGrill from "./dishesOnTheGrill/DishesOnTheGrill";
 import Sauces from "./sauces/Sauces";
 import Bread from "./bread/Bread";
 import Dessert from "./dessert/Dessert";
+import { Helmet } from "react-helmet";
 
 const Pages = [
   { name: "Салаты", url: "" },
@@ -97,6 +98,10 @@ const Menu = ({ basketItems, setBasketItems }) => {
 
   return (
     <div className="_container">
+      <Helmet>
+        <title>Дали-Хинкали меню грузинской кухни</title>
+        <meta name="description" content="Откройте для себя разнообразие грузинской кухни Дали-Хинкали в нашем меню!" />
+      </Helmet>
       <div className={styles.bannerContainer}>
         <div className={styles.navLink}>
           {Pages.map((page) => (
