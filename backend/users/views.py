@@ -1,6 +1,5 @@
 import base64
 from datetime import datetime
-import locale
 
 import requests
 from django.conf import settings
@@ -89,7 +88,6 @@ def send_order(request):
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def send_taxi(request):
-    locale.setlocale(locale.LC_TIME, 'ru_RU.UTF-8')
     date = request.data.get('date', '')
     time = request.data.get('time', '')
     first_name = request.data.get('first_name', '')
@@ -111,7 +109,6 @@ def send_taxi(request):
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def send_banquet(request):
-    locale.setlocale(locale.LC_TIME, 'ru_RU.UTF-8')
     date = request.data.get('date', '')
     first_name = request.data.get('first_name', '')
     phone = request.data.get('phone', '')
@@ -138,7 +135,6 @@ def send_banquet(request):
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def send_hookah(request):
-    locale.setlocale(locale.LC_TIME, 'ru_RU.UTF-8')
     hall = request.data.get('hall', '')
     date = request.data.get('date', '')
     time = request.data.get('time', '')
