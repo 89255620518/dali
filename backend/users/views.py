@@ -75,6 +75,13 @@ def send_order(request):
                     f"КОЛИЧЕСТВО: {count_goods[i]}\n"
                     f"ЦЕНА: {price_goods[i]}\n\n")
     message += f"ОБЩАЯ СУММА: {final_price}"
+    send_mail(
+        f"ЗАКАЗ НА ДОСТАВКУ ОТ {last_name} {first_name}",
+        message,
+        settings.DEFAULT_FROM_EMAIL,
+        [settings.DEFAULT_FROM_EMAIL],
+        fail_silently=False,
+    )
     return Response({'success': 'Сообщение успешно отправлено'})
 
 
@@ -147,46 +154,6 @@ def send_hookah(request):
         fail_silently=False,
     )
     return Response({'success': 'Сообщение успешно отправлено'})
-
-
-def send_payment_confirmation(user, link, message):
-    first_name = user.first_name
-    last_name = user.last_name
-    email_user = user.email
-
-    if link == 'success':
-        user_message = (f"Уважаемый(ая) {first_name} {last_name},\n\n"
-                        f"Ваш заказ успешно оплачен.\n"
-                        f"Спасибо за покупку!")
-    else:
-        user_message = (f"Уважаемый(ая) {first_name} {last_name},\n\n"
-                        f"К сожалению, ваш заказ не был оплачен.\n"
-                        f"Пожалуйста, попробуйте снова.\n\n"
-                        f"Если у вас есть вопросы, свяжитесь с нами.")
-
-    # Отправка сообщения пользователю
-    send_mail(
-        f"Подтверждение оплаты от {last_name} {first_name}",
-        user_message,
-        settings.DEFAULT_FROM_EMAIL,
-        [email_user],
-        fail_silently=False,
-    )
-
-    owner_message = (
-        f"Заказ от {last_name} {first_name} "
-        f"{'успешно' if link == 'оплачен' else 'не'} оплачен.\n"
-        f"Email клиента: {email_user}"
-        f"Детали заказа:\n{message}"
-    )
-
-    send_mail(
-        f"Уведомление о платеже от {last_name} {first_name}",
-        owner_message,
-        settings.DEFAULT_FROM_EMAIL,
-        [settings.DEFAULT_FROM_EMAIL],
-        fail_silently=False,
-    )
 
 
 # @api_view(["POST"])
@@ -331,4 +298,4 @@ def payment(request):
     # В этой переменной прямая ссылка на оплату с заданными параметрами
     link = f"{server_paykeeper}/bill/{invoice_id}/"
 
-    return Response({'success': f'{link}', 'payment_status': 'success'})
+    return Response({'success': f'{link}', 'payment_status': 'success', })
