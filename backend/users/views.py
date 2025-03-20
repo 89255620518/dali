@@ -1,5 +1,4 @@
 import base64
-import logging
 from datetime import datetime
 
 import requests
@@ -62,7 +61,6 @@ def send_order(request):
     price_goods = request.data.get('price_goods', [])
     final_price = request.data.get('final_price', '')
     goods_list = Goods.objects.filter(pk__in=goods_ids)
-    payment_status = request.data.get('payment_status', 'Не указано')
     first_name = user.first_name
     last_name = user.last_name
     phone = user.phone
@@ -317,7 +315,7 @@ def payment(request):
     # В ответе должно быть заполнено поле token, иначе - ошибка
     if 'token' not in token_data:
         payment_status = 'не оплачена'
-        return Response({'error': 'Не удалось получить токен'}, status=status.HTTP_400_BAD_REQUEST)
+        return Response({'error': 'Не удалось получить токен'}, status=400)
 
     token = token_data['token']
 
@@ -336,7 +334,7 @@ def payment(request):
     # В ответе должно быть поле invoice_id, иначе - ошибка
     if 'invoice_id' not in invoice_data:
         payment_status = 'не оплачена'
-        return Response({'error': 'Не удалось получить ID счета'}, status=status.HTTP_400_BAD_REQUEST)
+        return Response({'error': 'Не удалось получить ID'}, status=400)
 
     invoice_id = invoice_data['invoice_id']
 
