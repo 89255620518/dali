@@ -373,12 +373,12 @@ def get_payment_error_message(payment_status):
     if payment_status == 'cancel':
         return "Вы отменили оплату."
     elif payment_status == 'invalid_data':
-        return "Вы ввели некорректные данные – имя держателя, номер карты, срок действия или CVV/CVC-код."
+        return "Некорректные данные: имя, номер карты, срок или CVV/CVC."
     elif payment_status == 'insufficient_funds':
         return "На Вашей карте недостаточно средств."
     elif payment_status == '3d_secure_failed':
-        return "Ваша карта защищена 3D-secure, но Вы не получили средство для подтверждения транзакции."
+        return "Ваша карта защищена 3D-secure, но не получено подтверждение."
     elif payment_status == 'bank_restriction':
-        return "Банк, выпустивший Вашу карту, запрещает делать покупки в интернете."
+        return "Ваш банк запрещает покупки в интернете с этой картой."
     else:
         return "Произошла ошибка при обработке платежа."
