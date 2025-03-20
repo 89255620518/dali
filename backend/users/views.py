@@ -62,6 +62,7 @@ def send_order(request):
     price_goods = request.data.get('price_goods', [])
     final_price = request.data.get('final_price', '')
     goods_list = Goods.objects.filter(pk__in=goods_ids)
+    payment_status = request.data.get('payment_status', 'Не указано')
     first_name = user.first_name
     last_name = user.last_name
     phone = user.phone
@@ -76,13 +77,13 @@ def send_order(request):
                     f"КОЛИЧЕСТВО: {count_goods[i]}\n"
                     f"ЦЕНА: {price_goods[i]}\n\n")
     message += f"ОБЩАЯ СУММА: {final_price}"
-    send_mail(
-        f"ЗАКАЗ ОТ {last_name} {first_name}",
-        message,
-        settings.DEFAULT_FROM_EMAIL,
-        [settings.DEFAULT_FROM_EMAIL],
-        fail_silently=False,
-    )
+    # send_mail(
+    #     f"ЗАКАЗ ОТ {last_name} {first_name}",
+    #     message,
+    #     settings.DEFAULT_FROM_EMAIL,
+    #     [settings.DEFAULT_FROM_EMAIL],
+    #     fail_silently=False,
+    # )
     return Response({'success': 'Сообщение успешно отправлено'})
 
 
@@ -157,15 +158,14 @@ def send_hookah(request):
     return Response({'success': 'Сообщение успешно отправлено'})
 
 
-def send_payment_confirmation(user, invoice_link, payment_status):
+def send_payment_confirmation(user, payment_status, message):
     first_name = user.first_name
     last_name = user.last_name
     email_user = user.email
 
-    if payment_status == 'success':
+    if payment_status == 'оплачен':
         user_message = (f"Уважаемый(ая) {first_name} {last_name},\n\n"
                         f"Ваш заказ успешно оплачен.\n"
-                        f"Ссылка на счет: {invoice_link}\n\n"
                         f"Спасибо за покупку!")
     else:
         user_message = (f"Уважаемый(ая) {first_name} {last_name},\n\n"
@@ -184,14 +184,14 @@ def send_payment_confirmation(user, invoice_link, payment_status):
 
     owner_message = (
         f"Заказ от {last_name} {first_name} "
-        f"{'успешно' if payment_status == 'success' else 'не'} оплачен.\n"
-        f"Ссылка на счет: {invoice_link}\n"
+        f"{'успешно' if payment_status == 'оплачен' else 'не'} оплачен.\n"
         f"Email клиента: {email_user}"
     )
 
     send_mail(
         f"Уведомление о платеже от {last_name} {first_name}",
         owner_message,
+        message,
         settings.DEFAULT_FROM_EMAIL,
         [settings.DEFAULT_FROM_EMAIL],
         fail_silently=False,
@@ -316,7 +316,9 @@ def payment(request):
 
     # В ответе должно быть заполнено поле token, иначе - ошибка
     if 'token' not in token_data:
-        raise Exception("Token not found.")
+        payment_status = 'не оплачена'
+        return Response({'error': 'Не удалось получить токен'}, status=status.HTTP_400_BAD_REQUEST)
+
     token = token_data['token']
 
     # Готовим запрос 3.4 JSON API на получение счёта
@@ -333,52 +335,14 @@ def payment(request):
 
     # В ответе должно быть поле invoice_id, иначе - ошибка
     if 'invoice_id' not in invoice_data:
-        raise Exception("Invoice ID not found.")
+        payment_status = 'не оплачена'
+        return Response({'error': 'Не удалось получить ID счета'}, status=status.HTTP_400_BAD_REQUEST)
+
     invoice_id = invoice_data['invoice_id']
 
     # В этой переменной прямая ссылка на оплату с заданными параметрами
     link = f"{server_paykeeper}/bill/{invoice_id}/"
 
-    return Response({'success': f'{link}'})
+    payment_status = 'оплачен'
 
-
-logger = logging.getLogger(__name__)
-
-
-def payment_webhook(request):
-    # Извлечение необходимых данных из запроса
-    payment_status = request.data.get('payment_status')
-    logger.info("Webhook received: %s", payment_status)
-
-    user = request.user
-
-    if payment_status == 'success':
-        invoice_link = request.data.get('invoice_link')
-        send_payment_confirmation(user, invoice_link, 'success')
-    else:
-        # Уведомление об ошибке платежа
-        error_message = get_payment_error_message(payment_status)
-        send_payment_confirmation(user, error_message, 'failed')
-    # if payment_status == 'success':
-    #     invoice_link = request.data.get('invoice_link')
-    #     send_payment_confirmation(user, invoice_link, 'success')
-    # else:
-    #     send_payment_confirmation(user, '', 'failed')
-
-    # return Response({'status': 'received'}, status=status.HTTP_200_OK)
-
-
-def get_payment_error_message(payment_status):
-    # Здесь можно добавить логику для определения сообщения об ошибке
-    if payment_status == 'cancel':
-        return "Вы отменили оплату."
-    elif payment_status == 'invalid_data':
-        return "Некорректные данные: имя, номер карты, срок или CVV/CVC."
-    elif payment_status == 'insufficient_funds':
-        return "На Вашей карте недостаточно средств."
-    elif payment_status == '3d_secure_failed':
-        return "Ваша карта защищена 3D-secure, но не получено подтверждение."
-    elif payment_status == 'bank_restriction':
-        return "Ваш банк запрещает покупки в интернете с этой картой."
-    else:
-        return "Произошла ошибка при обработке платежа."
+    return Response({'success': f'{link}', 'payment_status': payment_status})
