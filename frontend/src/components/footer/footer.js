@@ -39,7 +39,7 @@ function Footer() {
   const images = [
     { src: Image1, link: "https://frantsuz-club.ru/" },
     { src: Image2, link: "https://comicadze.ru/" },
-    { src: Image3, link: "https://corp-pitanie.https//tyteda.ru/api/" },
+    { src: Image3, link: "https://corp-pitanie.tyteda.ru/" },
     // { src: Image4, link: "#" },
     { src: Image5, link: "https://xn--80aamqmn7eb2e.xn--p1ai/" },
     { src: Image6, link: "#" },

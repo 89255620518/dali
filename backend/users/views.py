@@ -154,7 +154,7 @@ def send_payment_confirmation(user, payment_status, message):
     last_name = user.last_name
     email_user = user.email
 
-    if payment_status == 'оплачен':
+    if payment_status == 'success':
         user_message = (f"Уважаемый(ая) {first_name} {last_name},\n\n"
                         f"Ваш заказ успешно оплачен.\n"
                         f"Спасибо за покупку!")
@@ -307,7 +307,7 @@ def payment(request):
 
     # В ответе должно быть заполнено поле token, иначе - ошибка
     if 'token' not in token_data:
-        payment_status = 'не оплачена'
+        payment_status = 'error'
         return Response({'error': 'Не удалось получить токен'}, status=400)
 
     token = token_data['token']
@@ -326,12 +326,12 @@ def payment(request):
 
     # В ответе должно быть поле invoice_id, иначе - ошибка
     if 'invoice_id' not in invoice_data:
-        payment_status = 'не оплачена'
+        payment_status = 'error'
         return Response({'error': 'Не удалось получить ID'}, status=400)
 
     invoice_id = invoice_data['invoice_id']
     # В этой переменной прямая ссылка на оплату с заданными параметрами
     link = f"{server_paykeeper}/bill/{invoice_id}/"
-    payment_status = 'оплачен'
+    payment_status = 'success'
 
-    return Response({'оплачен': f'{link}', 'payment_status': payment_status})
+    return Response({'success': f'{link}', 'payment_status': payment_status})
