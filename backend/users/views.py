@@ -75,13 +75,6 @@ def send_order(request):
                     f"КОЛИЧЕСТВО: {count_goods[i]}\n"
                     f"ЦЕНА: {price_goods[i]}\n\n")
     message += f"ОБЩАЯ СУММА: {final_price}"
-    # send_mail(
-    #     f"ЗАКАЗ ОТ {last_name} {first_name}",
-    #     message,
-    #     settings.DEFAULT_FROM_EMAIL,
-    #     [settings.DEFAULT_FROM_EMAIL],
-    #     fail_silently=False,
-    # )
     return Response({'success': 'Сообщение успешно отправлено'})
 
 
@@ -184,12 +177,12 @@ def send_payment_confirmation(user, payment_status, message):
         f"Заказ от {last_name} {first_name} "
         f"{'успешно' if payment_status == 'оплачен' else 'не'} оплачен.\n"
         f"Email клиента: {email_user}"
+        f"Детали заказа:\n{message}" 
     )
 
     send_mail(
         f"Уведомление о платеже от {last_name} {first_name}",
         owner_message,
-        message,
         settings.DEFAULT_FROM_EMAIL,
         [settings.DEFAULT_FROM_EMAIL],
         fail_silently=False,
@@ -340,7 +333,5 @@ def payment(request):
     # В этой переменной прямая ссылка на оплату с заданными параметрами
     link = f"{server_paykeeper}/bill/{invoice_id}/"
     payment_status = 'оплачен'
-
-    send_payment_confirmation(user, payment_status, link)
 
     return Response({'оплачен': f'{link}', 'payment_status': payment_status})
