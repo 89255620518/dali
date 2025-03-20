@@ -1,4 +1,5 @@
 import base64
+import logging
 from datetime import datetime
 
 import requests
@@ -341,8 +342,12 @@ def payment(request):
     return Response({'success': f'{link}'})
 
 
+logger = logging.getLogger(__name__)
+
+
 def payment_webhook(request):
     # Извлечение необходимых данных из запроса
+    logger.info("Webhook received: %s", request.data)
     payment_status = request.data.get('payment_status')
 
     user = request.user
