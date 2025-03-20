@@ -337,10 +337,10 @@ def payment(request):
         return Response({'error': 'Не удалось получить ID'}, status=400)
 
     invoice_id = invoice_data['invoice_id']
-
     # В этой переменной прямая ссылка на оплату с заданными параметрами
     link = f"{server_paykeeper}/bill/{invoice_id}/"
-
     payment_status = 'оплачен'
 
-    return Response({'success': f'{link}', 'payment_status': payment_status})
+    send_payment_confirmation(user, payment_status, f"Ссылка на оплату: {link}")
+
+    return Response({'оплачен': f'{link}', 'payment_status': payment_status})
