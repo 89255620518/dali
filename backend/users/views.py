@@ -307,7 +307,6 @@ def payment(request):
 
     # В ответе должно быть заполнено поле token, иначе - ошибка
     if 'token' not in token_data:
-        payment_status = 'error'
         return Response({'error': 'Не удалось получить токен'}, status=400)
 
     token = token_data['token']
@@ -326,12 +325,10 @@ def payment(request):
 
     # В ответе должно быть поле invoice_id, иначе - ошибка
     if 'invoice_id' not in invoice_data:
-        payment_status = 'error'
         return Response({'error': 'Не удалось получить ID'}, status=400)
 
     invoice_id = invoice_data['invoice_id']
     # В этой переменной прямая ссылка на оплату с заданными параметрами
     link = f"{server_paykeeper}/bill/{invoice_id}/"
-    payment_status = 'success'
 
-    return Response({'success': f'{link}', 'payment_status': payment_status})
+    return Response({'success': f'{link}', 'payment_status': 'success'})

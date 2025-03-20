@@ -177,8 +177,8 @@ export default function Delivery() {
 
           <div className={Styles.info}>
             <p className={Styles.title}>Банковской картой</p>
-            <p className={Styles.info_text}>Оплата катрой на сайте при самовывозе из нашего городского Кафе</p>
-            <p className={Styles.info_text}>Оплата катрой на сайте при доставке</p>
+            <p className={Styles.info_text}>Оплата картой на сайте при самовывозе из нашего городского Кафе</p>
+            <p className={Styles.info_text}>Оплата картой на сайте при доставке</p>
           </div>
         </div>
         <div className={Styles.DeliveryCard}>
@@ -198,8 +198,7 @@ export default function Delivery() {
 
           <div className={Styles.info}>
             <p className={Styles.title}>Доставка</p>
-            <p className={Styles.info_text}></p>
-            
+            <p className={Styles.info_text}>Мы рады сообщить вам, что теперь вы можете наслаждаться нашими ароматными хинкали с бесплатной доставкой прямо к вашему порогу!</p>
           </div>
         </div>
       </div>
