@@ -347,8 +347,8 @@ logger = logging.getLogger(__name__)
 
 def payment_webhook(request):
     # Извлечение необходимых данных из запроса
-    logger.info("Webhook received: %s", request.data)
     payment_status = request.data.get('payment_status')
+    logger.info("Webhook received: %s", payment_status)
 
     user = request.user
 
@@ -356,6 +356,29 @@ def payment_webhook(request):
         invoice_link = request.data.get('invoice_link')
         send_payment_confirmation(user, invoice_link, 'success')
     else:
-        send_payment_confirmation(user, '', 'failed')
+        # Уведомление об ошибке платежа
+        error_message = get_payment_error_message(payment_status)
+        send_payment_confirmation(user, error_message, 'failed')
+    # if payment_status == 'success':
+    #     invoice_link = request.data.get('invoice_link')
+    #     send_payment_confirmation(user, invoice_link, 'success')
+    # else:
+    #     send_payment_confirmation(user, '', 'failed')
 
-    return Response({'status': 'received'}, status=status.HTTP_200_OK)
+    # return Response({'status': 'received'}, status=status.HTTP_200_OK)
+
+
+def get_payment_error_message(payment_status):
+    # Здесь можно добавить логику для определения сообщения об ошибке
+    if payment_status == 'cancel':
+        return "Вы отменили оплату."
+    elif payment_status == 'invalid_data':
+        return "Вы ввели некорректные данные – имя держателя, номер карты, срок действия или CVV/CVC-код."
+    elif payment_status == 'insufficient_funds':
+        return "На Вашей карте недостаточно средств."
+    elif payment_status == '3d_secure_failed':
+        return "Ваша карта защищена 3D-secure, но Вы не получили средство для подтверждения транзакции."
+    elif payment_status == 'bank_restriction':
+        return "Банк, выпустивший Вашу карту, запрещает делать покупки в интернете."
+    else:
+        return "Произошла ошибка при обработке платежа."
