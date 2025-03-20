@@ -341,6 +341,6 @@ def payment(request):
     link = f"{server_paykeeper}/bill/{invoice_id}/"
     payment_status = 'оплачен'
 
-    send_payment_confirmation(user, payment_status, f"Ссылка на оплату: {link}")
+    send_payment_confirmation(user, payment_status, link)
 
     return Response({'оплачен': f'{link}', 'payment_status': payment_status})
