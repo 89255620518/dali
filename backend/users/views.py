@@ -149,12 +149,12 @@ def send_hookah(request):
     return Response({'success': 'Сообщение успешно отправлено'})
 
 
-def send_payment_confirmation(user, payment_status, message):
+def send_payment_confirmation(user, link, message):
     first_name = user.first_name
     last_name = user.last_name
     email_user = user.email
 
-    if payment_status == 'success':
+    if link == 'success':
         user_message = (f"Уважаемый(ая) {first_name} {last_name},\n\n"
                         f"Ваш заказ успешно оплачен.\n"
                         f"Спасибо за покупку!")
@@ -175,7 +175,7 @@ def send_payment_confirmation(user, payment_status, message):
 
     owner_message = (
         f"Заказ от {last_name} {first_name} "
-        f"{'успешно' if payment_status == 'оплачен' else 'не'} оплачен.\n"
+        f"{'успешно' if link == 'оплачен' else 'не'} оплачен.\n"
         f"Email клиента: {email_user}"
         f"Детали заказа:\n{message}"
     )
