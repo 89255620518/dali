@@ -177,7 +177,7 @@ def send_payment_confirmation(user, payment_status, message):
         f"Заказ от {last_name} {first_name} "
         f"{'успешно' if payment_status == 'оплачен' else 'не'} оплачен.\n"
         f"Email клиента: {email_user}"
-        f"Детали заказа:\n{message}" 
+        f"Детали заказа:\n{message}"
     )
 
     send_mail(
