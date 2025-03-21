@@ -29,7 +29,6 @@ export default function Omar() {
           </Link>
         </div>
       </div>
-      <span id="/home#taxi"></span>
       <br />
       <br />
       <br />

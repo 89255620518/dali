@@ -133,7 +133,6 @@ export default function Delivery() {
           </Grid>
         </div>
       </Container>
-      <span id="/home#hall"></span>
 
       <div style={{ display: 'flex', gap: '2%' }} className={Styles.dir}>
         <div className={Styles.DeliveryCard}>
@@ -202,7 +201,6 @@ export default function Delivery() {
           </div>
         </div>
       </div>
-     
     </>
   );
 }

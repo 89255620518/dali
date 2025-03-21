@@ -42,7 +42,7 @@ function Footer() {
     { src: Image3, link: "https://corp-pitanie.tyteda.ru/" },
     // { src: Image4, link: "#" },
     { src: Image5, link: "https://xn--80aamqmn7eb2e.xn--p1ai/" },
-    { src: Image6, link: "#" },
+    { src: Image6, link: "http://frantsuz-shop.ru/" },
     { src: Image7, link: "https://pominki-dostavka.ru/" },
     { src: Image8, link: "https://tyteda.ru/" },
     { src: Image9, link: "https://poyuvsegda.ru" },
@@ -130,7 +130,7 @@ function Footer() {
                     stroke-width="2"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    class="feather feather-mail"
+                    className="feather feather-mail"
                   >
                     <path d="M22 4H2c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z" />
                     <path d="M22 6l-10 7L2 6" />

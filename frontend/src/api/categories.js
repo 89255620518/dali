@@ -63,11 +63,13 @@ export const categoriesApi = {
   },
   getSlider: async () => {
     // const res = await axios.get(
-    //   "https://dali-khinkali.ru/api/goods/?promotion=Новинки"
+    //   "https://dali-khinkali.ru/api/goods/?promotion=Акция блюда"
     // );
+    // console.log(res.data.results, 'kkkkkee')
     // return res.data.results;
     const all = await categoriesApi.getAll();
-    return all.filter((el) => el.type === "Новинки");
+    console.log(all, 'ssdddff')
+    return all.filter((el) => el.type === "Избранное");
   },
 
 };

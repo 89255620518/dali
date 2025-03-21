@@ -6,7 +6,7 @@ import CardCarousel from "./img/card-menu.png";
 const Images = [
   {
     id: 1,
-    src: CardCarousel,
+    images: [`${CardCarousel}`],
     alt: "Image 1",
     title: "Салат айсберг, креветки, помидоры черри, сыр пармезан, соус цезарь, сухарики",
     subtitle: "Салат цезарь с креветками ",
@@ -15,7 +15,7 @@ const Images = [
   },
   {
     id: 2,
-    src: CardCarousel,
+    images: [`${CardCarousel}`],
     alt: "Image 2 ",
     title: "Салат айсберг, креветки, помидоры черри, сыр пармезан, соус цезарь, сухарики",
     subtitle: "Салат цезарь с креветками ",
@@ -24,7 +24,7 @@ const Images = [
   },
   {
     id: 3,
-    src: CardCarousel,
+    images: [`${CardCarousel}`],
     alt: "Image 3",
     title: "Салат айсберг, креветки, помидоры черри, сыр пармезан, соус цезарь, сухарики",
     subtitle: "Салат цезарь с креветками ",
@@ -33,7 +33,7 @@ const Images = [
   },
   {
     id: 4,
-    src: CardCarousel,
+    images: [`${CardCarousel}`],
     alt: "Image 4",
     title: "Салат айсберг, креветки, помидоры черри, сыр пармезан, соус цезарь, сухарики",
     subtitle: "Салат цезарь с креветками ",
@@ -43,7 +43,7 @@ const Images = [
   },
   {
     id: 5,
-    src: CardCarousel,
+    images: [`${CardCarousel}`],
     alt: "Image 5",
     title: "Салат айсберг, креветки, помидоры черри, сыр пармезан, соус цезарь, сухарики",
     subtitle: "Салат цезарь с креветками ",
@@ -53,7 +53,7 @@ const Images = [
   },
   {
     id: 6,
-    src: CardCarousel,
+    images: [`${CardCarousel}`],
     alt: "Image 6",
     title: "Салат айсберг, креветки, помидоры черри, сыр пармезан, соус цезарь, сухарики ",
     subtitle: "Салат цезарь с креветками ",
@@ -62,7 +62,7 @@ const Images = [
   },
   {
     id: 7,
-    src: CardCarousel,
+    images: [`${CardCarousel}`],
     alt: "Image 7",
     title: "Салат айсберг, креветки, помидоры черри, сыр пармезан, соус цезарь, сухарики",
     subtitle: "Салат цезарь с креветками ",
@@ -72,7 +72,7 @@ const Images = [
   },
   {
     id: 8,
-    src: CardCarousel,
+    images: [`${CardCarousel}`],
     alt: "Image 8",
     title: "Салат айсберг, креветки, помидоры черри, сыр пармезан, соус цезарь, сухарики",
     subtitle: "Салат цезарь с креветками ",
@@ -82,7 +82,7 @@ const Images = [
   },
   {
     id: 9,
-    src: CardCarousel,
+    images: [`${CardCarousel}`],
     alt: "Image 9",
     title: "Салат айсберг, креветки, помидоры черри, сыр пармезан, соус цезарь, сухарики",
     subtitle: "Салат цезарь с креветками ",

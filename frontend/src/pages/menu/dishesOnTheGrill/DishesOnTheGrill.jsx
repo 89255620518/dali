@@ -11,10 +11,12 @@ export default function DishesOnTheGrill({ basketItems, setBasketItems }) {
   useEffect(() => {
     categoriesApi.getDishesOnTheGrill().then((data) => {
       setusableDishesOnTheGrill(
+        
         data.map((el) => {
+          console.log(el, 'sssssddffg');
           return {
             id: el.id,
-            src: el.images[0]?.images,
+            src: el.images || [],
             title: el.title,
             subtitle: el.description,
             weight: el.weight,

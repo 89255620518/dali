@@ -55,12 +55,12 @@ const style = {
 const pages = [
   { name: "Главная", url: "/" },
   { name: "Меню ", url: "/menu" },
-  { name: "Резерв стола", url: "/table-reserve" },
-  { name: "Банкеты", url: "/hall" },
-  { name: "Доставка", url: "/delivery" },
+  { name: "Резерв стола", url: "/home#table-reserve" },
+  { name: "Банкеты", url: "/home#hall" },
+  { name: "Доставка", url: "/home#delivery" },
   // { name: "КАЛЬЯН", url: "/home#kalyan" },
-  { name: "Такси", url: "/taxi" },
-  { name: "Контакты", url: "/contacts" },
+  { name: "Такси", url: "/home#taxi" },
+  { name: "Контакты", url: "/home#contacts" },
 ];
 const settings = ["Profile", "Account", "Dashboard", "Logout"];
 

@@ -4,13 +4,12 @@ import "../../assets/general-styles/styles.css";
 import BasketButton from "../basketButton/basketButton";
 
 const Card = ({ elem, settings, Slider, setBasketItems, basketItems }) => {
-
   return (
     <Slider>
       <div className={styles.CardCarousel}>
         <img
-          src={elem.src}
-          alt=""
+          src={elem.images[0]}
+          alt={elem.subtitle}
           className={styles.img}
           style={{ width: "100%", margin: " 0 auto" }}
         />
@@ -20,7 +19,7 @@ const Card = ({ elem, settings, Slider, setBasketItems, basketItems }) => {
           <span className="weight">{elem.weight}</span>
         </div>
         <div className="btns">
-          <p className="price">{elem.price} руб.</p>
+          <p className="price">{elem.price}</p>
           <BasketButton
             elem={elem}
             basketItems={basketItems}

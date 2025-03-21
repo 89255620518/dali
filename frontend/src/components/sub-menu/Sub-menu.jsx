@@ -8,33 +8,33 @@ import { useEffect, useState } from "react";
 import { categoriesApi } from "../../api/categories";
 import styles from "./CustomSlider.module.css";
 import "../../assets/general-styles/styles.css";
+import Images from './Images.js'
 
 const App = ({ basketItems, setBasketItems }) => {
   const [usableSlider, setSlider] = useState([]);
-
-  useEffect(() => {
-    categoriesApi.getSlider().then((data) => {
-      console.log(data);
-      setSlider(
-        data.map((el) => {
-          return {
-            id: el.id,
-            src: el.images[0]?.images,
-            title: el.title,
-            subtitle: el.description,
-            weight: el.weight,
-            price: el.price,
-            all: { ...el },
-          };
-        })
-      );
-    });
-  }, []);
-  
   // useEffect(() => {
-  //   // Вместо получения данных из API используйте импортированный массив Images
-  //   setSlider(Images);
+  //   categoriesApi.getSlider().then((data) => {
+  //     console.log(data);
+  //     setSlider(
+  //       data.map((el) => {
+  //         return {
+  //           id: el.id,
+  //           src: el.images[0]?.images,
+  //           title: el.title,
+  //           subtitle: el.description,
+  //           weight: el.weight,
+  //           price: el.price,
+  //           all: { ...el },
+  //         };
+  //       })
+  //     );
+  //   });
   // }, []);
+  
+  useEffect(() => {
+    // Вместо получения данных из API используйте импортированный массив Images
+    setSlider(Images);
+  }, []);
   const settings = {
     infinite: usableSlider.length > 3,
     slidesToShow: 3,
@@ -83,7 +83,7 @@ const App = ({ basketItems, setBasketItems }) => {
           <h1 className="titleCard"> Новинки в меню </h1>
           <div className={styles.container}>
             <Slider {...settings}>
-              {usableSlider.map((elem) => (
+              {Images.map((elem) => (
                 <Card
                   elem={elem}
                   settings={settings}
@@ -93,7 +93,6 @@ const App = ({ basketItems, setBasketItems }) => {
                 />
               ))}
             </Slider>
-            <span id="/home#table-reserve"></span>
           </div>
         </div>
       </div>

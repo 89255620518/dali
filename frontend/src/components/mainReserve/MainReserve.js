@@ -106,7 +106,7 @@ const MainReserve = () => {
         const startTime = dayjs().hour(23).minute(0); // 23:00 текущего дня
         const endTime = dayjs().add(1, 'day').hour(11).minute(0);
 
-        if (time.isAfter(startTime) && time.isBefore(endTime)) {
+        if (time.isAfter(startTime) || time.isBefore(endTime)) {
           alert("Некорректное время: Заведение работает с 11:00 до 23:00");
           setTime(null); // Сбрасываем значение
 
@@ -248,7 +248,7 @@ const MainReserve = () => {
   return (
     <>
       <div>
-        <div id="table-reserve" className={styles.backgroundBodyReserve}>
+        <div id="/home#table-reserve" className={styles.backgroundBodyReserve}>
           <h3 className="title__pages_all">Резерв стола</h3>
 
           <Container className={styles.ContainerCenter}>

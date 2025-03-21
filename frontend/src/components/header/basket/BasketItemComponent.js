@@ -5,7 +5,7 @@ import styles from "../Header.module.css";
 const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
   const [productCounts, setProductCounts] = useState(product.count);
   const token = sessionStorage.getItem("auth_token");
-
+  console.log(product, 'product')
   useEffect(() => {
 
   }, [basketItems, product, setBasketItems]);

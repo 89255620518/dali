@@ -10,6 +10,7 @@ import reserveBackgroundRight from "../../assets/images/menu__hull.png";
 import { Button, Container, TextField } from "@mui/material";
 import Regsuccessfully from "./regsuccessfully/Regsuccessfully";
 import { banquetHullApi } from "../../api/banquetApi";
+import dayjs from "dayjs";
 
 const MainReserve = () => {
   const [successCard, setSuccessCard] = useState(false);
@@ -82,10 +83,26 @@ const MainReserve = () => {
     optional: (e) => {
       setOptional(e.target.value);
     },
-    time: (e) => {
-      setTime(`${e["$d"]}`.slice(15, 34));
-      console.log(`${e["$d"]}`.slice(15, 34));
+    time: (timeValue) => {
+      if (timeValue && timeValue["$d"]) {
+        const time = dayjs(timeValue["$d"]);
+        const startTime = dayjs().hour(23).minute(0); // 23:00 текущего дня
+        const endTime = dayjs().add(1, 'day').hour(11).minute(0);
+
+        if (time.isAfter(startTime) || time.isBefore(endTime)) {
+          alert("Некорректное время: Заведение работает с 11:00 до 23:00");
+          setTime(null); // Сбрасываем значение
+
+        } else {
+          const formattedTime = time.format('HH:mm');
+          // setTime(timeValue["$d"]);// Сохраняем корректное время
+          setTime(formattedTime);
+        }
+      } else {
+        setTime(null); // Если timeValue не валидно, сбрасываем значение
+      }
     },
+
     date: (e) => {
       setDate(`${e["$d"]}`.slice(0, 15));
       console.log(`${e["$d"]}`.slice(4, 15));
@@ -109,7 +126,7 @@ const MainReserve = () => {
       errors.date = "Дата - обязательное поле.";
     }
     if (!time) {
-      errors.time = "Некорректное время: Заведение работает с 11:00 до 3:00.";
+      errors.time = "Некорректное время: Заведение работает с 11:00 до 23:00.";
     }
 
     if (!guestsCount) {
@@ -160,8 +177,8 @@ const MainReserve = () => {
 
   return (
     <>
-      <div id="hall">
-        <div className={styles.backgroundBodyReserve}>
+      <div>
+        <div className={styles.backgroundBodyReserve} id="/home#hall">
           <h3 className="title__pages_all">Банкетный зал</h3>
           <Container className={styles.containerHall}>
             <div className={styles.rowHull}>

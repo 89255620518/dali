@@ -90,7 +90,7 @@ function Taxi() {
   const handleClose = () => setOpen(false);
 
   return (
-    <div className="taxi">
+    <div className="taxi" id="/home#taxi">
       <div className="taxi__wrapper wrapper">
         <div className="taxi__body">
           <h2 className="taxi__title">Такси до дома</h2>
