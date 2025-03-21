@@ -6,7 +6,7 @@ import "../../assets/general-styles/styles.css";
 
 
 
-const BasketButton = ({ elem, basketItems = [], setBasketItems }) => {
+const BasketButton = ({ elem, basketItems = [], setBasketItems = () => { } }) => {
     const [add, setAdd] = useState(false);
     const token = localStorage.getItem("token");
     const isTokenValid = token && token.length > 5;
@@ -66,7 +66,7 @@ const BasketButton = ({ elem, basketItems = [], setBasketItems }) => {
                     return [...prev, { goods: { ...elem, ...elem.all }, count: 1 }];
                 }
             });
-            setAdd(true)
+            // setAdd(true)
         } catch (err) {
             console.log(err);
         }

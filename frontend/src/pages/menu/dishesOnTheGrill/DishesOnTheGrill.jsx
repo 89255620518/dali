@@ -16,7 +16,7 @@ export default function DishesOnTheGrill({ basketItems, setBasketItems }) {
           console.log(el, 'sssssddffg');
           return {
             id: el.id,
-            src: el.images || [],
+            src: el.images[0]?.images,
             title: el.title,
             subtitle: el.description,
             weight: el.weight,
