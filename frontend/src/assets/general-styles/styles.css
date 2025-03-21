@@ -139,6 +139,14 @@ body.slick-prev:before,
   height: 100%;
 }
 
+@media (min-width: 1750px) {
+  .CardContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
 @media (max-width: 420px) {
   .CardContainer {
     height: 100%;
@@ -313,7 +321,7 @@ body.slick-prev:before,
 .imgBeverage {
   padding: 10px 0;
   border-radius: 423px;
-  width: 95%;
+  width: 100%;
   min-height: 400px;
   position: relative;
 }

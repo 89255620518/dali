@@ -69,7 +69,7 @@ export const categoriesApi = {
     // return res.data.results;
     const all = await categoriesApi.getAll();
     console.log(all, 'ssdddff')
-    return all.filter((el) => el.type === "Избранное");
+    return all.filter((el) => el.type === "Акции");
   },
 
 };
