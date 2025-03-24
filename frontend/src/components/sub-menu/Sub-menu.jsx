@@ -11,9 +11,9 @@ import "../../assets/general-styles/styles.css";
 import Images from './Images.js';
 import axios from "axios";
 
-const App = ({ basketItems, setBasketItems }) => {
+const SubMenu = ({ basketItems, setBasketItems }) => {
   const [usableSlider, setSlider] = useState([]);
-  const [isDataFetched, setIsDataFetched] = useState(false); // Флаг для отслеживания загрузки данных
+  console.log(basketItems, 'ssddee', setBasketItems, 'ret')
   useEffect(() => {
     categoriesApi.getSlider().then((data) => {
       setSlider(
@@ -32,51 +32,6 @@ const App = ({ basketItems, setBasketItems }) => {
     });
   }, []);
   
-  // useEffect(() => {
-  //   // Вместо получения данных из API используйте импортированный массив Images
-  //   setSlider(Images);
-  // }, []);
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     if (isDataFetched) return; 
-  //     try {
-  //       const response = await axios.get("https://dali-khinkali.ru/api/goods/");
-  //       console.log(response, 'sss responce')
-  //       // Проверяем, что ответ успешный
-  //       if (response.status !== 200) {
-  //         throw new Error('Network response was not ok');
-  //       }
-
-  //       const items = response.data.results; // Данные уже распарсены в JSON
-
-  //       // Проверяем, что items - это массив
-  //       if (Array.isArray(items)) {
-  //         // Перемешиваем массив и берем первые 9 случайных продуктов
-  //         const shuffledData = items.sort(() => 0.5 - Math.random());
-  //         const limitedData = shuffledData.slice(0, 9);
-          
-  //         setSlider(
-  //           limitedData.map((el) => ({
-  //             id: el.id,
-  //             src: el.images[0]?.images,
-  //             title: el.title,
-  //             subtitle: el.description,
-  //             weight: el.weight,
-  //             price: el.price,
-  //             all: { ...el },
-  //           }))
-  //         );
-  //         setIsDataFetched(true);
-  //       } else {
-  //         console.error('Expected data to be an array, but got:', items);
-  //       }
-  //     } catch (error) {
-  //       console.error('There has been a problem with your fetch operation:', error);
-  //     }
-  //     };
-
-  //     fetchData();
-  // }, [setIsDataFetched, isDataFetched, usableSlider]);
   
   const settings = {
     infinite: usableSlider.length > 3,
@@ -128,7 +83,6 @@ const App = ({ basketItems, setBasketItems }) => {
             <Slider {...settings}>
               {usableSlider.map((elem) => (
                   <Card
-                      key={elem.id} // Убедитесь, что id уникален для каждого продукта
                       elem={elem}
                       settings={settings}
                       Slider={Slider}
@@ -144,4 +98,4 @@ const App = ({ basketItems, setBasketItems }) => {
   );
 };
 
-export default App;
+export default SubMenu;

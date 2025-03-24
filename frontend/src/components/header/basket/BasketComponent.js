@@ -105,7 +105,7 @@ const BasketComponent = ({
     setFinalPrice(totalprice);
     console.log(setFinalPrice(totalprice), 'ssss')
 
-  }, [basketItems]);
+  }, [basketItems, priceGoods]);
 
   const CreateOrder = () => {
     axios

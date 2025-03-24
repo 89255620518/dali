@@ -6,7 +6,7 @@ import "../../assets/general-styles/styles.css";
 
 
 
-const BasketButton = ({ elem, basketItems = [], setBasketItems = () => { } }) => {
+const BasketButton = ({ elem, basketItems = [], setBasketItems }) => {
     const [add, setAdd] = useState(false);
     const token = localStorage.getItem("token");
     const isTokenValid = token && token.length > 5;
@@ -34,8 +34,6 @@ const BasketButton = ({ elem, basketItems = [], setBasketItems = () => { } }) =>
 
         updateCartOnServer();
     }, [currentCount, elem.id, token]);
-
-
 
     const addToCart = async () => {
         if (!isTokenValid) {

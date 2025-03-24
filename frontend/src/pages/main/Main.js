@@ -16,9 +16,9 @@ import Footer from "../../components/footer/footer";
 import Taxi from "../../components/taxi/taxi";
 import Delivery from "../../components/delivery/Delivery";
 import Omar from "../../components/omar-xayam/OmarXayam";
-import CustomSlider from "../../components/sub-menu/Sub-menu";
 import { Ifrem } from "../../components/taxi/ifrem/Ifrem";
 import { Helmet } from "react-helmet";
+import SubMenu from "../../components/sub-menu/Sub-menu";
 
 const Item = styled(Paper)(({ theme }) => ({
   backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
@@ -29,6 +29,8 @@ const Item = styled(Paper)(({ theme }) => ({
 }));
 
 const Main = ({ basketItems, setBasketItems }) => {
+  console.log(basketItems, 'basket', setBasketItems, "set")
+
   return (
     <div id="/">
       <Helmet>
@@ -56,7 +58,7 @@ const Main = ({ basketItems, setBasketItems }) => {
           title="Доп услуги"
         />
       </Container>
-      <CustomSlider setBasketItems={setBasketItems} basketItems={basketItems} />
+      <SubMenu setBasketItems={setBasketItems} basketItems={basketItems} />
 
       <MainReserve />
 

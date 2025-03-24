@@ -22,6 +22,7 @@ import { PayRull } from './components/footer/vozvrat/PayRull'
 import YandexMetrika from "./components/yandexMetrika/yandexMetrika";
 import { Helmet } from "react-helmet";
 import OplataInfo from "./components/footer/vozvrat/OplataInfo";
+import SubMenu from "./components/sub-menu/Sub-menu";
 function App() {
   const [add, setAdd] = useState(false);
 
@@ -68,6 +69,7 @@ function App() {
     },
   });
 
+  console.log(basketItems, 'app')
   const pages = [
     { component: <HeaderKalyan />, url: "/kalyan" },
     { component: <Vozvrat />, url: "/vozvrat" },
@@ -136,7 +138,21 @@ function App() {
       ),
       url: "/additionalServices",
     },
-    { component: <PrivacyPolicy />, url: "/privacyPolicy" },
+    {
+      component:
+        <PrivacyPolicy />,
+      url: "/privacyPolicy"
+    },
+    {
+      component: (
+        <SubMenu
+          basketItems={basketItems}
+          setBasketItems={setBasketItemsFunction}
+        />
+      ),
+      url: "/subMenu",
+    },
+
   ];
   const ScrollToTop = () => {
     const { pathname } = useLocation();
@@ -164,7 +180,10 @@ function App() {
             setBasketItems={setBasketItemsFunction}
           />
           <Routes>
-            <Route path="/" element={<Main />} />
+            <Route path="/" element={
+              <Main
+                basketItems={basketItems}
+                setBasketItems={setBasketItemsFunction} />} />
             <Route
               path="/Basket"
               element={

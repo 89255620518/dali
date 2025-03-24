@@ -16,6 +16,54 @@ export const addetionalServiseApi = async (token, data) => {
     return error.message;
   }
 };
+// export const addetionalServiseApi = async (token, data, goodsToSend, finalPrice, goodDisc) => {
+//   try {
+//     // Step 1: Send the order
+//     const orderResponse = await axios.request({
+//       url: "https://dali-khinkali.ru/api/send-order/",
+//       data: {
+//         decription: data.description,
+//         goods_id: goodsToSend,
+//         count_goods: data.count_goods,
+//         price_goods: data.price_goods,
+//         address: data.address,
+//         delivery_time: data.delivery_time,
+//         final_price: finalPrice,
+//       },
+//       headers: {
+//         Authorization: `Token ${token}`,
+//         "Content-Type": "application/json",
+//       },
+//       method: "POST",
+//     });
+
+//     // Step 2: Process the payment
+//     const paymentResponse = await axios.request({
+//       url: "https://dali-khinkali.ru/api/payment/",
+//       method: "POST",
+//       data: {
+//         service_name: goodDisc,
+//         num_order: goodsToSend,
+//         price: finalPrice,
+//       },
+//       headers: {
+//         Authorization: `Token ${token}`,
+//         "Content-Type": "application/json",
+//       },
+//     });
+
+//     // Step 3: Handle redirection if payment is successful
+//     const redirectUrl = paymentResponse.data.success;
+//     if (redirectUrl) {
+//       window.location.href = redirectUrl;
+//     }
+
+//     return { orderResponse, paymentResponse };
+//   } catch (error) {
+//     // Handle errors appropriately
+//     return error.message;
+//   }
+// };
 const url = "https://dali-khinkali.ru/api";
 export const reserveApi = {
   hookah: async (token, data) => {
