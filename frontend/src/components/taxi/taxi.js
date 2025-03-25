@@ -182,7 +182,6 @@ function Taxi() {
                                   width: "100px",
                                 },
                                 right: "0px !important",
-                                padding: "0px !important",
                                 label: {
                                   color: "black",
                                   // fontSize:

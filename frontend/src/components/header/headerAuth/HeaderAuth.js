@@ -139,9 +139,18 @@ const HeaderAuth = () => {
 
     try {
       const response = await API.post("auth/token/login/", userData);
-      setToken(response.data.auth_token);
-      setSignInError([]);
-      sessionStorage.setItem("auth_token", response.data.auth_token);
+      // setToken(response.data.auth_token);
+      // setSignInError([]);
+      // sessionStorage.setItem("auth_token", response.data.auth_token);
+      const authToken = response.data.auth_token;
+
+      if (authToken) {
+        setToken(authToken);
+        sessionStorage.setItem("auth_token", authToken);
+        localStorage.setItem("token", authToken);
+        // Убедитесь, что состояние обновляется без перезагрузки
+        // Например, вы можете вызвать функцию для обновления информации о пользователе
+      }
 
       const data = await response.data["auth_token"];
       localStorage.setItem("token", data);
@@ -190,9 +199,6 @@ const HeaderAuth = () => {
     }
   };
 
-  {
-    /* PersonalInfo МyDetails MyAddresses AddAddresses EditMyAddresses HistoryOfOrders */
-  }
 
   const [personalModal, setPersonalModal] = useState("PersonalInfo");
 
@@ -217,7 +223,7 @@ const HeaderAuth = () => {
           !userInfo.first_name && setUseEffectStopper((prev) => prev + 1);
         });
     return () => { };
-  }, [token, useEffectStopper]);
+  }, [token, useEffectStopper, userInfo.first_name]);
 
   return (
     <>

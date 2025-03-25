@@ -19,7 +19,7 @@ import Salat from "../../assets/img/salat.png";
 // STYLES
 import { styled } from "@mui/material/styles";
 import styles from "./Header.module.css";
-import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link, useNavigate, useLocation } from "react-router-dom";
 import HeaderAuth from "./headerAuth/HeaderAuth";
 
 // components
@@ -68,22 +68,37 @@ function Header({ Pages, basketItems, setBasketItems }) {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
   const [anchorElUser, setAnchorElUser] = React.useState(null);
   // const [basketItems, setBasketItems] = useState([]);
+  const location = useLocation()
+  const navigate = useNavigate()
 
   function handleClickScroll(url) {
-    if (typeof url === "string") {
-      const element = document.getElementById(url);
+    if (location.pathname === '/') {
+      if (typeof url === "string") {
+        const element = document.getElementById(url);
 
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-        setIsModalOpen(false)
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+          setIsModalOpen(false)
+        }
       }
+    } else {
+      navigate('/');
+      setTimeout(() => {
+        if (typeof url === "string") {
+          const element = document.getElementById(url);
+
+          if (element) {
+            element.scrollIntoView({ behavior: "smooth" });
+            setIsModalOpen(false)
+          }
+        }
+      }, 300);
     }
   }
   const handleCloseNavMenu = (url) => {
     handleClickScroll(url);
     setAnchorElNav(null);
   };
-
 
 
   // Modal
