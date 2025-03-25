@@ -5,6 +5,7 @@ import BasketButton from "../../../components/basketButton/basketButton";
 
 const Card = ({ elem, basketItems, setBasketItems }) => {
 
+  console.log(elem, 'elem id')
 
   return (
     <div className="CardContainer">

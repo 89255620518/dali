@@ -235,13 +235,13 @@ def send_hookah(request):
 @permission_classes([IsAuthenticated])
 def payment(request):
     user = "admin"
-    password = "2a0bc5f99012"
+    password = "1234567Asd!"
     base64_auth = base64.b64encode(f"{user}:{password}".encode()).decode()
     headers = {
         'Content-Type': 'application/x-www-form-urlencoded',
         'Authorization': f'Basic {base64_auth}'
     }
-    server_paykeeper = "https://tyteda-1.server.paykeeper.ru"
+    server_paykeeper = "https://dali-khinkali.server.paykeeper.ru"
 
     user = request.user
     price = request.data.get('price')

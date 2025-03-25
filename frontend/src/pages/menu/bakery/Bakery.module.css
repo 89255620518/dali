@@ -27,6 +27,11 @@
 }
 
 
+@media (min-width: 1550px) {
+  .cardSalat {
+    width: 85% !important;
+  }
+}
 
 .BoxWeightSubTitle {
   opacity: 0;

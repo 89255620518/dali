@@ -139,6 +139,12 @@
   cursor: pointer;
 }
 
+@media (min-width: 1550px) {
+  .cardSalat {
+    width: 85% !important;
+  }
+}
+
 .BoxWeightSubTitle {
   transition: all 0.5s;
   display: none;

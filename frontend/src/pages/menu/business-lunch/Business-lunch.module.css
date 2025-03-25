@@ -93,6 +93,12 @@
   border: 5px solid rgb(246, 144, 73);
 }
 
+@media (min-width: 1550px) {
+  .cardSalat {
+    width: 85%;
+  }
+}
+
 @media (max-width: 1050px) {
   .containerCardSalats {
     grid-template-columns: repeat(2, 1fr);

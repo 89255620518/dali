@@ -71,9 +71,9 @@
   border: 5px solid rgb(246, 144, 73);
 }
 
-@media (min-width: 1750px) {
+@media (min-width: 1550px) {
   .cardSalat {
-    width: 90%;
+    width: 85% !important;
   }
 }
 

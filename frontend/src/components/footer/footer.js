@@ -2,7 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "./footer.css";
 import visa from '../footer/vozvrat/img/visa.png'
-import paykeeper from '../footer/vozvrat/img/paykeeper.png'
+import paykeeper from '../footer/vozvrat/img/paykeeper.png';
+import banks from '../footer/vozvrat/img/HorizontalLogos.9c850e744db952adc611.png'
 import masterCard from '../footer/vozvrat/img/Mastercard.png'
 import mir from '../footer/vozvrat/img/mir.png'
 
@@ -57,7 +58,7 @@ function Footer() {
       <div className="footer__wrapper wrapper">
         <div className="footer__body">
           <div className="footer__body_links">
-            <Link to={"/home#homePages"}>
+            <Link to={"/"}>
               <img
                 src={FooterLogo}
                 className="footer__logo-image"
@@ -79,7 +80,7 @@ function Footer() {
             </div>
 
             <div className="footer__body_banks">
-              <div className="footer__body_banks_imgs">
+              {/* <div className="footer__body_banks_imgs">
                 <img src={paykeeper} className="footer__body_banks_img" alt="paykeeper" />
               </div>
 
@@ -93,6 +94,9 @@ function Footer() {
 
               <div className="footer__body_banks_imgs">
                 <img src={mir} className="footer__body_banks_img" alt="mir" />
+              </div> */}
+              <div className="footer__body_banks_imgs">
+                <img src={banks} className="footer__body_banks_img" alt="paykeeper" />
               </div>
 
             </div>

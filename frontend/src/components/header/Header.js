@@ -19,7 +19,7 @@ import Salat from "../../assets/img/salat.png";
 // STYLES
 import { styled } from "@mui/material/styles";
 import styles from "./Header.module.css";
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import HeaderAuth from "./headerAuth/HeaderAuth";
 
 // components
@@ -174,11 +174,13 @@ function Header({ Pages, basketItems, setBasketItems }) {
         }}
       >
         <Box className={styles.boxImg}>
-          <img
-            src={logo}
-            alt="Logo"
-            style={{ position: "absolute", width: "100%", height: "100%" }}
-          />
+          <Link to="/">
+            <img
+              src={logo}
+              alt="Logo"
+              style={{ position: "absolute", width: "100%", height: "100%" }}
+            />
+          </Link>
         </Box>
       </AppBar>
       {/* End Logo header */}
