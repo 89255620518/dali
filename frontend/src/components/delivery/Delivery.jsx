@@ -197,7 +197,7 @@ export default function Delivery() {
 
           <div className={Styles.info}>
             <p className={Styles.title}>Доставка</p>
-            <p className={Styles.info_text}>Бесплатная доставка по Орехово-Зуевскому району</p>
+            <p className={Styles.info_text}>В "Дали-Хинкали" бесплатная доставка по Орехово-Зуевскому району</p>
           </div>
         </div>
       </div>
