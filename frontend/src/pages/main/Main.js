@@ -35,7 +35,7 @@ const Main = ({ basketItems, setBasketItems }) => {
     <div id="/">
       <Helmet>
         <title>Дали-Хинкали кафе грузинской кухни с летней верандой</title>
-        <meta name="description" content="Бесплатная доставка по Орехово-Зуевскому району." />
+        <meta name="description" content="В Дали-Хинкали бесплатная доставка по Орехово-Зуевскому району" />
         <meta name="yandex-verification" content="c2e397d2d61662dc" />
       </Helmet>
       <br />

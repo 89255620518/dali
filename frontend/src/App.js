@@ -169,14 +169,14 @@ function App() {
       <div className="App">
         <Helmet>
           <title>Дали-Хинкали кафе грузинской кухни с летней верандой</title>
-          <meta name="description" content="БВ *Дали-Хинкали* бесплатная доставка по Орехово-Зуевскому району" />
+          <meta name="description" content="БВ Дали-Хинкали бесплатная доставка по Орехово-Зуевскому району" />
           <meta name="yandex-verification" content="c2e397d2d61662dc" />
         </Helmet>
         <YandexMetrika />
         <Router>
           <Helmet>
             <title>Дали-Хинкали кафе грузинской кухни с летней верандой</title>
-            <meta name="description" content="В *Дали-Хинкали* бесплатная доставка по Орехово-Зуевскому району" />
+            <meta name="description" content="В Дали-Хинкали бесплатная доставка по Орехово-Зуевскому району" />
             <meta name="yandex-verification" content="c2e397d2d61662dc" />
           </Helmet>
           <ScrollToTop />
@@ -185,12 +185,12 @@ function App() {
             setBasketItems={setBasketItemsFunction}
           />
           <Routes>
-            <Route path="/" description="В *Дали-Хинкали* бесплатная доставка по Орехово-Зуевскому району" element={
+            <Route path="/" description="В Дали-Хинкали бесплатная доставка по Орехово-Зуевскому району" element={
               <Main
                 basketItems={basketItems}
                 setBasketItems={setBasketItemsFunction} />} />
             <Route
-              path="/Basket" description="В *Дали-Хинкали* бесплатная доставка по Орехово-Зуевскому району"
+              path="/Basket" description="В Дали-Хинкали бесплатная доставка по Орехово-Зуевскому району"
               element={
                 <Basket
                   basketItems={basketItems}

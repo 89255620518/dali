@@ -172,12 +172,6 @@ export default function Basket({ basketItems, setBasketItems }) {
 
   const [mail, setMail] = useState("");
 
-  // const [address, setAddress] = useState('')
-
-  // const [delTime, setDelTime] = useState("");
-
-  // const [delTimeSum, setDelTimeSum] = useState("");
-
   const [delTime, setDelTime] = useState(localStorage.getItem("delTime") || "");
   const [delTimeSum, setDelTimeSum] = useState(localStorage.getItem("delTimeSum") || "");
   const [errorMessage, setErrorMessage] = useState("");
