@@ -115,7 +115,7 @@ const MainReserve = () => {
     e.preventDefault();
     const errorMessages = handlerReserveTable();
     if (!isAuthenticated) {
-      alert("Пожалуйста, авторизуйтесь для бронирования."); // Уведомление о необходимости авторизации
+      alert("Пожалуйста, зарегистрируйтесь для бронирования"); // Уведомление о необходимости авторизации
       return; // Прерываем выполнение
     }
 
