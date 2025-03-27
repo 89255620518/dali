@@ -111,7 +111,7 @@ def send_taxi(request):
 def send_banquet(request):
     now = datetime.now()
     date_time = now.strftime("%d %B %Y, %A %H:%M")
-    
+
     first_name = request.data.get('first_name', '')
     phone = request.data.get('phone', '')
     email_user = request.data.get('email_user', '')
@@ -143,7 +143,7 @@ def send_banquet(request):
             [settings.DEFAULT_FROM_EMAIL],
             fail_silently=False,
         )
-        
+
         send_mail(
             "Подтверждение бронирования банкета",
             user_message,
@@ -152,8 +152,8 @@ def send_banquet(request):
             fail_silently=False,
         )
 
-        return Response({'success': 'Сообщение успешно отправлено'}, status=200)
-    
+        return Response({'success': 'Сообщение отправлено'}, status=200)
+
     except Exception as e:
         return Response({'error': str(e)}, status=500)
 
