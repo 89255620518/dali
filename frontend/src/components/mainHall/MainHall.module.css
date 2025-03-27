@@ -108,6 +108,9 @@ option {
     min-height: 400px;
   }
 
+  .SelectReserveSelectRow {
+    flex-direction: column;
+  }
   
   .containerHall {
     margin: 0;

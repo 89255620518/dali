@@ -119,15 +119,13 @@ def send_banquet(request):
     hall = request.data.get('hall', '')
     count_people = request.data.get('count_people', '')
     additional_services = request.data.get('additional_services', '')
-    date_time_str = datetime.strptime(date_time, "%Y-%m-%d %H:%M")
-    formatted_date_time = date_time_str.strftime("%d %B %Y, %A %H:%M")
 
     admin_message = (f"БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}\n\n"
                      f"НОМЕР ТЕЛЕФОНА: {phone}\n"
                      f"ПОЧТА: {email_user}\n"
                      f"ЗАЛ: {hall}\n"
                      f"КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
-                     f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {formatted_date_time}\n\n"
+                     f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {date_time}\n\n"
                      f"ДОП. УСЛУГИ: {additional_services}")
 
     user_message = (f"Здравствуйте, {first_name}!\n\n"
