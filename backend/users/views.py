@@ -69,7 +69,9 @@ def send_order(request):
     message = (f"ЗАКАЗ НА ДОСТАВКУ ОТ {last_name} {first_name}\n\n"
                f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\n"
                f"КОММЕНТАРИЙ ОТ ПОЛЬЗОВАТЕЛЯ:\n{description}\n\n"
-               f"ЗАКАЗ:\nДАТА ЗАКАЗА: {delivery_time}\nАДРЕС ДОСТАВКИ:{address}\n\n\n")
+               f"ЗАКАЗ:\nДАТА ЗАКАЗА: {date}\n\n"
+               f"АДРЕС ДОСТАВКИ: {address}\n\n"
+               f"ДАТА ДОСТАВКИ: {delivery_time}\n\n\n")
     for i, goods in enumerate(goods_list):
         message += (f"ТОВАР {i + 1}:\n"
                     f"НАЗВАНИЕ: {goods.title}\n"
