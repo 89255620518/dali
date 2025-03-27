@@ -52,8 +52,8 @@ class TokenCreateByPhoneView(APIView):
 @permission_classes([IsAuthenticated])
 def send_order(request):
     user = request.user
-    now = datetime.now()
-    date = now.strftime("%d %B %Y, %A %H:%M")
+    # now = datetime.now()
+    # date = now.strftime("%d %B %Y, %A %H:%M")
     address = request.data.get('address', '')
     delivery_time = request.data.get('delivery_time', '')
     description = request.data.get('description', '')
@@ -69,7 +69,7 @@ def send_order(request):
     message = (f"ЗАКАЗ НА ДОСТАВКУ ОТ {last_name} {first_name}\n\n"
                f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\n"
                f"КОММЕНТАРИЙ ОТ ПОЛЬЗОВАТЕЛЯ:\n{description}\n\n"
-               f"ЗАКАЗ:\nДАТА ЗАКАЗА: {date}\n\n"
+               f"ЗАКАЗ:\nДАТА ЗАКАЗА: {delivery_time}\n\n"
                f"АДРЕС ДОСТАВКИ: {address}\n\n"
                f"ДАТА ДОСТАВКИ: {delivery_time}\n\n\n")
     for i, goods in enumerate(goods_list):
@@ -112,15 +112,15 @@ def send_taxi(request):
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def send_banquet(request):
-    date_time_str = request.data.get('date_time', '')
+    date_time = request.data.get('date_time', '')
     first_name = request.data.get('first_name', '')
     phone = request.data.get('phone', '')
     email_user = request.data.get('email_user', '')
     hall = request.data.get('hall', '')
     count_people = request.data.get('count_people', '')
     additional_services = request.data.get('additional_services', '')
-    date_time = datetime.strptime(date_time_str, "%Y-%m-%d %H:%M")
-    formatted_date_time = date_time.strftime("%d %B %Y, %A %H:%M")
+    date_time_str = datetime.strptime(date_time, "%Y-%m-%d %H:%M")
+    formatted_date_time = date_time_str.strftime("%d %B %Y, %A %H:%M")
 
     admin_message = (f"БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}\n\n"
                      f"НОМЕР ТЕЛЕФОНА: {phone}\n"
