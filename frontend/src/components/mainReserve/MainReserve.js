@@ -11,9 +11,7 @@ import Zal from "./zal/Zal";
 import Veranda from "./veranda/Veranda";
 import Regsuccessfully from "./regsuccessfully/Regsuccessfully";
 import dayjs from "dayjs";
-import { ReserveTableApi } from "../../api/reserveTable";
 import { reserveApi } from '../../api/reserveApi';
-import { MobileDatePicker } from "@mui/x-date-pickers/MobileDatePicker";
 
 const MainReserve = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -22,6 +20,7 @@ const MainReserve = () => {
   };
 
   const [showTableNumber, setShowTableNumber] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(!!localStorage.getItem("token"));
   // const [successCard, setSuccessCard] = useState(false);
   //! предупреждение для поля если она не зопльнено
   const [validationMessage, setValidationMessage] = useState({
@@ -29,7 +28,8 @@ const MainReserve = () => {
     phone: "",
     date: "",
     time: "",
-    guestsCount: ""
+    guestsCount: "",
+    // user_email: "",
   });
   const [errors, setErrors] = useState({});
 
@@ -47,6 +47,9 @@ const MainReserve = () => {
     if (!name.trim()) {
       errorMessages = { ...errorMessages, name: "обязательное поле" };
     }
+    // if (!user_email.trim()) {
+    //   errorMessages = { ...errorMessages, user_email: "обязательное поле" };
+    // }
     if (!phone.trim()) {
       errorMessages = { ...errorMessages, phone: "обязательное поле" };
     }
@@ -54,10 +57,18 @@ const MainReserve = () => {
       errorMessages = { ...errorMessages, date: "обязательное поле" };
     }
     if (!time) {
-      errorMessages = {
-        ...errorMessages,
-        time: "Некоректное время: Заведение работает с 11:00 до 23:00",
-      };
+      errorMessages = { ...errorMessages, time: "Пожалуйста, выберите время." };
+    } else {
+      // Проверка времени только если оно не null
+      const [hours, minutes] = time.split(":").map(Number);
+      const totalMinutes = hours * 60 + minutes;
+
+      if (totalMinutes >= 22 * 60 || totalMinutes < 11 * 60) {
+        errorMessages = {
+          ...errorMessages,
+          time: "Заведение не работает в это время.",
+        };
+      }
     }
 
     if (Number(guestsCount) <= 0 || Number(guestsCount) > maxGuests) {
@@ -66,21 +77,11 @@ const MainReserve = () => {
         guestsCount: `Введите корректное число гостей (не более ${maxGuests})`,
       };
     }
-
-    if (Object.keys(errorMessages).length > 0) {
-      setErrors(errorMessages);
-      return;
-    }
-
-    setSucessCardReserveTable(true);
-    setTimeout(() => {
-      setSucessCardReserveTable(false);
-      setErrors({});
-    }, 4000);
+    return errorMessages;
   };
 
   const [date, setDate] = useState("open");
-  const [time, setTime] = useState(null);
+  const [time, setTime] = useState("");
   const [guestsCount, setGuestsCount] = useState(0);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -89,11 +90,16 @@ const MainReserve = () => {
   const [placeLimit, setPlaceLimit] = useState("");
   const [hall, setHall] = useState("");
   const [successCard, setSuccessCard] = useState(false);
+  // const [user_email, setEmailUser] = useState("");
+
 
   const handler = {
     name: (e) => {
       setName(e.target.value);
     },
+    // user_email: (e) => {
+    //   setEmailUser(e.target.value);
+    // },
     phone: (e) => {
       setPhone(e.target.value);
     },
@@ -101,22 +107,21 @@ const MainReserve = () => {
       setOptional(e.target.value);
     },
     time: (timeValue) => {
-      if (timeValue && timeValue["$d"]) {
-        const time = dayjs(timeValue["$d"]);
-        const startTime = dayjs().hour(23).minute(0); // 23:00 текущего дня
-        const endTime = dayjs().add(1, 'day').hour(11).minute(0);
+      if (timeValue && timeValue.isValid()) {
+        const formattedTime = timeValue.format('HH:mm'); // Форматируем время правильно
+        setTime(formattedTime);
 
-        if (time.isAfter(startTime) || time.isBefore(endTime)) {
-          alert("Некорректное время: Заведение работает с 11:00 до 23:00");
-          setTime(null); // Сбрасываем значение
+        // Проверка, находится ли время в диапазоне с 23:00 до 11:00
+        const [hours, minutes] = formattedTime.split(":").map(Number);
+        const totalMinutes = hours * 60 + minutes;
 
+        if (totalMinutes >= 22 * 60 || totalMinutes < 11 * 60) {
+          setErrors({ time: "Заведение не работает в это время." });
         } else {
-          const formattedTime = time.format('HH:mm');
-          // setTime(timeValue["$d"]);// Сохраняем корректное время
-          setTime(formattedTime);
+          setErrors((prevErrors) => ({ ...prevErrors, time: undefined })); // Сбрасываем ошибку, если время допустимо
         }
       } else {
-        setTime(null); // Если timeValue не валидно, сбрасываем значение
+        setErrors({ time: "Некорректное время." }); // Обработка некорректного ввода времени
       }
     },
 
@@ -188,6 +193,18 @@ const MainReserve = () => {
       setPlace(num);
     },
     submit: () => {
+      const errorMessages = handlerReserveTable();
+      // Проверка авторизации
+      if (!isAuthenticated) {
+        alert("Пожалуйста, авторизуйтесь для бронирования."); // Уведомление о необходимости авторизации
+        return; // Прерываем выполнение
+      }
+
+      // Если есть ошибки, прерываем выполнение
+      if (Object.keys(errorMessages).length > 0) {
+        setErrors(errorMessages);
+        return; // Выходим из функции, если есть ошибки
+      }
       const data = {
         room_type: hall,
         table_number: place,
@@ -196,10 +213,11 @@ const MainReserve = () => {
         name: name,
         phone: phone,
         comment: optional,
+        // user_email: user_email,
       };
 
       const token = localStorage.getItem("token");
-      console.log(token, 'token', data, 'data')
+      // console.log(token, 'token', data, 'data')
       reserveApi.reserveTable(token, data)
         .then((data) => {
           setSuccessCard(true);
@@ -213,21 +231,13 @@ const MainReserve = () => {
               phone: "",
               date: "",
               time: "",
-              guestsCount: ""
+              guestsCount: "",
+              // user_email: ""
             });
             // window.location.reload();
           }, 3000);
         })
-        .catch((err) => alert(err));
-      handlerReserveTable();
-      // ReserveTableApi(token, data)
-      //   .then((response) => {
-      //     if (response.status === 200) {
-      //       setSuccessCard(true);
-      //       setSucessCardReserveTable(true);
-      //     }
-      //   })
-      //   .catch((err) => alert(err));
+        .catch((err) => console.log(err));
       // handlerReserveTable();
     },
   };
@@ -398,6 +408,36 @@ const MainReserve = () => {
                   )}
                 </div>
               </div>
+
+              {/* <div className="reserve__title__subtitle">
+                <div className="reserve__subtitle__left">Почта *</div>
+                <div className={styles.InputRowError}>
+                  <TextField
+                    InputProps={{
+                      sx: {
+                        "& input": {
+                          color: "#fff",
+                          width: "500px",
+                          fontFamily: "Lato",
+                          fontSize: "30px",
+                          height: "73px",
+                        },
+                      },
+                    }}
+                    required
+                    margin="dense"
+                    id="date"
+                    placeholder="Ваш почта"
+                    color="black"
+                    variant="standard"
+                    value={user_email}
+                    onChange={handler.user_email}
+                  />
+                  {errors.user_email && (
+                    <div style={{ color: "red" }}>{errors.user_email}</div>
+                  )}
+                </div>
+              </div> */}
 
               {/* Телефон *  */}
               <div className="reserve__title__subtitle">

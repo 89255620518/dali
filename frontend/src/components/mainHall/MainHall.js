@@ -24,44 +24,38 @@ const MainReserve = () => {
   });
   //! Молальное окно прошло успешно
   const [sucessCardReserveTable, setSucessCardReserveTable] = useState(false);
-  // const [errors, setErrors] = useState({});
+  const [email_user, setEmailUser] = useState("");
+  const [errors, setErrors] = useState({});
+  const [isAuthenticated, setIsAuthenticated] = useState(!!localStorage.getItem("token"));
 
-  // const handlerReserveTable = () => {
-  //   let errorMessages = {};
-  //   if (!name.trim()) {
-  //     errorMessages = { ...errorMessages, name: "обязательное поле" };
-  //   }
-  //   if (!phone.trim()) {
-  //     errorMessages = { ...errorMessages, phone: "обязательное поле" };
-  //   }
-  //   if (!date) {
-  //     errorMessages = { ...errorMessages, date: "обязательное поле" };
-  //   }
-  //   if (!time) {
-  //     errorMessages = {
-  //       ...errorMessages,
-  //       time: "Некоректное время: Заведение работает с 11:00 до 3:00",
-  //     };
-  //   }
+  const handlerReserveTable = () => {
+    let errorMessages = {};
+    if (!name.trim()) {
+      errorMessages = { ...errorMessages, name: "обязательное поле" };
+    }
+    if (!phone.trim()) {
+      errorMessages = { ...errorMessages, phone: "обязательное поле" };
+    }
+    if (!date) {
+      errorMessages = { ...errorMessages, date: "обязательное поле" };
+    }
+    if (!time) {
+      errorMessages = { ...errorMessages, time: "Пожалуйста, выберите время." };
+    } else {
+      // Проверка времени только если оно не null
+      const [hours, minutes] = time.split(":").map(Number);
+      const totalMinutes = hours * 60 + minutes;
 
-  //   if (Number(guestsCount) <= 0 || Number(guestsCount) > maxGuests) {
-  //     errorMessages = {
-  //       ...errorMessages,
-  //       guestsCount: `Введите корректное число гостей (не более ${maxGuests})`,
-  //     };
-  //   }
+      if (totalMinutes >= 22 * 60 || totalMinutes < 11 * 60) {
+        errorMessages = {
+          ...errorMessages,
+          time: "Заведение не работает в это время.",
+        };
+      }
+    }
 
-  //   if (Object.keys(errorMessages).length > 0) {
-  //     setErrors(errorMessages);
-  //     return;
-  //   }
-
-  //   setSucessCardReserveTable(true);
-  //   setTimeout(() => {
-  //     setSucessCardReserveTable(false);
-  //     setErrors({});
-  //   }, 4000);
-  // };
+    return errorMessages;
+  };
 
   //! ///////////////////////////////////
 
@@ -83,68 +77,61 @@ const MainReserve = () => {
     optional: (e) => {
       setOptional(e.target.value);
     },
+    email_user: (e) => {
+      setEmailUser(e.target.value)
+    },
     time: (timeValue) => {
-      if (timeValue && timeValue["$d"]) {
-        const time = dayjs(timeValue["$d"]);
-        const startTime = dayjs().hour(23).minute(0); // 23:00 текущего дня
-        const endTime = dayjs().add(1, 'day').hour(11).minute(0);
+      if (timeValue && timeValue.isValid()) {
+        const formattedTime = timeValue.format('HH:mm'); // Форматируем время правильно
+        setTime(formattedTime);
 
-        if (time.isAfter(startTime) || time.isBefore(endTime)) {
-          alert("Некорректное время: Заведение работает с 11:00 до 23:00");
-          setTime(null); // Сбрасываем значение
+        // Проверка, находится ли время в диапазоне с 23:00 до 11:00
+        const [hours, minutes] = formattedTime.split(":").map(Number);
+        const totalMinutes = hours * 60 + minutes;
 
+        if (totalMinutes >= 22 * 60 || totalMinutes < 11 * 60) {
+          setErrors({ time: "Заведение не работает в это время." });
         } else {
-          const formattedTime = time.format('HH:mm');
-          // setTime(timeValue["$d"]);// Сохраняем корректное время
-          setTime(formattedTime);
+          setErrors((prevErrors) => ({ ...prevErrors, time: undefined })); // Сбрасываем ошибку, если время допустимо
         }
       } else {
-        setTime(null); // Если timeValue не валидно, сбрасываем значение
+        setErrors({ time: "Некорректное время." }); // Обработка некорректного ввода времени
       }
     },
 
     date: (e) => {
-      setDate(`${e["$d"]}`.slice(0, 15));
-      console.log(`${e["$d"]}`.slice(4, 15));
+      setDate(`${e["$d"]
+        }`.slice(0, 15));
+      console.log(`${e["$d"]} `.slice(4, 15));
     },
     guestsCount: (e) => {
       setGuestsCount(e.target.value);
       console.log(guestsCount);
     },
+
   };
 
   const BanquetHallPreOrder = (e) => {
     e.preventDefault();
-    let errors = { name: "", phone: "", date: "", time: "", guestsCount: "" };
-    if (!name.trim()) {
-      errors.name = "Имя - обязательное поле.";
-    }
-    if (!phone.trim()) {
-      errors.phone = "Телефон - обязательное поле.";
-    }
-    if (!date) {
-      errors.date = "Дата - обязательное поле.";
-    }
-    if (!time) {
-      errors.time = "Некорректное время: Заведение работает с 11:00 до 23:00.";
+    const errorMessages = handlerReserveTable();
+    if (!isAuthenticated) {
+      alert("Пожалуйста, авторизуйтесь для бронирования."); // Уведомление о необходимости авторизации
+      return; // Прерываем выполнение
     }
 
-    if (!guestsCount) {
-      errors.guestsCount = "Количество гостей - обязательное поле.";
-    }
-
-    if (Object.values(errors).some(error => error !== "")) {
-      setValidationMessage(errors);
-      return;
+    // Если есть ошибки, прерываем выполнение
+    if (Object.keys(errorMessages).length > 0) {
+      setErrors(errorMessages);
+      return; // Выходим из функции, если есть ошибки
     }
 
     const token = localStorage.getItem("token");
     const data = {
-      date: date,
+      date_time: `${date} ${time}`,
       count_people: guestsCount,
       hall: "Зал",
       first_name: name,
-      email_user: "---",
+      email_user: email_user,
       phone: phone,
       additional_services: optional,
     };
@@ -161,7 +148,8 @@ const MainReserve = () => {
             phone: "",
             date: "",
             time: "",
-            guestsCount: ""
+            guestsCount: "",
+            email_user: ""
           });
           // window.location.reload();
         }, 3000);
@@ -182,7 +170,7 @@ const MainReserve = () => {
           <h3 className="title__pages_all">Банкетный зал</h3>
           <Container className={styles.containerHall}>
             <div className={styles.rowHull}>
-              <div className={`container__reserve ${styles.containerReserve}`}>
+              <div className={`container__reserve ${styles.containerReserve} `}>
                 {/* Дата__и__время */}
                 <div className="reserve__title__subtitle">
                   <div className="reserve__subtitle__left__hull">
@@ -237,8 +225,8 @@ const MainReserve = () => {
                     {validationMessage.date && (
                       <div style={{ color: "red" }}>{validationMessage.date}</div>
                     )}
-                    {validationMessage.time && (
-                      <div style={{ color: "red" }}>{validationMessage.time}</div>
+                    {errors.time && (
+                      <div style={{ color: "red" }}>{errors.time}</div>
                     )}
 
                   </div>
@@ -266,12 +254,54 @@ const MainReserve = () => {
                       variant="standard"
                       onChange={handler.name}
                     />
+                    {/* <TextField
+                      label="Ваше Имя"
+                      variant="outlined"
+                      value={name}
+                      onChange={handler.name}
+                      // error={!!validationMessage.email}
+                      helperText={validationMessage.name}
+                    /> */}
                     {validationMessage.name && (
                       <div style={{ color: "red" }}>{validationMessage.name}</div>
                     )}
                   </div>
                 </div>
 
+                {/* Почта *  */}
+                <div className="reserve__title__subtitle">
+                  <div className="reserve__subtitle__left__hull">Почта *</div>
+                  <div className={styles.InputRowError}>
+                    {/* <TextField
+                      label="Электронная почта"
+                      variant="outlined"
+                      value={email_user}
+                      onChange={handler.email_user}
+                      // error={!!validationMessage.email}
+                      helperText={validationMessage.email_user}
+                    /> */}
+                    <TextField
+                      InputProps={{
+                        sx: {
+                          "& input": {
+                            color: "#fff",
+                            width: "300px",
+                            fontFamily: "Lato",
+                          },
+                        },
+                      }}
+                      margin="dense"
+                      id="date"
+                      placeholder="Ваша почта *"
+                      color="black"
+                      variant="standard"
+                      onChange={handler.email_user}
+                    />
+                    {validationMessage.email_user && (
+                      <div style={{ color: "red" }}>{validationMessage.email_user}</div>
+                    )}
+                  </div>
+                </div>
                 {/* Телефон *  */}
                 <div className="reserve__title__subtitle">
                   <div className="reserve__subtitle__left__hull">Телефон *</div>
@@ -286,7 +316,6 @@ const MainReserve = () => {
                           },
                         },
                       }}
-                      // autoFocus
                       margin="dense"
                       id="date"
                       placeholder="Ваш Телефон *"
@@ -294,6 +323,14 @@ const MainReserve = () => {
                       variant="standard"
                       onChange={handler.phone}
                     />
+                    {/* <TextField
+                      label="Телефон"
+                      variant="outlined"
+                      value={phone}
+                      onChange={handler.phone}
+                      // error={!!validationMessage.email}
+                      helperText={validationMessage.phone}
+                    /> */}
                     {validationMessage.phone && (
                       <div style={{ color: "red" }}>{validationMessage.phone}</div>
                     )}
@@ -317,7 +354,7 @@ const MainReserve = () => {
                           1 - 30
                         </option>
                         {guestsCountArr.map((el) => {
-                          return <option value={el}>{`${el}`}</option>;
+                          return <option value={el}>{`${el} `}</option>;
                         })}
                       </select>
                       {validationMessage.guestsCount && (
@@ -350,6 +387,15 @@ const MainReserve = () => {
                     variant="standard"
                     onChange={handler.optional}
                   />
+
+                  {/* <TextField
+                    label="Комментарии"
+                    variant="outlined"
+                    value={optional}
+                    onChange={handler.optional}
+                    // error={!!validationMessage.email}
+                    helperText={validationMessage.optional}
+                  /> */}
                 </div>
 
                 {/* Button__Bron */}

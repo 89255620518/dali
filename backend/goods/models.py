@@ -271,7 +271,7 @@ class Reservation(models.Model):
 
     def send_confirmation_email(self):
         formatted_date_time = self.format_datetime()
-        message = (f"БРОНИРОВАНИЕ СТОЛА ОТ {self.name}\n\n"
+        admin_message = (f"БРОНИРОВАНИЕ СТОЛА ОТ {self.name}\n\n"
                    f"НОМЕР ТЕЛЕФОНА: {self.phone}\n"
                    f"ПОЧТА: {self.user.email}\n"
                    f"ТИП ПОМЕЩЕНИЯ: {self.room_type}\n"
@@ -279,11 +279,26 @@ class Reservation(models.Model):
                    f"КОЛИЧЕСТВО ГОСТЕЙ: {self.num_people}\n"
                    f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {formatted_date_time}\n\n"
                    f"КОММЕНТАРИЙ: {self.comment or 'Нет комментариев'}")
+        user_message = (f"Здравствуйте, {self.name}!\n\n"
+                    f"Ваш стол успешно забронирован!\n"
+                    f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {formatted_date_time}\n\n"
+                    f"ТИП ПОМЕЩЕНИЯ: {self.room_type}\n"
+                    f"НОМЕР СТОЛА: {self.table_number}\n"
+                    f"КОЛИЧЕСТВО ГОСТЕЙ: {self.num_people}\n"
+                    f"КОММЕНТАРИЙ: {self.comment or 'Нет комментариев'}\n\n"
+                    f"Если у вас есть дополнительные вопросы, не стесняйтесь обращаться к нам.")
         send_mail(
             f"БРОНИРОВАНИЕ СТОЛА ОТ {self.name}",
-            message,
+            admin_message,
             settings.DEFAULT_FROM_EMAIL,
             [settings.DEFAULT_FROM_EMAIL],
+            fail_silently=False,
+        )
+        send_mail(
+            "Подтверждение бронирования банкета",
+            user_message,
+            settings.DEFAULT_FROM_EMAIL,
+            [self.user.mail],
             fail_silently=False,
         )
 

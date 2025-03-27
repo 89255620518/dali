@@ -437,6 +437,7 @@ body.slick-prev:before,
 
 .css-1gise53-MuiInputBase-root-MuiInput-root input {
   font-size: calc(18px + 18 * ((100vw - 320px) / (1920 - 320)));
+  width: 100% !important;
 }
 
 label+.css-v4u5dn-MuiInputBase-root-MuiInput-root {
