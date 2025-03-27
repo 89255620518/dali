@@ -111,39 +111,51 @@ def send_taxi(request):
 def send_banquet(request):
     now = datetime.now()
     date_time = now.strftime("%d %B %Y, %A %H:%M")
+    
     first_name = request.data.get('first_name', '')
     phone = request.data.get('phone', '')
     email_user = request.data.get('email_user', '')
     hall = request.data.get('hall', '')
     count_people = request.data.get('count_people', '')
     additional_services = request.data.get('additional_services', '')
+
     admin_message = (f"БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}\n\n"
-               f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\nЗАЛ: {hall}\n"
-               f"КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
-               f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {date_time}\n\n"
-               f"ДОП. УСЛУГИ: {additional_services}")
+                     f"НОМЕР ТЕЛЕФОНА: {phone}\n"
+                     f"ПОЧТА: {email_user}\n"
+                     f"ЗАЛ: {hall}\n"
+                     f"КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
+                     f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {date_time}\n\n"
+                     f"ДОП. УСЛУГИ: {additional_services}")
+
     user_message = (f"Здравствуйте, {first_name}!\n\n"
                     f"Ваш банкет успешно забронирован!\n"
                     f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {date_time}\n\n"
                     f"ЗАЛ: {hall}\n"
                     f"КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
                     f"ДОП. УСЛУГИ: {additional_services}\n\n"
-                    f"Если у вас есть дополнительные вопросы, не стесняйтесь обращаться к нам.")
-    send_mail(
-        f"БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}",
-        admin_message,
-        settings.DEFAULT_FROM_EMAIL,
-        [settings.DEFAULT_FROM_EMAIL],
-        fail_silently=False,
-    )
-    send_mail(
-        "Подтверждение бронирования банкета",
-        user_message,
-        settings.DEFAULT_FROM_EMAIL,
-        [email_user],
-        fail_silently=False,
-    )
-    return Response({'success': 'Сообщение успешно отправлено'})
+                    f"Если есть вопросы, можете обращаться к нам.")
+
+    try:
+        send_mail(
+            f"БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}",
+            admin_message,
+            settings.DEFAULT_FROM_EMAIL,
+            [settings.DEFAULT_FROM_EMAIL],
+            fail_silently=False,
+        )
+        
+        send_mail(
+            "Подтверждение бронирования банкета",
+            user_message,
+            settings.DEFAULT_FROM_EMAIL,
+            [email_user],
+            fail_silently=False,
+        )
+
+        return Response({'success': 'Сообщение успешно отправлено'}, status=200)
+    
+    except Exception as e:
+        return Response({'error': str(e)}, status=500)
 
 
 @api_view(['POST'])
