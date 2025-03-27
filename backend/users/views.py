@@ -1,5 +1,4 @@
 import base64
-from datetime import datetime
 
 import requests
 from django.conf import settings
@@ -130,7 +129,7 @@ def send_banquet(request):
 
     user_message = (f"Здравствуйте, {first_name}!\n\n"
                     f"Ваш банкет успешно забронирован!\n"
-                    f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {formatted_date_time}\n\n"
+                    f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {date_time}\n\n"
                     f"ЗАЛ: {hall}\n"
                     f"КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
                     f"ДОП. УСЛУГИ: {additional_services}\n\n"
