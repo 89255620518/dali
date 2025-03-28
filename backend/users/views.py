@@ -121,7 +121,7 @@ def send_banquet(request):
 
     # Проверка обязательных полей
     if not all([date_time, first_name, phone, email_user, hall, count_people]):
-        return Response({'error': 'Заполните все обязательные поля.'}, status=400)
+        return Response({'error': 'Заполните обязательные поля.'}, status=400)
 
     admin_message = (f"БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}\n\n"
                      f"НОМЕР ТЕЛЕФОНА: {phone}\n"
