@@ -119,6 +119,10 @@ def send_banquet(request):
     count_people = request.data.get('count_people', '')
     additional_services = request.data.get('additional_services', '')
 
+    # Проверка обязательных полей
+    if not all([date_time, first_name, phone, email_user, hall, count_people]):
+        return Response({'error': 'Пожалуйста, заполните все обязательные поля.'}, status=400)
+
     admin_message = (f"БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}\n\n"
                      f"НОМЕР ТЕЛЕФОНА: {phone}\n"
                      f"ПОЧТА: {email_user}\n"
@@ -132,11 +136,9 @@ def send_banquet(request):
                     f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {date_time}\n\n"
                     f"ЗАЛ: {hall}\n"
                     f"КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
-                    f"ДОП. УСЛУГИ: {additional_services}\n\n"
-                    f"Если есть вопросы, можете обращаться к нам.")
+                    f"ДОП. УСЛУГИ: {additional_services}\n\n")
 
     try:
-
         send_mail(
             f"БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}",
             admin_message,
@@ -152,11 +154,9 @@ def send_banquet(request):
             [email_user],
             fail_silently=False,
         )
-
         return Response({'success': 'Сообщение отправлено'}, status=200)
-
     except Exception as e:
-        return Response({'error': str(e)}, status=500)
+        return Response({'error': 'Ошибка отправки сообщения.'}, status=500)
 
 
 @api_view(['POST'])
