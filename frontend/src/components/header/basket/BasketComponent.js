@@ -36,16 +36,6 @@ const BasketComponent = ({
     };
   }, []);
 
-
-  console.log(basketItems)
-  // const overAllPriceCalc = () => {
-  //   var overAll = 0;
-  //   for (let i = 0; i < basketItems.length; i++) {
-  //     overAll +=
-  //       Number(basketItems[i].goods.price) * Number(basketItems[i].count);
-  //   }
-  //   return overAll;
-  // };
   const overAllPriceCalc = () => {
     return basketItems.reduce((total, item) => {
       return total + Number(item.goods.price) * Number(item.count);

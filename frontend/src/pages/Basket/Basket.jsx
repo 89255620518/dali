@@ -12,7 +12,7 @@ export default function Basket({ basketItems, setBasketItems }) {
   const [karzinkaTovar, setkarzinkaTovar] = useState([]);
 
   const [totalCartPrice, setTotalCartPrice] = useState(0);
-  const [address, setAddress] = useState("");
+  // const [address, setAddress] = useState("");
   useEffect(() => {
     axios
       .get("https://dali-khinkali.ru/api/goods/basket/", {
@@ -28,12 +28,13 @@ export default function Basket({ basketItems, setBasketItems }) {
   }, []);
 
   //////////
-  const [adress, setAdress] = useState({
-    delivery_address: "",
-    intercom: "",
-    floor: 0,
-    comment: "",
-  });
+  // const [adress, setAdress] = useState({
+  //   // delivery_address: "",
+  //   // intercom: "",
+  //   // floor: 0,
+  //   // comment: "",
+  // });
+  const [adress, setAdress] = useState('')
   const [userId, setUserId] = useState(0);
   const [uData, setUData] = useState({
     email: "",
@@ -50,21 +51,21 @@ export default function Basket({ basketItems, setBasketItems }) {
         setUData(data);
       });
 
-    userId !== 0 &&
-      userApi
-        .getAdress(token, userId)
-        .then((data) =>
-          setAdress({
-            delivery_address: data.delivery_address,
-            intercom: data.intercom,
-            floor: data.floor,
-            comment: data.comment,
-          })
-        )
-        .then(() => {
-          console.log(userId, address, "--------------");
-        });
-  }, [address, adress.delivery_address.length, token, uData, userId]);
+    // userId !== 0 &&
+    //   userApi
+    //     .getAdress(token, userId)
+    //     // .then((data) =>
+    //     //   setAdress({
+    //     //     // delivery_address: data.delivery_address,
+    //     //     intercom: data.intercom,
+    //     //     floor: data.floor,
+    //     //     comment: data.comment,
+    //     //   })
+    //     // )
+    //     .then(() => {
+    //       console.log(userId, address, "--------------");
+    //     });
+  }, [token, uData, userId]);
   //
   // async function removeBasket(id) {
   //   try {
@@ -135,7 +136,7 @@ export default function Basket({ basketItems, setBasketItems }) {
 
   const [instrumentation, setInstrumentation] = useState(1);
 
-  const [delivery_amount, setdelivery_amount] = useState(200);
+  // const [delivery_amount, setdelivery_amount] = useState(200);
 
   const [countInfo, setCountInfo] = useState([]);
 
@@ -222,17 +223,17 @@ export default function Basket({ basketItems, setBasketItems }) {
   const [finalPrice, setFinalPrice] = useState("");
 
   const [priceCount, setPriceCount] = useState([]);
+  const [comment, setComment] = useState(""); 
 
   useEffect(() => {
     setGoodsDisc(karzinkaTovar.map((el) => el.goods.title));
     setGoodId(karzinkaTovar.map((el) => el.goods.id));
-    setCountGood(karzinkaTovar.map((el) => el.goods.count));
-    let priceGood = karzinkaTovar.map((el) => el.goods.price);
+    setCountGood(karzinkaTovar.map((el) => el.count));
+    let priceGood = karzinkaTovar.map((el) => el.goods.price * el.count);
     setPriceGood(priceGood);
-
     // let totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0) + 200;
     let totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0);
-    setFinalPrice(totalPrice, "sseerrdd");
+    setFinalPrice(totalPrice);
   }, [karzinkaTovar]);
   
   const handleSubmit = (e) => {
@@ -262,7 +263,8 @@ export default function Basket({ basketItems, setBasketItems }) {
           goods_id: goodsToSend,
           count_goods: countGood,
           price_goods: priceGood,
-          address: adress.delivery_address,
+          comment: comment,
+          address: adress,
           delivery_time: deliveryTime,
           final_price: `${finalPrice}`,
         },
@@ -294,35 +296,35 @@ export default function Basket({ basketItems, setBasketItems }) {
             }
           });
       })
-      .then((res) => {
-        setAddress(address); // Обновите состояние адреса доставки
-        // window.location.reload();
-      })
-      .then((res) => {
-        axios
-          .patch(
-            "https://dali-khinkali.ru/api/users/me/",
-            {
-              delivery_address: address, // Обновление адреса доставки в модели пользователя
-            },
-            {
-              headers: {
-                "Content-Type": "application/json",
-                authorization: `Token ${localStorage.getItem("token")}`,
-              },
-            }
-          )
-          .then(() => {
-            setAddress(address); // Обновите состояние адреса доставки
-            // window.location.reload();
-          })
-          .catch((userError) => {
-            console.error(
-              "Ошибка при обновлении адреса пользователя",
-              userError
-            );
-          });
-      })
+      // .then((res) => {
+      //   setAddress(address); // Обновите состояние адреса доставки
+      //   // window.location.reload();
+      // })
+      // .then((res) => {
+      //   axios
+      //     .patch(
+      //       "https://dali-khinkali.ru/api/users/me/",
+      //       {
+      //         delivery_address: address, // Обновление адреса доставки в модели пользователя
+      //       },
+      //       {
+      //         headers: {
+      //           "Content-Type": "application/json",
+      //           authorization: `Token ${localStorage.getItem("token")}`,
+      //         },
+      //       }
+      //     )
+      //     .then(() => {
+      //       setAddress(address); // Обновите состояние адреса доставки
+      //       // window.location.reload();
+      //     })
+      //     .catch((userError) => {
+      //       console.error(
+      //         "Ошибка при обновлении адреса пользователя",
+      //         userError
+      //       );
+      //     });
+      // })
       .catch((err) => {
         if (err.response) {
           if (err.response.status === 400) {
@@ -341,29 +343,29 @@ export default function Basket({ basketItems, setBasketItems }) {
       });
   };
 
-  const fetchDeliveryAddress = async () => {
-    try {
-      const response = await axios.get("https://dali-khinkali.ru/api/users/me/", {
-        headers: {
-          Authorization: `Token ${tokenTwo}`,
-          "Content-Type": "application/json",
-        },
-      });
-      const address = response.data.delivery_address;
-      const name = response.data.first_name;
-      const mail = response.data.email;
-      // Получение адреса доставки из сервера
-      setAddress(address);
-      setName(name);
-      setMail(mail);
-    } catch (error) {
-      console.error("Ошибка запроса", error);
-    }
-  };
+  // const fetchDeliveryAddress = async () => {
+  //   try {
+  //     const response = await axios.get("https://dali-khinkali.ru/api/users/me/", {
+  //       headers: {
+  //         Authorization: `Token ${tokenTwo}`,
+  //         "Content-Type": "application/json",
+  //       },
+  //     });
+  //     const address = response.data.delivery_address;
+  //     const name = response.data.first_name;
+  //     const mail = response.data.email;
+  //     // Получение адреса доставки из сервера
+  //     setAddress(address);
+  //     setName(name);
+  //     setMail(mail);
+  //   } catch (error) {
+  //     console.error("Ошибка запроса", error);
+  //   }
+  // };
 
-  useEffect(() => {
-    fetchDeliveryAddress();
-  }, []);
+  // useEffect(() => {
+  //   fetchDeliveryAddress();
+  // }, []);
 
   return (
     <>
@@ -407,10 +409,21 @@ export default function Basket({ basketItems, setBasketItems }) {
                     type="text"
                     placeholder="Реутовских Ополченцев д 14, кв. 551"
                     className={b.basket__item__form__label__inp}
-                    value={adress.delivery_address}
-                    onChange={(event) => setAddress(event.target.value)}
+                    value={adress}
+                    onChange={(event) => setAdress(event.target.value)}
                   />
                 </label>
+
+                <label className={b.basket__item__form__label}>
+              <p className={b.basket__item__form__label__text}>Комментарий</p>
+              <input
+                type="text"
+                placeholder="Ваш комментарий"
+                className={b.basket__item__form__label__inp}
+                value={comment}
+                onChange={(event) => setComment(event.target.value)} // Update the comment state
+              />
+            </label>
 
                 <label className={b.basket__item__form__label}>
                   <p className={b.basket__item__form__label__text}>
@@ -444,6 +457,7 @@ export default function Basket({ basketItems, setBasketItems }) {
                 {errorMessage && (
                   <p style={{ color: "red", marginTop: "5px" }}>{errorMessage}</p>
                 )}
+                
 
                 <label className={b.basket__item__form__labelTwo}>
                   <p className={b.basket__item__form__label__text}>

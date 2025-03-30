@@ -299,7 +299,7 @@ class Reservation(models.Model):
             "Подтверждение бронирования стола",
             user_message,
             settings.DEFAULT_FROM_EMAIL,
-            [settings.self.user.email],
+            [self.user.email],
             fail_silently=False,
         )
 

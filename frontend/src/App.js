@@ -69,7 +69,6 @@ function App() {
     },
   });
 
-  console.log(basketItems, 'app')
   const pages = [
     { component: <HeaderKalyan />, url: "/kalyan" },
     { component: <Vozvrat />, url: "/vozvrat" },
