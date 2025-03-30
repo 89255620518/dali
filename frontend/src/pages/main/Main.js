@@ -29,7 +29,6 @@ const Item = styled(Paper)(({ theme }) => ({
 }));
 
 const Main = ({ basketItems, setBasketItems }) => {
-  console.log(basketItems, 'basket', setBasketItems, "set")
 
   return (
     <div id="/">

@@ -1,4 +1,5 @@
 import base64
+import datetime
 
 import requests
 from django.conf import settings
@@ -51,11 +52,10 @@ class TokenCreateByPhoneView(APIView):
 @permission_classes([IsAuthenticated])
 def send_order(request):
     user = request.user
-    # now = datetime.now()
-    # date = now.strftime("%d %B %Y, %A %H:%M")
+    now = datetime.now()
+    date = now.strftime("%d %B %Y, %A %H:%M")
     address = request.data.get('address', '')
     delivery_time = request.data.get('delivery_time', '')
-    description = request.data.get('description', '')
     comment = request.data.get('comment', '')
     goods_ids = request.data.get('goods_id', [])
     count_goods = request.data.get('count_goods', [])
@@ -68,12 +68,10 @@ def send_order(request):
     email_user = user.email
     message = (f"ЗАКАЗ НА ДОСТАВКУ ОТ {last_name} {first_name}\n\n"
                f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\n"
-               f"КОММЕНТАРИЙ:\n{comment} or 'Нет комментариев'\n\n"
-               f"ЗАКАЗ:\nДАТА ЗАКАЗА: {delivery_time}\n\n"
-               f"НАЗВАНИЕ: {description}\n\n"
+               f"ДАТА ЗАКАЗА: {date}\n\n"
                f"АДРЕС ДОСТАВКИ: {address}\n\n"
                f"ДАТА ДОСТАВКИ: {delivery_time}\n\n"
-               f"КОММЕНТАРИЙ ОТ ПОЛЬЗОВАТЕЛЯ:\n{comment}\n\n\n")
+               f"КОММЕНТАРИЙ ОТ ПОЛЬЗОВАТЕЛЯ: {comment}\n\n\n")
     for i, goods in enumerate(goods_list):
         message += (f"ТОВАР {i + 1}:\n"
                     f"НАЗВАНИЕ: {goods.title}\n"

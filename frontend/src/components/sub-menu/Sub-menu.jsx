@@ -13,7 +13,6 @@ import axios from "axios";
 
 const SubMenu = ({ basketItems, setBasketItems }) => {
   const [usableSlider, setSlider] = useState([]);
-  console.log(basketItems, 'ssddee', setBasketItems, 'ret')
   useEffect(() => {
     categoriesApi.getSlider().then((data) => {
       setSlider(
