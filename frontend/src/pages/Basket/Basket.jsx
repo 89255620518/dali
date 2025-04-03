@@ -388,7 +388,7 @@ export default function Basket({ basketItems, setBasketItems }) {
 
       
       const response = await axios.post(
-        'https://tyteda.ru/api/send-order/',
+        'https://dali-khinkali.ru/api/send-order/',
         {
           decription: goodDisc.join(', '),
           goods_id: goodId,
@@ -409,7 +409,7 @@ export default function Basket({ basketItems, setBasketItems }) {
 
 
       const paymentResponse = await axios.post(
-        'https://tyteda.ru/api/payment/',
+        'https://dali-khinkali.ru/api/payment/',
         {
           service_name: goodDisc.join(', '),
           num_order: goodId,
@@ -424,7 +424,7 @@ export default function Basket({ basketItems, setBasketItems }) {
       );
 
       await axios.patch(
-        'https://tyteda.ru/api/users/me/',
+        'https://dali-khinkali.ru/api/users/me/',
         { delivery_address: adress },
         {
           headers: {
