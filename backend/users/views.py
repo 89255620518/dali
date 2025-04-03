@@ -58,7 +58,7 @@ def send_order(request):
     delivery_time = request.data.get('delivery_time', '')
     comment = request.data.get('comment', '')
     description = request.data.get('description', '')
-    goods_ids = request.data.get('goods_id', [])
+    goods_ids = request.data.get('goods_ids', [])
     count_goods = request.data.get('count_goods', [])
     price_goods = request.data.get('price_goods', [])
     final_price = request.data.get('final_price', '')

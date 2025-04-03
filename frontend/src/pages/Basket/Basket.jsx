@@ -236,112 +236,112 @@ export default function Basket({ basketItems, setBasketItems }) {
     setFinalPrice(totalPrice);
   }, [karzinkaTovar]);
   
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (goodId.includes(null)) {
-      console.error("Некоторые goods_id равны null:", goodId);
-      return; 
-    }
+  // const handleSubmit = (e) => {
+  //   e.preventDefault();
+  //   if (goodId.includes(null)) {
+  //     console.error("Некоторые goods_id равны null:", goodId);
+  //     return; 
+  //   }
 
-    if (karzinkaTovar.length === 0) {
-      setError("Ваша корзина пуста. Добавьте товары перед оформлением заказа.");
-      return;
-    }
+  //   if (karzinkaTovar.length === 0) {
+  //     setError("Ваша корзина пуста. Добавьте товары перед оформлением заказа.");
+  //     return;
+  //   }
 
-    // Проверка на наличие null в goods_id
-    if (goodId.includes(null)) {
-        console.error("Некоторые goods_id равны null:", goodId);
-        return; 
-    }
-    const goodsToSend = Array.isArray(goodId) ? goodId : [goodId];
+  //   // Проверка на наличие null в goods_id
+  //   if (goodId.includes(null)) {
+  //       console.error("Некоторые goods_id равны null:", goodId);
+  //       return; 
+  //   }
+  //   const goodsToSend = Array.isArray(goodId) ? goodId : [goodId];
 
-    axios
-      .request({
-        url: "https://dali-khinkali.ru/api/send-order/",
-        data: {
-          goods_id: goodsToSend,
-          count_goods: countGood,
-          price_goods: priceGood,
-          description: `${goodDisc}`,
-          comment: comment,
-          address: adress,
-          delivery_time: deliveryTime,
-          final_price: `${finalPrice}`,
-        },
-        headers: {
-          "Content-Type": "application/json",
-          authorization: `Token ${tokenTwo}`,
-        },
-        method: "POST",
-      })
-      .then((response) => {
-        axios
-          .request({
-            url: "https://dali-khinkali.ru/api/payment/",
-            method: "POST",
-            data: {
-              service_name: `${goodDisc}`,
-              num_order: goodId,
-              price: `${finalPrice}`,
-            },
-            headers: {
-              authorization: `Token ${tokenTwo}`,
-              "Content-Type": "application/json",
-            },
-          })
-          .then((response) => {
-            const redirectUrl = response.data.success;
-            if (redirectUrl) {
-              window.location.href = redirectUrl;
-            }
-          });
-      })
-      // .then((res) => {
-      //   setAddress(address); // Обновите состояние адреса доставки
-      //   // window.location.reload();
-      // })
-      // .then((res) => {
-      //   axios
-      //     .patch(
-      //       "https://dali-khinkali.ru/api/users/me/",
-      //       {
-      //         delivery_address: address, // Обновление адреса доставки в модели пользователя
-      //       },
-      //       {
-      //         headers: {
-      //           "Content-Type": "application/json",
-      //           authorization: `Token ${localStorage.getItem("token")}`,
-      //         },
-      //       }
-      //     )
-      //     .then(() => {
-      //       setAddress(address); // Обновите состояние адреса доставки
-      //       // window.location.reload();
-      //     })
-      //     .catch((userError) => {
-      //       console.error(
-      //         "Ошибка при обновлении адреса пользователя",
-      //         userError
-      //       );
-      //     });
-      // })
-      .catch((err) => {
-        if (err.response) {
-          if (err.response.status === 400) {
-            const errorResponse = err.response.data.error;
-            setError(errorResponse || null);
-          } else {
-            setError("Произошла неизвестная ошибка.");
-            console.log(err, "error on payment");
-          }
-        } else {
-          // Обработка случаев, когда нет ответа (например, ошибка сети)
-          setError("Ошибка сети или сервер недоступен.");
-          console.log("Сетевая ошибка:", err);
-        }
-        setmodal(false);
-      });
-  };
+  //   axios
+  //     .request({
+  //       url: "https://dali-khinkali.ru/api/send-order/",
+  //       data: {
+  //         goods_ids: goodsToSend,
+  //         count_goods: countGood,
+  //         price_goods: priceGood,
+  //         description: `${goodDisc}`,
+  //         comment: comment,
+  //         address: adress,
+  //         delivery_time: deliveryTime,
+  //         final_price: finalPrice,
+  //       },
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //         authorization: `Token ${tokenTwo}`,
+  //       },
+  //       method: "POST",
+  //     })
+  //     .then((response) => {
+  //       axios
+  //         .request({
+  //           url: "https://dali-khinkali.ru/api/payment/",
+  //           method: "POST",
+  //           data: {
+  //             service_name: `${goodDisc}`,
+  //             num_order: goodId,
+  //             price: `${finalPrice}`,
+  //           },
+  //           headers: {
+  //             authorization: `Token ${tokenTwo}`,
+  //             "Content-Type": "application/json",
+  //           },
+  //         })
+  //         .then((response) => {
+  //           const redirectUrl = response.data.success;
+  //           if (redirectUrl) {
+  //             window.location.href = redirectUrl;
+  //           }
+  //         });
+  //     })
+  //     // .then((res) => {
+  //     //   setAddress(address); // Обновите состояние адреса доставки
+  //     //   // window.location.reload();
+  //     // })
+  //     // .then((res) => {
+  //     //   axios
+  //     //     .patch(
+  //     //       "https://dali-khinkali.ru/api/users/me/",
+  //     //       {
+  //     //         delivery_address: address, // Обновление адреса доставки в модели пользователя
+  //     //       },
+  //     //       {
+  //     //         headers: {
+  //     //           "Content-Type": "application/json",
+  //     //           authorization: `Token ${localStorage.getItem("token")}`,
+  //     //         },
+  //     //       }
+  //     //     )
+  //     //     .then(() => {
+  //     //       setAddress(address); // Обновите состояние адреса доставки
+  //     //       // window.location.reload();
+  //     //     })
+  //     //     .catch((userError) => {
+  //     //       console.error(
+  //     //         "Ошибка при обновлении адреса пользователя",
+  //     //         userError
+  //     //       );
+  //     //     });
+  //     // })
+  //     .catch((err) => {
+  //       if (err.response) {
+  //         if (err.response.status === 400) {
+  //           const errorResponse = err.response.data.error;
+  //           setError(errorResponse || null);
+  //         } else {
+  //           setError("Произошла неизвестная ошибка.");
+  //           console.log(err, "error on payment");
+  //         }
+  //       } else {
+  //         // Обработка случаев, когда нет ответа (например, ошибка сети)
+  //         setError("Ошибка сети или сервер недоступен.");
+  //         console.log("Сетевая ошибка:", err);
+  //       }
+  //       setmodal(false);
+  //     });
+  // };
 
   // const fetchDeliveryAddress = async () => {
   //   try {
@@ -366,6 +366,105 @@ export default function Basket({ basketItems, setBasketItems }) {
   // useEffect(() => {
   //   fetchDeliveryAddress();
   // }, []);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    // Проверка на пустую корзину
+    if (karzinkaTovar.length === 0) {
+      setError("Ваша корзина пуста. Добавьте товары перед оформлением заказа.");
+      return;
+    }
+  
+    // Проверка обязательных полей
+    if (!adress) {
+      setError("Пожалуйста, укажите адрес доставки.");
+      return;
+    }
+  
+    if (!delTime || !delTimeSum) {
+      setError("Пожалуйста, укажите время доставки.");
+      return;
+    }
+  
+    // Проверка формата данных
+    if (!Array.isArray(goodId) || !Array.isArray(countGood) || !Array.isArray(priceGood)) {
+      setError("Ошибка формата данных товаров");
+      return;
+    }
+  
+    try {
+      const response = await axios.post(
+        "https://dali-khinkali.ru/api/send-order/",
+        {
+          goods_ids: goodId,
+          count_goods: countGood,
+          price_goods: priceGood,
+          description: goodDisc.join(", "),
+          comment: comment,
+          address: adress,
+          delivery_time: `${delTime} ${delTimeSum}`,
+          final_price: finalPrice,
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Token ${localStorage.getItem("token")}`,
+          },
+        }
+      );
+      // 2. Если заказ успешно создан, переходим к оплате
+        const paymentResponse = await axios.post(
+          "https://dali-khinkali.ru/api/payment/",
+          {
+            service_name: goodDisc.join(", "),
+            num_order: goodId,
+            price: finalPrice,
+          },
+          {
+            headers: {
+              Authorization: `Token ${localStorage.getItem("token")}`,
+              "Content-Type": "application/json",
+            },
+          }
+        );
+  
+        console.log("Ответ от payment:", paymentResponse.data);
+  
+        // 3. Если есть URL для редиректа на оплату
+        if (paymentResponse.data.success) {
+          window.location.href = paymentResponse.data.success;
+        }
+      // 4. Обновление адреса пользователя (если нужно)
+      await axios.patch(
+        "https://dali-khinkali.ru/api/users/me/",
+        {
+          delivery_address: adress,
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Token ${localStorage.getItem("token")}`,
+          },
+        }
+      );
+  
+    } catch (err) {
+      console.error("Ошибка при оформлении заказа:", err);
+      
+      let errorMessage = "Произошла ошибка при оформлении заказа";
+      
+      // Если сервер вернул детали ошибки
+      if (err.response?.data?.error) {
+        errorMessage = err.response.data.error;
+      } else if (err.response?.data?.message) {
+        errorMessage = err.response.data.message;
+      } else if (err.message) {
+        errorMessage = err.message;
+      }
+      
+      setError(errorMessage);
+    }
+  };
 
   return (
     <>
