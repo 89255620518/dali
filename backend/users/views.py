@@ -57,7 +57,7 @@ def send_order(request):
     address = request.data.get('address', '')
     delivery_time = request.data.get('delivery_time', '')
     comment = request.data.get('comment', '')
-    discription = request.data.get('discription', '')
+    description = request.data.get('description', '')
     goods_ids = request.data.get('goods_id', [])
     count_goods = request.data.get('count_goods', [])
     price_goods = request.data.get('price_goods', [])
@@ -70,7 +70,7 @@ def send_order(request):
     message = (f"ЗАКАЗ НА ДОСТАВКУ ОТ {last_name} {first_name}\n\n"
                f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\n"
                f"ДАТА ЗАКАЗА: {date}\n\n"
-               f"НАЗВАНИЕ: {discription}\n\n"
+               f"НАЗВАНИЕ: {description}\n\n"
                f"АДРЕС ДОСТАВКИ: {address}\n\n"
                f"ДАТА ДОСТАВКИ: {delivery_time}\n\n"
                f"КОММЕНТАРИЙ ОТ ПОЛЬЗОВАТЕЛЯ:\n{comment}\n\n\n")

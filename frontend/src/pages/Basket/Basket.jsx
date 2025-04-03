@@ -262,7 +262,7 @@ export default function Basket({ basketItems, setBasketItems }) {
           goods_id: goodsToSend,
           count_goods: countGood,
           price_goods: priceGood,
-          discription: `${goodDisc}`,
+          description: `${goodDisc}`,
           comment: comment,
           address: adress,
           delivery_time: deliveryTime,
