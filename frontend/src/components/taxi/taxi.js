@@ -112,7 +112,7 @@ function Taxi() {
                 allowfullscreen
               ></iframe> */}
               <Link
-                to="http://37.140.195.3:3001"
+                // to="http://37.140.195.3:3001"
                 className="taxi__order-button taxiNoModal"
                 style={{
                   color: "white",
