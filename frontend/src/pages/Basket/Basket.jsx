@@ -259,10 +259,10 @@ export default function Basket({ basketItems, setBasketItems }) {
       .request({
         url: "https://dali-khinkali.ru/api/send-order/",
         data: {
-          decription: `${goodDisc}`,
           goods_id: goodsToSend,
           count_goods: countGood,
           price_goods: priceGood,
+          discription: `${goodDisc}`,
           comment: comment,
           address: adress,
           delivery_time: deliveryTime,
