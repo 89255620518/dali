@@ -368,102 +368,82 @@ export default function Basket({ basketItems, setBasketItems }) {
   // }, []);
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    // Проверка на пустую корзину
-    if (karzinkaTovar.length === 0) {
-      setError("Ваша корзина пуста. Добавьте товары перед оформлением заказа.");
-      return;
-    }
-  
-    // Проверка обязательных полей
-    if (!adress) {
-      setError("Пожалуйста, укажите адрес доставки.");
-      return;
-    }
-  
-    if (!delTime || !delTimeSum) {
-      setError("Пожалуйста, укажите время доставки.");
-      return;
-    }
-  
-    // Проверка формата данных
-    if (!Array.isArray(goodId) || !Array.isArray(countGood) || !Array.isArray(priceGood)) {
-      setError("Ошибка формата данных товаров");
-      return;
-    }
-  
+    setError('');
+
     try {
+      if (!delTimeSum) {
+        setError("Пожалуйста, укажите время доставки");
+        return;
+      }
+  
+      // Используем логику проверки времени из handleTimeChange
+      const [hours, minutes] = delTimeSum.split(":").map(Number);
+      const totalMinutes = hours * 60 + minutes;
+      if (totalMinutes >= 22 * 60 || totalMinutes < 11 * 60) {
+        setError("Заведение не работает в это время.");
+        return;
+      }
+
+      const deliveryTime = `${delTime} ${delTimeSum}`;
+
+      
       const response = await axios.post(
-        "https://dali-khinkali.ru/api/send-order/",
+        'https://tyteda.ru/api/send-order/',
         {
-          goods_ids: goodId,
-          count_goods: countGood,
+          decription: goodDisc.join(', '),
+          goods_id: goodId,
+          count_goods: countGood, // Теперь здесь точно актуальные данные
           price_goods: priceGood,
-          description: goodDisc.join(", "),
-          comment: comment,
+          comments: comment,
           address: adress,
-          delivery_time: `${delTime} ${delTimeSum}`,
+          delivery_time: deliveryTime,
           final_price: finalPrice,
         },
         {
           headers: {
-            "Content-Type": "application/json",
-            Authorization: `Token ${localStorage.getItem("token")}`,
+            'Content-Type': 'application/json',
+            authorization: `Token ${localStorage.getItem('token')}`,
           },
         }
       );
-      // 2. Если заказ успешно создан, переходим к оплате
-        const paymentResponse = await axios.post(
-          "https://dali-khinkali.ru/api/payment/",
-          {
-            service_name: goodDisc.join(", "),
-            num_order: goodId,
-            price: finalPrice,
-          },
-          {
-            headers: {
-              Authorization: `Token ${localStorage.getItem("token")}`,
-              "Content-Type": "application/json",
-            },
-          }
-        );
-  
-        console.log("Ответ от payment:", paymentResponse.data);
-  
-        // 3. Если есть URL для редиректа на оплату
-        if (paymentResponse.data.success) {
-          window.location.href = paymentResponse.data.success;
-        }
-      // 4. Обновление адреса пользователя (если нужно)
-      await axios.patch(
-        "https://dali-khinkali.ru/api/users/me/",
+
+
+      const paymentResponse = await axios.post(
+        'https://tyteda.ru/api/payment/',
         {
-          delivery_address: adress,
+          service_name: goodDisc.join(', '),
+          num_order: goodId,
+          price: finalPrice
         },
         {
           headers: {
-            "Content-Type": "application/json",
-            Authorization: `Token ${localStorage.getItem("token")}`,
+            authorization: `Token ${localStorage.getItem('token')}`,
+            'Content-Type': 'application/json',
           },
         }
       );
-  
-    } catch (err) {
-      console.error("Ошибка при оформлении заказа:", err);
-      
-      let errorMessage = "Произошла ошибка при оформлении заказа";
-      
-      // Если сервер вернул детали ошибки
-      if (err.response?.data?.error) {
-        errorMessage = err.response.data.error;
-      } else if (err.response?.data?.message) {
-        errorMessage = err.response.data.message;
-      } else if (err.message) {
-        errorMessage = err.message;
+
+      await axios.patch(
+        'https://tyteda.ru/api/users/me/',
+        { delivery_address: adress },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            authorization: `Token ${localStorage.getItem('token')}`,
+          },
+        }
+      );
+
+      if (paymentResponse.data.success) {
+        window.location.href = paymentResponse.data.success;
       }
-      
-      setError(errorMessage);
-    }
+    } catch (err) {
+      if (err.response?.status === 400) {
+        setError(err.response.data.error || 'Ошибка при оформлении заказа');
+      } else {
+        setError('Произошла ошибка при обработке заказа. Пожалуйста, попробуйте позже.');
+      }
+    } 
   };
 
   return (

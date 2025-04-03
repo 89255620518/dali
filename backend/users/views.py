@@ -50,30 +50,68 @@ class TokenCreateByPhoneView(APIView):
 
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
-def send_order(request):
+# def send_order(request):
+#     user = request.user
+#     now = datetime.now()
+#     date = now.strftime("%d %B %Y, %A %H:%M")
+#     address = request.data.get('address', '')
+#     delivery_time = request.data.get('delivery_time', '')
+#     comment = request.data.get('comment', '')
+#     description = request.data.get('description', '')
+#     goods_ids = request.data.get('goods_ids', [])
+#     count_goods = request.data.get('count_goods', [])
+#     price_goods = request.data.get('price_goods', [])
+#     final_price = request.data.get('final_price', '')
+#     goods_list = Goods.objects.filter(pk__in=goods_ids)
+#     first_name = user.first_name
+#     last_name = user.last_name
+#     phone = user.phone
+#     email_user = user.email
+#     message = (f"ЗАКАЗ НА ДОСТАВКУ ОТ {last_name} {first_name}\n\n"
+#                f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\n"
+#                f"ДАТА ЗАКАЗА: {date}\n\n"
+#                f"НАЗВАНИЕ: {description}\n\n"
+#                f"АДРЕС ДОСТАВКИ: {address}\n\n"
+#                f"ДАТА ДОСТАВКИ: {delivery_time}\n\n"
+#                f"КОММЕНТАРИЙ ОТ ПОЛЬЗОВАТЕЛЯ:\n{comment}\n\n\n")
+#     for i, goods in enumerate(goods_list):
+#         message += (f"ТОВАР {i + 1}:\n"
+#                     f"НАЗВАНИЕ: {goods.title}\n"
+#                     f"КОЛИЧЕСТВО: {count_goods[i]}\n"
+#                     f"ЦЕНА: {price_goods[i]}\n\n")
+#     message += f"ОБЩАЯ СУММА: {final_price}"
+#     send_mail(
+#         f"ЗАКАЗ НА ДОСТАВКУ ОТ {last_name} {first_name}",
+#         message,
+#         settings.DEFAULT_FROM_EMAIL,
+#         [settings.DEFAULT_FROM_EMAIL],
+#         fail_silently=False,
+#     )
+#     return Response({'success': 'Сообщение успешно отправлено'})
+def send_email(request):
     user = request.user
     now = datetime.now()
     date = now.strftime("%d %B %Y, %A %H:%M")
     address = request.data.get('address', '')
+    comments = request.data.get('comments', '')
     delivery_time = request.data.get('delivery_time', '')
-    comment = request.data.get('comment', '')
-    description = request.data.get('description', '')
-    goods_ids = request.data.get('goods_ids', [])
+    goods_ids = request.data.get('goods_id', [])
     count_goods = request.data.get('count_goods', [])
     price_goods = request.data.get('price_goods', [])
     final_price = request.data.get('final_price', '')
     goods_list = Goods.objects.filter(pk__in=goods_ids)
+
     first_name = user.first_name
     last_name = user.last_name
     phone = user.phone
     email_user = user.email
-    message = (f"ЗАКАЗ НА ДОСТАВКУ ОТ {last_name} {first_name}\n\n"
-               f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\n"
-               f"ДАТА ЗАКАЗА: {date}\n\n"
-               f"НАЗВАНИЕ: {description}\n\n"
-               f"АДРЕС ДОСТАВКИ: {address}\n\n"
-               f"ДАТА ДОСТАВКИ: {delivery_time}\n\n"
-               f"КОММЕНТАРИЙ ОТ ПОЛЬЗОВАТЕЛЯ:\n{comment}\n\n\n")
+
+    message = (f"ЗАКАЗ ОТ {last_name} {first_name}\n\n"
+               f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\nЗАКАЗ:\n"
+               f"ДАТА ЗАКАЗА: {date}\nАДРЕС ДОСТАВКИ:{address}\n"
+               f"ДАТА ДОСТАВКИ: {delivery_time}\n"
+               f"КОММЕНТАРИИ: {comments}\n\n")
+
     for i, goods in enumerate(goods_list):
         message += (f"ТОВАР {i + 1}:\n"
                     f"НАЗВАНИЕ: {goods.title}\n"
@@ -81,10 +119,11 @@ def send_order(request):
                     f"ЦЕНА: {price_goods[i]}\n\n")
     message += f"ОБЩАЯ СУММА: {final_price}"
     send_mail(
-        f"ЗАКАЗ НА ДОСТАВКУ ОТ {last_name} {first_name}",
+        f"ЗАКАЗ ОТ {last_name} {first_name}",
         message,
         settings.DEFAULT_FROM_EMAIL,
         [settings.DEFAULT_FROM_EMAIL],
+        # тут
         fail_silently=False,
     )
     return Response({'success': 'Сообщение успешно отправлено'})
