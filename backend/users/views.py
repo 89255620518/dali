@@ -1,5 +1,4 @@
 import base64
-import datetime
 
 import requests
 from django.conf import settings
@@ -53,8 +52,8 @@ class TokenCreateByPhoneView(APIView):
 def send_order(request):
     try:
         user = request.user
-        now = datetime.now()
-        date = now.strftime("%d %B %Y, %A %H:%M")
+        # now = datetime.now()
+        # date = now.strftime("%d %B %Y, %A %H:%M")
 
         address = request.data.get('address', '')
         comments = request.data.get('comments', '')
@@ -116,7 +115,7 @@ def send_order(request):
             fail_silently=False,
         )
         return Response({'success': 'Сообщение успешно отправлено'})
-    except Exception:  # Убрали неиспользуемую переменную 'e'
+    except Exception:
         return Response(
             {'error': 'Internal server error'},
             status=status.HTTP_500_INTERNAL_SERVER_ERROR

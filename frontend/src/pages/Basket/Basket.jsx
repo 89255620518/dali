@@ -186,6 +186,16 @@ export default function Basket({ basketItems, setBasketItems }) {
         setError("Пожалуйста, укажите время доставки");
         return;
       }
+
+      if (!goodId.length || !countGood.length || !priceGood.length) {
+        setError("Нет товаров в заказе");
+        return;
+      }
+
+      if (countGood.some(count => isNaN(count) || count <= 0)) {
+          setError("Некорректное количество товаров");
+          return;
+      }
   
       // Используем логику проверки времени из handleTimeChange
       const [hours, minutes] = delTimeSum.split(":").map(Number);
@@ -197,6 +207,7 @@ export default function Basket({ basketItems, setBasketItems }) {
 
       const deliveryTime = `${delTime} ${delTimeSum}`;
       const fullAddress = getFullAddress();
+      console.log(goodId, '----')
 
       const response = await axios.post(
         'https://dali-khinkali.ru/api/send-order/',
@@ -217,7 +228,6 @@ export default function Basket({ basketItems, setBasketItems }) {
           },
         }
       );
-
       const paymentResponse = await axios.post(
         'https://dali-khinkali.ru/api/payment/',
         {
