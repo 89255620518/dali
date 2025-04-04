@@ -268,7 +268,7 @@ export default function Basket({ basketItems, setBasketItems }) {
       const response = await axios.post(
         'https://dali-khinkali.ru/api/send-order/',
         {
-          decription: goodDisc.join(', '),
+          description: goodDisc.join(', '),
           goods_id: goodId,
           count_goods: countGood, // Теперь здесь точно актуальные данные
           price_goods: priceGood,

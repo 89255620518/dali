@@ -94,6 +94,7 @@ def send_order(request):
     date = now.strftime("%d %B %Y, %A %H:%M")
     address = request.data.get('address', '')
     comments = request.data.get('comments', '')
+    description = request.data.get('description', '')
     delivery_time = request.data.get('delivery_time', '')
     goods_ids = request.data.get('goods_id', [])
     count_goods = request.data.get('count_goods', [])
@@ -107,6 +108,7 @@ def send_order(request):
     email_user = user.email
 
     message = (f"ЗАКАЗ ОТ {last_name} {first_name}\n\n"
+               f"НАЗВАНИЕ ЗАКАЗА: {description}\n\n"
                f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\nЗАКАЗ:\n"
                f"ДАТА ЗАКАЗА: {date}\nАДРЕС ДОСТАВКИ:{address}\n"
                f"ДАТА ДОСТАВКИ: {delivery_time}\n"
