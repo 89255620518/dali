@@ -94,7 +94,7 @@ def send_order(request):
             f"ЗАКАЗ ОТ {last_name} {first_name}\n\n"
             f"НАЗВАНИЕ ЗАКАЗА: {description}\n\n"
             f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\nЗАКАЗ:\n"
-            f"ДАТА ЗАКАЗА: {date}\nАДРЕС ДОСТАВКИ:{address}\n"
+            f"АДРЕС ДОСТАВКИ:{address}\n"
             f"ДАТА ДОСТАВКИ: {delivery_time}\n"
             f"КОММЕНТАРИИ: {comments}\n\n"
         )
