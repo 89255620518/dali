@@ -65,18 +65,19 @@ def send_order(request):
         price_goods = request.data.get('price_goods', [])
         final_price = request.data.get('final_price', '')
 
-        if not all([request.data.get('address'), 
+        if not all([
+            request.data.get('address'),
             request.data.get('delivery_time'),
             request.data.get('goods_id'),
             request.data.get('count_goods'),
             request.data.get('price_goods'),
-            request.data.get('final_price')]):
+            request.data.get('final_price')
+        ]):
             return Response(
                 {'error': 'Missing required fields'},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        # Validate arrays have same length
         if len(set(map(len, [goods_ids, count_goods, price_goods]))) > 1:
             return Response(
                 {'error': 'Несовпадение длины массивов данных'},
@@ -90,29 +91,32 @@ def send_order(request):
         phone = user.phone
         email_user = user.email
 
-        message = (f"ЗАКАЗ ОТ {last_name} {first_name}\n\n"
-                f"НАЗВАНИЕ ЗАКАЗА: {description}\n\n"
-                f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\nЗАКАЗ:\n"
-                f"ДАТА ЗАКАЗА: {date}\nАДРЕС ДОСТАВКИ:{address}\n"
-                f"ДАТА ДОСТАВКИ: {delivery_time}\n"
-                f"КОММЕНТАРИИ: {comments}\n\n")
+        message = (
+            f"ЗАКАЗ ОТ {last_name} {first_name}\n\n"
+            f"НАЗВАНИЕ ЗАКАЗА: {description}\n\n"
+            f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\nЗАКАЗ:\n"
+            f"ДАТА ЗАКАЗА: {date}\nАДРЕС ДОСТАВКИ:{address}\n"
+            f"ДАТА ДОСТАВКИ: {delivery_time}\n"
+            f"КОММЕНТАРИИ: {comments}\n\n"
+        )
 
         for i, goods in enumerate(goods_list):
-            message += (f"ТОВАР {i + 1}:\n"
-                        f"НАЗВАНИЕ: {goods.title}\n"
-                        f"КОЛИЧЕСТВО: {count_goods[i]}\n"
-                        f"ЦЕНА: {price_goods[i]}\n\n")
+            message += (
+                f"ТОВАР {i + 1}:\n"
+                f"НАЗВАНИЕ: {goods.title}\n"
+                f"КОЛИЧЕСТВО: {count_goods[i]}\n"
+                f"ЦЕНА: {price_goods[i]}\n\n"
+            )
         message += f"ОБЩАЯ СУММА: {final_price}"
         send_mail(
             f"ЗАКАЗ ОТ {last_name} {first_name}",
             message,
             settings.DEFAULT_FROM_EMAIL,
             [settings.DEFAULT_FROM_EMAIL],
-            # тут
             fail_silently=False,
         )
         return Response({'success': 'Сообщение успешно отправлено'})
-    except Exception as e:
+    except Exception:  # Убрали неиспользуемую переменную 'e'
         return Response(
             {'error': 'Internal server error'},
             status=status.HTTP_500_INTERNAL_SERVER_ERROR
