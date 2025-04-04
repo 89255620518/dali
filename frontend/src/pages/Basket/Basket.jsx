@@ -207,9 +207,8 @@ export default function Basket({ basketItems, setBasketItems }) {
 
       const deliveryTime = `${delTime} ${delTimeSum}`;
       const fullAddress = getFullAddress();
-      console.log(goodId, '----')
 
-      const response = await axios.post(
+      await axios.post(
         'https://dali-khinkali.ru/api/send-order/',
         {
           description: goodDisc.join(', '),
@@ -357,15 +356,15 @@ export default function Basket({ basketItems, setBasketItems }) {
                 </label>
 
                 <label className={b.basket__item__form__label}>
-              <p className={b.basket__item__form__label__text}>Комментарий</p>
-              <input
-                type="text"
-                placeholder="Ваш комментарий"
-                className={b.basket__item__form__label__inp}
-                value={comment}
-                onChange={(event) => setComment(event.target.value)} // Update the comment state
-              />
-            </label>
+                  <p className={b.basket__item__form__label__text}>Комментарий</p>
+                  <input
+                    type="text"
+                    placeholder="Ваш комментарий"
+                    className={b.basket__item__form__label__inp}
+                    value={comment}
+                    onChange={(event) => setComment(event.target.value)} // Update the comment state
+                  />
+                </label>
 
                 <label className={b.basket__item__form__label}>
                   <p className={b.basket__item__form__label__text}>
