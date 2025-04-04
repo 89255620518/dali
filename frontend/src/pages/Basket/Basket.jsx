@@ -10,9 +10,36 @@ import axios from "axios";
 export default function Basket({ basketItems, setBasketItems }) {
   //
   const [karzinkaTovar, setkarzinkaTovar] = useState([]);
-
+  const [oplata, setOplata] = useState("");
+  const tokenTwo = localStorage.getItem("token");
+  const [error, setError] = useState("");
+  const [goodDisc, setGoodsDisc] = useState("");
+  const [goodId, setGoodId] = useState([]);
+  const [countGood, setCountGood] = useState([]);
+  const [priceGood, setPriceGood] = useState([]);
+  const [finalPrice, setFinalPrice] = useState("");
+  const [comment, setComment] = useState(""); 
   const [totalCartPrice, setTotalCartPrice] = useState(0);
-  // const [address, setAddress] = useState("");
+  const [city, setCity] = useState('');
+  const [street, setStreet] = useState('');
+  const [house, setHouse] = useState('');
+  const [entrance, setEntrance] = useState('');
+  const [apartment, setApartment] = useState('');
+  const [userId, setUserId] = useState(0);
+  const [instrumentation, setInstrumentation] = useState(1);
+  const [countInfo, setCountInfo] = useState([]);
+  const [name, setName] = useState("");
+  const [mail, setMail] = useState("");
+  const [delTime, setDelTime] = useState(localStorage.getItem("delTime") || "");
+  const [delTimeSum, setDelTimeSum] = useState(localStorage.getItem("delTimeSum") || "");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [uData, setUData] = useState({
+    email: "",
+    first_name: "",
+    id: 0,
+    last_name: "",
+    phone: "",
+  });
   useEffect(() => {
     axios
       .get("https://dali-khinkali.ru/api/goods/basket/", {
@@ -27,27 +54,6 @@ export default function Basket({ basketItems, setBasketItems }) {
       .catch(() => setkarzinkaTovar([]));
   }, []);
 
-  //////////
-  // const [adress, setAdress] = useState({
-  //   // delivery_address: "",
-  //   // intercom: "",
-  //   // floor: 0,
-  //   // comment: "",
-  // });
-  const [city, setCity] = useState('');
-  const [street, setStreet] = useState('');
-  const [house, setHouse] = useState('');
-  const [entrance, setEntrance] = useState('');
-  const [apartment, setApartment] = useState('');
-  const [userId, setUserId] = useState(0);
-  const [uData, setUData] = useState({
-    email: "",
-    first_name: "",
-    id: 0,
-    last_name: "",
-    phone: "",
-  });
-
   const getFullAddress = () => {
     return `${city}, ${street}, д. ${house}${entrance ? ', подъезд ' + entrance : ''}${apartment ? ', кв. ' + apartment : ''}`;
   };
@@ -58,42 +64,8 @@ export default function Basket({ basketItems, setBasketItems }) {
         setUserId(data.id);
         setUData(data);
       });
-
-    // userId !== 0 &&
-    //   userApi
-    //     .getAdress(token, userId)
-    //     // .then((data) =>
-    //     //   setAdress({
-    //     //     // delivery_address: data.delivery_address,
-    //     //     intercom: data.intercom,
-    //     //     floor: data.floor,
-    //     //     comment: data.comment,
-    //     //   })
-    //     // )
-    //     .then(() => {
-    //       console.log(userId, address, "--------------");
-    //     });
   }, [token, uData, userId]);
-  //
-  // async function removeBasket(id) {
-  //   try {
-  //     await axios.delete(
-  //       `https://dali-khinkali.ru/api/goods/${id}/shopping_cart/`,
-  //       {
-  //         headers: {
-  //           "content-type": "application/json",
-  //           authorization: `Token ${localStorage.getItem("token")}`,
-  //         },
-  //       }
-  //     );
-  //     setkarzinkaTovar((prevKarzinkaTovar) =>
-  //       prevKarzinkaTovar.filter((item) => item.id !== id)
-  //     );
 
-  //     const updatedCountInfo = countInfo.filter(item => item.goods.id !== id);
-  //     setCountInfo(updatedCountInfo);
-  //   } catch (err) {}
-  // }
   const fetchCartData = async () => {
     try {
       const response = await axios.get('https://dali-khinkali.ru/api/shopping_cart/', {
@@ -142,11 +114,7 @@ export default function Basket({ basketItems, setBasketItems }) {
     }
   }
 
-  const [instrumentation, setInstrumentation] = useState(1);
-
   // const [delivery_amount, setdelivery_amount] = useState(200);
-
-  const [countInfo, setCountInfo] = useState([]);
 
   const increaseCount = () => {
     setInstrumentation(instrumentation + 1);
@@ -168,22 +136,12 @@ export default function Basket({ basketItems, setBasketItems }) {
       (total, item) => total + item.count * item.goods.price,
       0
     );
-    // const dostavka = delivery_amount;
-    // return totalKarzinkaPrice + totalCountInfoPrice + dostavka;
     return totalKarzinkaPrice + totalCountInfoPrice;
   };
 
   useEffect(() => {
     setTotalCartPrice(calculateTotalCartPrice());
   }, [karzinkaTovar, countInfo, setTotalCartPrice]);
-
-  const [name, setName] = useState("");
-
-  const [mail, setMail] = useState("");
-
-  const [delTime, setDelTime] = useState(localStorage.getItem("delTime") || "");
-  const [delTimeSum, setDelTimeSum] = useState(localStorage.getItem("delTimeSum") || "");
-  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     localStorage.setItem("delTime", delTime);
@@ -207,31 +165,6 @@ export default function Basket({ basketItems, setBasketItems }) {
       setErrorMessage(""); // Сбросить сообщение об ошибке, если время допустимо
     }
   };
-
-  const [oplata, setOplata] = useState("");
-
-  const deliveryTime = delTime + " " + delTimeSum;
-
-  const tokenTwo = localStorage.getItem("token");
-
-  const [lastName, setLastName] = useState("");
-
-  const [error, setError] = useState("");
-
-  const [modal, setmodal] = useState(false);
-
-  const [goodDisc, setGoodsDisc] = useState("");
-
-  const [goodId, setGoodId] = useState([]);
-
-  const [countGood, setCountGood] = useState([]);
-
-  const [priceGood, setPriceGood] = useState([]);
-
-  const [finalPrice, setFinalPrice] = useState("");
-
-  const [priceCount, setPriceCount] = useState([]);
-  const [comment, setComment] = useState(""); 
 
   useEffect(() => {
     setGoodsDisc(karzinkaTovar.map((el) => el.goods.title));
