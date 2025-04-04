@@ -91,7 +91,7 @@ def send_order(request):
         email_user = user.email
 
         message = (
-            f"ЗАКАЗ ОТ {last_name} {first_name}\n\n"
+            f"ЗАКАЗ НА ДОСТАВКУ ОТ {last_name} {first_name}\n\n"
             f"НАЗВАНИЕ ЗАКАЗА: {description}\n\n"
             f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\nЗАКАЗ:\n"
             f"АДРЕС ДОСТАВКИ:{address}\n"
