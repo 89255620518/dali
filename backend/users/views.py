@@ -88,7 +88,7 @@ class TokenCreateByPhoneView(APIView):
 #         fail_silently=False,
 #     )
 #     return Response({'success': 'Сообщение успешно отправлено'})
-def send_email(request):
+def send_order(request):
     user = request.user
     now = datetime.now()
     date = now.strftime("%d %B %Y, %A %H:%M")

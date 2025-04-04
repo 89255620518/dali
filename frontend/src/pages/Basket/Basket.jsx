@@ -34,7 +34,11 @@ export default function Basket({ basketItems, setBasketItems }) {
   //   // floor: 0,
   //   // comment: "",
   // });
-  const [adress, setAdress] = useState('')
+  const [city, setCity] = useState('');
+  const [street, setStreet] = useState('');
+  const [house, setHouse] = useState('');
+  const [entrance, setEntrance] = useState('');
+  const [apartment, setApartment] = useState('');
   const [userId, setUserId] = useState(0);
   const [uData, setUData] = useState({
     email: "",
@@ -43,6 +47,10 @@ export default function Basket({ basketItems, setBasketItems }) {
     last_name: "",
     phone: "",
   });
+
+  const getFullAddress = () => {
+    return `${city}, ${street}, д. ${house}${entrance ? ', подъезд ' + entrance : ''}${apartment ? ', кв. ' + apartment : ''}`;
+  };
   const token = localStorage.getItem("token");
   useEffect(() => {
     userId === 0 &&
@@ -235,137 +243,7 @@ export default function Basket({ basketItems, setBasketItems }) {
     let totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0);
     setFinalPrice(totalPrice);
   }, [karzinkaTovar]);
-  
-  // const handleSubmit = (e) => {
-  //   e.preventDefault();
-  //   if (goodId.includes(null)) {
-  //     console.error("Некоторые goods_id равны null:", goodId);
-  //     return; 
-  //   }
 
-  //   if (karzinkaTovar.length === 0) {
-  //     setError("Ваша корзина пуста. Добавьте товары перед оформлением заказа.");
-  //     return;
-  //   }
-
-  //   // Проверка на наличие null в goods_id
-  //   if (goodId.includes(null)) {
-  //       console.error("Некоторые goods_id равны null:", goodId);
-  //       return; 
-  //   }
-  //   const goodsToSend = Array.isArray(goodId) ? goodId : [goodId];
-
-  //   axios
-  //     .request({
-  //       url: "https://dali-khinkali.ru/api/send-order/",
-  //       data: {
-  //         goods_ids: goodsToSend,
-  //         count_goods: countGood,
-  //         price_goods: priceGood,
-  //         description: `${goodDisc}`,
-  //         comment: comment,
-  //         address: adress,
-  //         delivery_time: deliveryTime,
-  //         final_price: finalPrice,
-  //       },
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //         authorization: `Token ${tokenTwo}`,
-  //       },
-  //       method: "POST",
-  //     })
-  //     .then((response) => {
-  //       axios
-  //         .request({
-  //           url: "https://dali-khinkali.ru/api/payment/",
-  //           method: "POST",
-  //           data: {
-  //             service_name: `${goodDisc}`,
-  //             num_order: goodId,
-  //             price: `${finalPrice}`,
-  //           },
-  //           headers: {
-  //             authorization: `Token ${tokenTwo}`,
-  //             "Content-Type": "application/json",
-  //           },
-  //         })
-  //         .then((response) => {
-  //           const redirectUrl = response.data.success;
-  //           if (redirectUrl) {
-  //             window.location.href = redirectUrl;
-  //           }
-  //         });
-  //     })
-  //     // .then((res) => {
-  //     //   setAddress(address); // Обновите состояние адреса доставки
-  //     //   // window.location.reload();
-  //     // })
-  //     // .then((res) => {
-  //     //   axios
-  //     //     .patch(
-  //     //       "https://dali-khinkali.ru/api/users/me/",
-  //     //       {
-  //     //         delivery_address: address, // Обновление адреса доставки в модели пользователя
-  //     //       },
-  //     //       {
-  //     //         headers: {
-  //     //           "Content-Type": "application/json",
-  //     //           authorization: `Token ${localStorage.getItem("token")}`,
-  //     //         },
-  //     //       }
-  //     //     )
-  //     //     .then(() => {
-  //     //       setAddress(address); // Обновите состояние адреса доставки
-  //     //       // window.location.reload();
-  //     //     })
-  //     //     .catch((userError) => {
-  //     //       console.error(
-  //     //         "Ошибка при обновлении адреса пользователя",
-  //     //         userError
-  //     //       );
-  //     //     });
-  //     // })
-  //     .catch((err) => {
-  //       if (err.response) {
-  //         if (err.response.status === 400) {
-  //           const errorResponse = err.response.data.error;
-  //           setError(errorResponse || null);
-  //         } else {
-  //           setError("Произошла неизвестная ошибка.");
-  //           console.log(err, "error on payment");
-  //         }
-  //       } else {
-  //         // Обработка случаев, когда нет ответа (например, ошибка сети)
-  //         setError("Ошибка сети или сервер недоступен.");
-  //         console.log("Сетевая ошибка:", err);
-  //       }
-  //       setmodal(false);
-  //     });
-  // };
-
-  // const fetchDeliveryAddress = async () => {
-  //   try {
-  //     const response = await axios.get("https://dali-khinkali.ru/api/users/me/", {
-  //       headers: {
-  //         Authorization: `Token ${tokenTwo}`,
-  //         "Content-Type": "application/json",
-  //       },
-  //     });
-  //     const address = response.data.delivery_address;
-  //     const name = response.data.first_name;
-  //     const mail = response.data.email;
-  //     // Получение адреса доставки из сервера
-  //     setAddress(address);
-  //     setName(name);
-  //     setMail(mail);
-  //   } catch (error) {
-  //     console.error("Ошибка запроса", error);
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   fetchDeliveryAddress();
-  // }, []);
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -385,8 +263,8 @@ export default function Basket({ basketItems, setBasketItems }) {
       }
 
       const deliveryTime = `${delTime} ${delTimeSum}`;
+      const fullAddress = getFullAddress();
 
-      
       const response = await axios.post(
         'https://dali-khinkali.ru/api/send-order/',
         {
@@ -395,7 +273,7 @@ export default function Basket({ basketItems, setBasketItems }) {
           count_goods: countGood, // Теперь здесь точно актуальные данные
           price_goods: priceGood,
           comments: comment,
-          address: adress,
+          address: fullAddress,
           delivery_time: deliveryTime,
           final_price: finalPrice,
         },
@@ -406,7 +284,6 @@ export default function Basket({ basketItems, setBasketItems }) {
           },
         }
       );
-
 
       const paymentResponse = await axios.post(
         'https://dali-khinkali.ru/api/payment/',
@@ -425,7 +302,7 @@ export default function Basket({ basketItems, setBasketItems }) {
 
       await axios.patch(
         'https://dali-khinkali.ru/api/users/me/',
-        { delivery_address: adress },
+        { delivery_address: getFullAddress },
         {
           headers: {
             'Content-Type': 'application/json',
@@ -482,14 +359,57 @@ export default function Basket({ basketItems, setBasketItems }) {
                 </label>
 
                 <label className={b.basket__item__form__label}>
-                  <p className={b.basket__item__form__label__text}>Адрес</p>
-
+                  <p className={b.basket__item__form__label__text}>Город</p>
                   <input
                     type="text"
-                    placeholder="Реутовских Ополченцев д 14, кв. 551"
+                    placeholder="Москва"
                     className={b.basket__item__form__label__inp}
-                    value={adress}
-                    onChange={(event) => setAdress(event.target.value)}
+                    value={city}
+                    onChange={(event) => setCity(event.target.value)}
+                  />
+                </label>
+
+                <label className={b.basket__item__form__label}>
+                  <p className={b.basket__item__form__label__text}>Улица</p>
+                  <input
+                    type="text"
+                    placeholder="Ленина"
+                    className={b.basket__item__form__label__inp}
+                    value={street}
+                    onChange={(event) => setStreet(event.target.value)}
+                  />
+                </label>
+
+                <label className={b.basket__item__form__label}>
+                  <p className={b.basket__item__form__label__text}>Дом</p>
+                  <input
+                    type="text"
+                    placeholder="14"
+                    className={b.basket__item__form__label__inp}
+                    value={house}
+                    onChange={(event) => setHouse(event.target.value)}
+                  />
+                </label>
+
+                <label className={b.basket__item__form__label}>
+                  <p className={b.basket__item__form__label__text}>Подъезд</p>
+                  <input
+                    type="text"
+                    placeholder="1"
+                    className={b.basket__item__form__label__inp}
+                    value={entrance}
+                    onChange={(event) => setEntrance(event.target.value)}
+                  />
+                </label>
+
+                <label className={b.basket__item__form__label}>
+                  <p className={b.basket__item__form__label__text}>Квартира</p>
+                  <input
+                    type="text"
+                    placeholder="55"
+                    className={b.basket__item__form__label__inp}
+                    value={apartment}
+                    onChange={(event) => setApartment(event.target.value)}
                   />
                 </label>
 
