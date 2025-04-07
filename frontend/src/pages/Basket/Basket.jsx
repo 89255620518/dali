@@ -188,6 +188,11 @@ export default function Basket({ basketItems, setBasketItems }) {
         return;
       }
 
+      if (!city || !street || !house) {
+        setError("Пожалуйста, заполните все обязательные поля адреса (Город, Улица, Дом)");
+        return;
+      }
+
       if (!goodId.length || !countGood.length || !priceGood.length) {
         setError("Нет товаров в заказе");
         return;
