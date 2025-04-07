@@ -164,9 +164,17 @@ def send_banquet(request):
         count_people = request.data.get('count_people', '')
         additional_services = request.data.get('additional_services', '')
 
+        required_fields = (
+            date_time_str,
+            first_name,
+            phone,
+            email_user,
+            hall,
+            count_people
+        )
+
         # Проверка обязательных полей
-        if not all((date_time_str, first_name, phone, 
-            email_user, hall, count_people)):
+        if not all(required_fields):
             return Response(
                 {'error': 'Заполните все обязательные поля:'},
                 status=status.HTTP_400_BAD_REQUEST
