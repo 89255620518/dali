@@ -269,23 +269,23 @@ class Reservation(models.Model):
         return dt.strftime(new_format)
 
     def send_confirmation_email(self):
-        formatted_date_time = self.format_datetime()
+        formatted_date = self.format_datetime()
         admin_message = (f"БРОНИРОВАНИЕ СТОЛА ОТ {self.name}\n\n"
                          f"📞 НОМЕР ТЕЛЕФОНА: {self.phone}\n"
                          f"📧 ПОЧТА: {self.user.email}\n"
                          f"🏛 ТИП ПОМЕЩЕНИЯ: {self.room_type}\n"
                          f"НОМЕР СТОЛА: {self.table_number}\n"
                          f"👥 КОЛИЧЕСТВО ГОСТЕЙ: {self.num_people}\n"
-                         f"📅 ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {formatted_date_time}\n"
-                         f"⚙ КОММЕНТАРИЙ: {self.comment or 'Нет комментариев'}")
+                         f"📅 ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {formatted_date}\n"
+                         f"⚙ КОММЕНТАРИЙ: {self.comment}")
 
         user_message = (f"Здравствуйте, {self.name}!\n\n"
                         f"✅ Ваш стол успешно забронирован!\n"
-                        f"📅 ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {formatted_date_time}\n\n"
+                        f"📅 ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {formatted_date}\n\n"
                         f"🏛 ТИП ПОМЕЩЕНИЯ: {self.room_type}\n"
                         f"НОМЕР СТОЛА: {self.table_number}\n"
                         f"👥 КОЛИЧЕСТВО ГОСТЕЙ: {self.num_people}\n"
-                        f"⚙ КОММЕНТАРИЙ: {self.comment or 'Нет комментариев'}\n"
+                        f"⚙ КОММЕНТАРИЙ: {self.comment}\n"
                         f"Спасибо за выбор нашего заведения!")
 
         send_mail(
