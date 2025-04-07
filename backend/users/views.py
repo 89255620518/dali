@@ -144,7 +144,7 @@ def send_taxi(request):
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def send_banquet(request):
-    date_time = request.data.get('date_time', '')   
+    date_time = request.data.get('date_time', '')
     first_name = request.data.get('first_name', '')
     phone = request.data.get('phone', '')
     email_user = request.data.get('email_user', '')
@@ -152,8 +152,14 @@ def send_banquet(request):
     count_people = request.data.get('count_people', '')
     additional_services = request.data.get('additional_services', '')
 
-    if not all((date_time, first_name, phone,
-        email_user, hall, count_people)):
+    if not all((
+        date_time,
+        first_name,
+        phone,
+        email_user,
+        hall,
+        count_people
+    )):
         return Response({'Заполните обязательные поля.'}, status=400)
 
     # Формирование сообщений
