@@ -7,10 +7,9 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { TimePicker } from "@mui/x-date-pickers";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import reserveBackgroundRight from "../../assets/images/menu__hull.png";
-import { Button, Container, TextField } from "@mui/material";
+import { Container, TextField } from "@mui/material";
 import Regsuccessfully from "./regsuccessfully/Regsuccessfully";
 import { banquetHullApi } from "../../api/banquetApi";
-import dayjs from "dayjs";
 
 const MainReserve = () => {
   const [successCard, setSuccessCard] = useState(false);
@@ -227,7 +226,7 @@ const MainReserve = () => {
                                 "calc(15px + 11 * ((100vw - 320px) / (1920 - 320)));",
                               fontFamily: "Lato",
                               marginLeft: "6px",
-                              top: "-16px",
+                              // top: "-16px",
                             },
                           }}
                           label="Выбрать дату"
@@ -247,7 +246,7 @@ const MainReserve = () => {
                                 "calc(15px + 11 * ((100vw - 320px) / (1920 - 320)));",
                               fontFamily: "Lato",
                               marginLeft: "6px",
-                              top: "-16px",
+                              // top: "-16px",
                             },
                           }}
                           label="Выбрать время"

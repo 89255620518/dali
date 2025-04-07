@@ -360,6 +360,10 @@ body.slick-prev:before,
   .reserve__title__subtitle {
     display: block;
   }
+
+  .reserve__subtitle__left__hull {
+    margin-bottom: 20px !important;
+  }
 }
 
 /* !Отступ между линиями Дата__и__время */
