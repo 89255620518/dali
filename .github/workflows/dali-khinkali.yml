@@ -13,7 +13,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
         with:
-          fetch-depth: 0  # Получаем всю историю коммитов
+          fetch-depth: 0
 
       - name: Show current commit
         run: |
@@ -65,9 +65,12 @@ jobs:
         uses: docker/build-push-action@v4
         with:
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/dali-khinkali-backend:latest
+          tags: |
+            ${{ secrets.DOCKER_USERNAME }}/dali-khinkali-backend:latest
+            ${{ secrets.DOCKER_USERNAME }}/dali-khinkali-backend:${{ github.run_number }}
           context: backend
           file: backend/Dockerfile
+          no-cache: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -75,9 +78,12 @@ jobs:
         uses: docker/build-push-action@v4
         with:
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/dali-khinkali-frontend:latest
+          tags: |
+            ${{ secrets.DOCKER_USERNAME }}/dali-khinkali-frontend:latest
+            ${{ secrets.DOCKER_USERNAME }}/dali-khinkali-frontend:${{ github.run_number }}
           context: frontend
           file: frontend/Dockerfile
+          no-cache: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -93,28 +99,30 @@ jobs:
           username: ${{ secrets.USERNAME }}
           password: ${{ secrets.SSH_PASSWORD }}
           script: |
-            set -e  # Выход при ошибке
+            set -e
             echo "=== Starting deployment ==="
             cd dali-khinkali/
             
-            echo "=== Stopping existing containers ==="
+            echo "=== Cleaning Docker environment ==="
             sudo docker-compose down -v || true
-            
-            echo "=== Removing old images ==="
-            sudo docker image rm ${{ secrets.DOCKER_USERNAME }}/dali-khinkali-backend || true
-            sudo docker image rm ${{ secrets.DOCKER_USERNAME }}/dali-khinkali-frontend || true
+            sudo docker system prune -a -f
             
             echo "=== Pulling new images ==="
-            sudo docker pull ${{ secrets.DOCKER_USERNAME }}/dali-khinkali-frontend:latest
             sudo docker pull ${{ secrets.DOCKER_USERNAME }}/dali-khinkali-backend:latest
+            sudo docker pull ${{ secrets.DOCKER_USERNAME }}/dali-khinkali-frontend:latest
             
-            echo "=== Starting containers ==="
-            sudo docker-compose up -d
+            echo "=== Starting containers with rebuild ==="
+            sudo docker-compose up -d --build
             
-            echo "=== Running migrations ==="
-            sleep 10  # Даем контейнерам время запуститься
+            echo "=== Waiting for containers to start ==="
+            sleep 15
+            
+            echo "=== Applying database migrations ==="
             sudo docker-compose exec -T backend python manage.py makemigrations
             sudo docker-compose exec -T backend python manage.py migrate --noinput
-            sudo docker-compose exec -T backend python manage.py collectstatic --no-input
+            
+            echo "=== Collecting static files ==="
+            sudo docker-compose exec -T backend python manage.py collectstatic --no-input --clear
             
             echo "=== Deployment completed successfully ==="
+            sudo docker ps
