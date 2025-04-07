@@ -153,8 +153,8 @@ def send_banquet(request):
         count_people = request.data.get('count_people', '')
         additional_services = request.data.get('additional_services', '')
 
-        if not all([date_time, first_name, phone, email_user, hall, count_people]):
-            return Response({'error': 'Заполните обязательные поля.'}, status=400)
+        if not all([date_time,first_name,phone,email_user,hall,count_people]):
+            return Response({'Заполните обязательные поля.'}, status=400)
 
         # Формирование сообщений
         admin_message = (
@@ -196,9 +196,9 @@ def send_banquet(request):
                 fail_silently=False,
             )
 
-            return Response({'success': 'Сообщение отправлено'}, status=200)
+            return Response({'Сообщение отправлено'}, status=200)
         except Exception:
-            return Response({'error': 'Ошибка отправки сообщения.'}, status=500)
+            return Response({'Ошибка отправки сообщения.'}, status=500)
 
 
 @api_view(['POST'])
