@@ -144,7 +144,6 @@ def send_taxi(request):
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def send_banquet(request):
-    try:
 
         date_time = request.data.get('date_time', '')
         first_name = request.data.get('first_name', '')
@@ -154,21 +153,8 @@ def send_banquet(request):
         count_people = request.data.get('count_people', '')
         additional_services = request.data.get('additional_services', '')
 
-        required_fields = (
-            date_time,
-            first_name,
-            phone,
-            email_user,
-            hall,
-            count_people
-        )
-
-        # Проверка обязательных полей
-        if not all(required_fields):
-            return Response(
-                {'error': 'Заполните все обязательные поля:'},
-                status=status.HTTP_400_BAD_REQUEST
-            )
+        if not all([date_time, first_name, phone, email_user, hall, count_people]):
+            return Response({'error': 'Заполните обязательные поля.'}, status=400)
 
         # Формирование сообщений
         admin_message = (
@@ -192,33 +178,27 @@ def send_banquet(request):
             f"🌟 Спасибо за выбор нашего заведения! 😊"
         )
 
-        # Отправка писем
-        send_mail(
-            subject=f"Бронирование банкета от {first_name}",
-            message=admin_message,
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[settings.ADMIN_EMAIL],
-            fail_silently=False,
-        )
+        try:
+            # Отправка писем
+            send_mail(
+                f"Бронирование банкета от {first_name}",
+                admin_message,
+                settings.DEFAULT_FROM_EMAIL,
+                [settings.DEFAULT_FROM_EMAIL],
+                fail_silently=False,
+            )
 
-        send_mail(
-            subject="Подтверждение бронирования банкета",
-            message=user_message,
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[email_user],
-            fail_silently=False,
-        )
+            send_mail(
+                "Подтверждение бронирования банкета",
+                user_message,
+                settings.DEFAULT_FROM_EMAIL,
+                [email_user],
+                fail_silently=False,
+            )
 
-        return Response(
-            {'success': 'Бронирование успешно оформлено. Письмо отправлено.'},
-            status=status.HTTP_200_OK
-        )
-
-    except Exception as e:
-        return Response(
-            {'error': f'Ошибка сервера: {str(e)}'},
-            status=status.HTTP_500_INTERNAL_SERVER_ERROR
-        )
+            return Response({'success': 'Сообщение отправлено'}, status=200)
+        except Exception:
+            return Response({'error': 'Ошибка отправки сообщения.'}, status=500)
 
 
 @api_view(['POST'])
