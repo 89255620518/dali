@@ -53,8 +53,6 @@ class TokenCreateByPhoneView(APIView):
 def send_order(request):
     try:
         user = request.user
-        # now = datetime.now()
-        # date = now.strftime("%d %B %Y, %A %H:%M")
 
         address = request.data.get('address', '')
         comments = request.data.get('comments', '')
