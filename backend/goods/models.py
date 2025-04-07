@@ -286,7 +286,7 @@ class Reservation(models.Model):
                         f"НОМЕР СТОЛА: {self.table_number}\n"
                         f"КОЛИЧЕСТВО ГОСТЕЙ: {self.num_people}\n"
                         f"КОММЕНТАРИЙ: {self.comment or 'Нет комментариев'}\n"
-                        f"Если есть вопросы, можете обращаться к нам.")
+                        f"Спасибо за выбор нашего заведения!")
 
         send_mail(
             f"БРОНИРОВАНИЕ СТОЛА ОТ {self.name}",

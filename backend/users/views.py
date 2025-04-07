@@ -1,6 +1,8 @@
 import base64
 
 import requests
+from locale import locale
+from datetime import datetime
 from django.conf import settings
 from django.contrib.auth import authenticate
 from django.core.mail import send_mail
@@ -108,7 +110,7 @@ def send_order(request):
             )
         message += f"ОБЩАЯ СУММА: {final_price}"
         send_mail(
-            f"ЗАКАЗ ОТ {last_name} {first_name}",
+            f"ЗАКАЗ НА ДОСТАВКУ ОТ {last_name} {first_name}",
             message,
             settings.DEFAULT_FROM_EMAIL,
             [settings.DEFAULT_FROM_EMAIL],
@@ -143,55 +145,140 @@ def send_taxi(request):
     return Response({'success': 'Сообщение успешно отправлено'})
 
 
+# @api_view(['POST'])
+# @permission_classes([IsAuthenticated])
+# def send_banquet(request):
+    # date_time = request.data.get('date_time', '')
+    # first_name = request.data.get('first_name', '')
+    # phone = request.data.get('phone', '')
+    # email_user = request.data.get('email_user', '')
+    # hall = request.data.get('hall', '')
+    # count_people = request.data.get('count_people', '')
+    # additional_services = request.data.get('additional_services', '')
+
+    # # Проверка обязательных полей
+    # if not all([date_time, first_name, phone, email_user, hall, count_people]):
+    #     return Response({'error': 'Заполните обязательные поля.'}, status=400)
+
+    # admin_message = (f"БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}\n\n"
+    #                  f"НОМЕР ТЕЛЕФОНА: {phone}\n"
+    #                  f"ПОЧТА: {email_user}\n"
+    #                  f"ЗАЛ: {hall}\n"
+    #                  f"КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
+    #                  f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {date_time}\n\n"
+    #                  f"ДОП. УСЛУГИ: {additional_services}")
+
+    # user_message = (f"Здравствуйте, {first_name}!\n\n"
+    #                 f"Ваш банкет успешно забронирован!\n"
+    #                 f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {date_time}\n\n"
+    #                 f"ЗАЛ: {hall}\n"
+    #                 f"КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
+    #                 f"ДОП. УСЛУГИ: {additional_services}\n\n")
+
+    # try:
+    #     send_mail(
+    #         f"БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}",
+    #         admin_message,
+    #         settings.DEFAULT_FROM_EMAIL,
+    #         [settings.DEFAULT_FROM_EMAIL],
+    #         fail_silently=False,
+    #     )
+
+    #     send_mail(
+    #         "Подтверждение бронирования банкета",
+    #         user_message,
+    #         settings.DEFAULT_FROM_EMAIL,
+    #         [email_user],
+    #         fail_silently=False,
+    #     )
+    #     return Response({'success': 'Сообщение отправлено'}, status=200)
+    # except Exception:
+    #     return Response({'error': 'Ошибка отправки сообщения.'}, status=500)
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def send_banquet(request):
-    date_time = request.data.get('date_time', '')
-    first_name = request.data.get('first_name', '')
-    phone = request.data.get('phone', '')
-    email_user = request.data.get('email_user', '')
-    hall = request.data.get('hall', '')
-    count_people = request.data.get('count_people', '')
-    additional_services = request.data.get('additional_services', '')
-
-    # Проверка обязательных полей
-    if not all([date_time, first_name, phone, email_user, hall, count_people]):
-        return Response({'error': 'Заполните обязательные поля.'}, status=400)
-
-    admin_message = (f"БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}\n\n"
-                     f"НОМЕР ТЕЛЕФОНА: {phone}\n"
-                     f"ПОЧТА: {email_user}\n"
-                     f"ЗАЛ: {hall}\n"
-                     f"КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
-                     f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {date_time}\n\n"
-                     f"ДОП. УСЛУГИ: {additional_services}")
-
-    user_message = (f"Здравствуйте, {first_name}!\n\n"
-                    f"Ваш банкет успешно забронирован!\n"
-                    f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {date_time}\n\n"
-                    f"ЗАЛ: {hall}\n"
-                    f"КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
-                    f"ДОП. УСЛУГИ: {additional_services}\n\n")
-
     try:
+        # Установка русской локали для даты
+        try:
+            locale.setlocale(locale.LC_TIME, 'ru_RU.UTF-8')
+        except:
+            locale.setlocale(locale.LC_TIME, 'Russian')
+
+        # Получение данных
+        date_time_str = request.data.get('date_time', '')
+        first_name = request.data.get('first_name', '')
+        phone = request.data.get('phone', '')
+        email_user = request.data.get('email_user', '')
+        hall = request.data.get('hall', '')
+        count_people = request.data.get('count_people', '')
+        additional_services = request.data.get('additional_services', '')
+
+        # Проверка обязательных полей
+        if not all([date_time_str, first_name, phone, email_user, hall, count_people]):
+            return Response(
+                {'error': 'Заполните все обязательные поля: date_time, first_name, phone, email_user, hall, count_people'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        # Форматирование даты
+        try:
+            dt = datetime.strptime(date_time_str, "%Y-%m-%dT%H:%M")  # Ожидаем формат "2023-12-31T19:30"
+            formatted_date = dt.strftime("%d %B %Y (%A), %H:%M")  # "31 декабря 2023 (воскресенье), 19:30"
+        except ValueError:
+            return Response(
+                {'error': 'Неверный формат даты. Используйте YYYY-MM-DDTHH:MM'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        # Формирование сообщений
+        admin_message = (
+            f"БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}\n\n"
+            f"📞 НОМЕР ТЕЛЕФОНА: {phone}\n"
+            f"📧 ПОЧТА: {email_user}\n"
+            f"🏛 ЗАЛ: {hall}\n"
+            f"👥 КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
+            f"📅 ДАТА И ВРЕМЯ: {formatted_date}\n\n"
+            f"⚙ ДОП. УСЛУГИ: {additional_services}"
+        )
+
+        user_message = (
+            f"Здравствуйте, {first_name}!\n\n"
+            f"✅ Ваш банкет успешно забронирован!\n\n"
+            f"Детали брони:\n"
+            f"🏛 Зал: {hall}\n"
+            f"👥 Гостей: {count_people}\n"
+            f"📅 Дата и время: {formatted_date}\n"
+            f"⚙ Доп. услуги: {additional_services}\n\n"
+            f"Спасибо за выбор нашего заведения!"
+        )
+
+        # Отправка писем
         send_mail(
-            f"БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}",
-            admin_message,
-            settings.DEFAULT_FROM_EMAIL,
-            [settings.DEFAULT_FROM_EMAIL],
+            subject=f"Бронирование банкета от {first_name}",
+            message=admin_message,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[settings.ADMIN_EMAIL],
             fail_silently=False,
         )
 
         send_mail(
-            "Подтверждение бронирования банкета",
-            user_message,
-            settings.DEFAULT_FROM_EMAIL,
-            [email_user],
+            subject="Подтверждение бронирования банкета",
+            message=user_message,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[email_user],
             fail_silently=False,
         )
-        return Response({'success': 'Сообщение отправлено'}, status=200)
-    except Exception:
-        return Response({'error': 'Ошибка отправки сообщения.'}, status=500)
+
+        return Response(
+            {'success': 'Бронирование успешно оформлено. Письмо отправлено.'},
+            status=status.HTTP_200_OK
+        )
+
+    except Exception as e:
+        return Response(
+            {'error': f'Ошибка сервера: {str(e)}'},
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        )
 
 
 @api_view(['POST'])
