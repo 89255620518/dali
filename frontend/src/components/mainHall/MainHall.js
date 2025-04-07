@@ -20,6 +20,7 @@ const MainReserve = () => {
     phone: "",
     date: "",
     time: "",
+    hall: "",
     guestsCount: ""
   });
   //! Молальное окно прошло успешно
@@ -37,6 +38,9 @@ const MainReserve = () => {
       errorMessages = { ...errorMessages, phone: "обязательное поле" };
     }
     if (!date) {
+      errorMessages = { ...errorMessages, date: "обязательное поле" };
+    }
+    if (!hall) {
       errorMessages = { ...errorMessages, date: "обязательное поле" };
     }
     if (!time) {
@@ -66,6 +70,7 @@ const MainReserve = () => {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [optional, setOptional] = useState("");
+  const [hall, setHall] = useState("");
 
   const handler = {
     name: (e) => {
@@ -73,6 +78,9 @@ const MainReserve = () => {
     },
     phone: (e) => {
       setPhone(e.target.value);
+    },
+    hall: (e) => {
+      setHall(e.target.value)
     },
     optional: (e) => {
       setOptional(e.target.value);
@@ -129,7 +137,7 @@ const MainReserve = () => {
     const data = {
       date_time: `${date} ${time}`,
       count_people: guestsCount,
-      hall: "Зал",
+      hall: hall,
       first_name: name,
       email_user: email_user,
       phone: phone,
@@ -148,6 +156,7 @@ const MainReserve = () => {
             phone: "",
             date: "",
             time: "",
+            hall: "",
             guestsCount: "",
             email_user: ""
           });
@@ -170,7 +179,32 @@ const MainReserve = () => {
           <h3 className="title__pages_all">Банкетный зал</h3>
           <Container className={styles.containerHall}>
             <div className={styles.rowHull}>
+
               <div className={`container__reserve ${styles.containerReserve} `}>
+                <div className="reserve__title__subtitle">
+                  <div className={styles.SelectReserveSelectRow}>
+                    <div className="reserve__subtitle__left__hull">Зал / Веранда *</div>
+                    <div className={styles.InputRowError}>
+                      <div>
+                        <select
+                          aria-invalid="false"
+                          className={styles.ReserveOption}
+                          onChange={handler.hall}
+                          onClick={handler.hall}
+                        >
+                          <option hidden disabled selected>
+                            Выбрать
+                          </option>
+                          <option value="Зал">Зал</option>
+                          <option value="Веранда">Веранда</option>
+                        </select>
+                      </div>
+                      {errors.hall && (
+                        <div style={{ color: "red" }}>{errors.hall}</div>
+                      )}
+                    </div>
+                  </div>
+                </div>
                 {/* Дата__и__время */}
                 <div className="reserve__title__subtitle">
                   <div className="reserve__subtitle__left__hull">
