@@ -144,61 +144,61 @@ def send_taxi(request):
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def send_banquet(request):
+    date_time = request.data.get('date_time', '')   
+    first_name = request.data.get('first_name', '')
+    phone = request.data.get('phone', '')
+    email_user = request.data.get('email_user', '')
+    hall = request.data.get('hall', '')
+    count_people = request.data.get('count_people', '')
+    additional_services = request.data.get('additional_services', '')
 
-        date_time = request.data.get('date_time', '')
-        first_name = request.data.get('first_name', '')
-        phone = request.data.get('phone', '')
-        email_user = request.data.get('email_user', '')
-        hall = request.data.get('hall', '')
-        count_people = request.data.get('count_people', '')
-        additional_services = request.data.get('additional_services', '')
+    if not all((date_time, first_name, phone,
+        email_user, hall, count_people)):
+        return Response({'Заполните обязательные поля.'}, status=400)
 
-        if not all([date_time,first_name,phone,email_user,hall,count_people]):
-            return Response({'Заполните обязательные поля.'}, status=400)
+    # Формирование сообщений
+    admin_message = (
+        f"📋 БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}\n\n"
+        f"📞 НОМЕР ТЕЛЕФОНА: {phone}\n"
+        f"📧 ПОЧТА: {email_user}\n"
+        f"🏛 ЗАЛ: {hall}\n"
+        f"👥 КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
+        f"📅 ДАТА И ВРЕМЯ: {date_time}\n\n"
+        f"💬 ДОП. УСЛУГИ: {additional_services}"
+    )
 
-        # Формирование сообщений
-        admin_message = (
-            f"📋 БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}\n\n"
-            f"📞 НОМЕР ТЕЛЕФОНА: {phone}\n"
-            f"📧 ПОЧТА: {email_user}\n"
-            f"🏛 ЗАЛ: {hall}\n"
-            f"👥 КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
-            f"📅 ДАТА И ВРЕМЯ: {date_time}\n\n"
-            f"💬 ДОП. УСЛУГИ: {additional_services}"
+    user_message = (
+        f"👋 Здравствуйте, {first_name}!\n\n"
+        f"🎉 Ваш банкет успешно забронирован! 🎉\n\n"
+        f"🔍 Детали брони:\n"
+        f"🏰 Зал: {hall}\n"
+        f"👥 Гостей: {count_people}\n"
+        f"📅 Дата и время: {date_time}\n"
+        f"💬 Доп. услуги: {additional_services}\n\n"
+        f"🌟 Спасибо за выбор нашего заведения! 😊"
+    )
+
+    try:
+        # Отправка писем
+        send_mail(
+            f"Бронирование банкета от {first_name}",
+            admin_message,
+            settings.DEFAULT_FROM_EMAIL,
+            [settings.DEFAULT_FROM_EMAIL],
+            fail_silently=False,
         )
 
-        user_message = (
-            f"👋 Здравствуйте, {first_name}!\n\n"
-            f"🎉 Ваш банкет успешно забронирован! 🎉\n\n"
-            f"🔍 Детали брони:\n"
-            f"🏰 Зал: {hall}\n"
-            f"👥 Гостей: {count_people}\n"
-            f"📅 Дата и время: {date_time}\n"
-            f"💬 Доп. услуги: {additional_services}\n\n"
-            f"🌟 Спасибо за выбор нашего заведения! 😊"
+        send_mail(
+            "Подтверждение бронирования банкета",
+            user_message,
+            settings.DEFAULT_FROM_EMAIL,
+            [email_user],
+            fail_silently=False,
         )
 
-        try:
-            # Отправка писем
-            send_mail(
-                f"Бронирование банкета от {first_name}",
-                admin_message,
-                settings.DEFAULT_FROM_EMAIL,
-                [settings.DEFAULT_FROM_EMAIL],
-                fail_silently=False,
-            )
-
-            send_mail(
-                "Подтверждение бронирования банкета",
-                user_message,
-                settings.DEFAULT_FROM_EMAIL,
-                [email_user],
-                fail_silently=False,
-            )
-
-            return Response({'Сообщение отправлено'}, status=200)
-        except Exception:
-            return Response({'Ошибка отправки сообщения.'}, status=500)
+        return Response({'Сообщение отправлено'}, status=200)
+    except Exception:
+        return Response({'Ошибка отправки сообщения.'}, status=500)
 
 
 @api_view(['POST'])
