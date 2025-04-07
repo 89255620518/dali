@@ -1,7 +1,6 @@
 import base64
 
 import requests
-from datetime import datetime
 from django.conf import settings
 from django.contrib.auth import authenticate
 from django.core.mail import send_mail
@@ -147,7 +146,6 @@ def send_taxi(request):
 def send_banquet(request):
     try:
 
-        # Получение данных
         date_time = request.data.get('date_time', '')
         first_name = request.data.get('first_name', '')
         phone = request.data.get('phone', '')
@@ -172,16 +170,6 @@ def send_banquet(request):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        # Форматирование даты
-        try:
-            dt = datetime.strptime(date_time, "%Y-%m-%dT%H:%M")
-            formatted_date = dt.strftime("%d %B %Y (%A), %H:%M")
-        except ValueError:
-            return Response(
-                {'error': 'Неверный формат даты.'},
-                status=status.HTTP_400_BAD_REQUEST
-            )
-
         # Формирование сообщений
         admin_message = (
             f"📋 БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}\n\n"
@@ -189,7 +177,7 @@ def send_banquet(request):
             f"📧 ПОЧТА: {email_user}\n"
             f"🏛 ЗАЛ: {hall}\n"
             f"👥 КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
-            f"📅 ДАТА И ВРЕМЯ: {formatted_date}\n\n"
+            f"📅 ДАТА И ВРЕМЯ: {date_time}\n\n"
             f"💬 ДОП. УСЛУГИ: {additional_services}"
         )
 
@@ -199,7 +187,7 @@ def send_banquet(request):
             f"🔍 Детали брони:\n"
             f"🏰 Зал: {hall}\n"
             f"👥 Гостей: {count_people}\n"
-            f"📅 Дата и время: {formatted_date}\n"
+            f"📅 Дата и время: {date_time}\n"
             f"💬 Доп. услуги: {additional_services}\n\n"
             f"🌟 Спасибо за выбор нашего заведения! 😊"
         )
