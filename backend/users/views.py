@@ -145,55 +145,6 @@ def send_taxi(request):
     return Response({'success': 'Сообщение успешно отправлено'})
 
 
-# @api_view(['POST'])
-# @permission_classes([IsAuthenticated])
-# def send_banquet(request):
-    # date_time = request.data.get('date_time', '')
-    # first_name = request.data.get('first_name', '')
-    # phone = request.data.get('phone', '')
-    # email_user = request.data.get('email_user', '')
-    # hall = request.data.get('hall', '')
-    # count_people = request.data.get('count_people', '')
-    # additional_services = request.data.get('additional_services', '')
-
-    # # Проверка обязательных полей
-    # if not all([date_time, first_name, phone, email_user, hall, count_people]):
-    #     return Response({'error': 'Заполните обязательные поля.'}, status=400)
-
-    # admin_message = (f"БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}\n\n"
-    #                  f"НОМЕР ТЕЛЕФОНА: {phone}\n"
-    #                  f"ПОЧТА: {email_user}\n"
-    #                  f"ЗАЛ: {hall}\n"
-    #                  f"КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
-    #                  f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {date_time}\n\n"
-    #                  f"ДОП. УСЛУГИ: {additional_services}")
-
-    # user_message = (f"Здравствуйте, {first_name}!\n\n"
-    #                 f"Ваш банкет успешно забронирован!\n"
-    #                 f"ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {date_time}\n\n"
-    #                 f"ЗАЛ: {hall}\n"
-    #                 f"КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
-    #                 f"ДОП. УСЛУГИ: {additional_services}\n\n")
-
-    # try:
-    #     send_mail(
-    #         f"БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}",
-    #         admin_message,
-    #         settings.DEFAULT_FROM_EMAIL,
-    #         [settings.DEFAULT_FROM_EMAIL],
-    #         fail_silently=False,
-    #     )
-
-    #     send_mail(
-    #         "Подтверждение бронирования банкета",
-    #         user_message,
-    #         settings.DEFAULT_FROM_EMAIL,
-    #         [email_user],
-    #         fail_silently=False,
-    #     )
-    #     return Response({'success': 'Сообщение отправлено'}, status=200)
-    # except Exception:
-    #     return Response({'error': 'Ошибка отправки сообщения.'}, status=500)
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def send_banquet(request):
@@ -216,17 +167,17 @@ def send_banquet(request):
         # Проверка обязательных полей
         if not all([date_time_str, first_name, phone, email_user, hall, count_people]):
             return Response(
-                {'error': 'Заполните все обязательные поля: date_time, first_name, phone, email_user, hall, count_people'},
+                {'error': 'Заполните все обязательные поля:'},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
         # Форматирование даты
         try:
-            dt = datetime.strptime(date_time_str, "%Y-%m-%dT%H:%M")  # Ожидаем формат "2023-12-31T19:30"
-            formatted_date = dt.strftime("%d %B %Y (%A), %H:%M")  # "31 декабря 2023 (воскресенье), 19:30"
+            dt = datetime.strptime(date_time_str, "%Y-%m-%dT%H:%M")
+            formatted_date = dt.strftime("%d %B %Y (%A), %H:%M")
         except ValueError:
             return Response(
-                {'error': 'Неверный формат даты. Используйте YYYY-MM-DDTHH:MM'},
+                {'error': 'Неверный формат даты.'},
                 status=status.HTTP_400_BAD_REQUEST
             )
 

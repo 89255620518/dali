@@ -214,7 +214,7 @@ export default function Basket({ basketItems, setBasketItems }) {
         {
           description: goodDisc.join(', '),
           goods_id: goodId,
-          count_goods: countGood, // Теперь здесь точно актуальные данные
+          count_goods: countGood,
           price_goods: priceGood,
           comments: comment,
           address: fullAddress,
