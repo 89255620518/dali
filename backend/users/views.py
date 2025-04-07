@@ -1,7 +1,6 @@
 import base64
 
 import requests
-from locale import locale
 from datetime import datetime
 from django.conf import settings
 from django.contrib.auth import authenticate
@@ -149,11 +148,6 @@ def send_taxi(request):
 @permission_classes([IsAuthenticated])
 def send_banquet(request):
     try:
-        # Установка русской локали для даты
-        try:
-            locale.setlocale(locale.LC_TIME, 'ru_RU.UTF-8')
-        except locale.Error:
-            locale.setlocale(locale.LC_TIME, 'Russian')
 
         # Получение данных
         date_time_str = request.data.get('date_time', '')
