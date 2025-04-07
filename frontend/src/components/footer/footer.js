@@ -1,25 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./footer.css";
-import visa from '../footer/vozvrat/img/visa.png'
-import paykeeper from '../footer/vozvrat/img/paykeeper.png';
 import banks from '../footer/vozvrat/img/HorizontalLogos.9c850e744db952adc611.png'
-import masterCard from '../footer/vozvrat/img/Mastercard.png'
-import mir from '../footer/vozvrat/img/mir.png'
 
 import Grid from "@mui/material/Grid";
-import Box from "@mui/material/Box";
-import Icon from "@mui/material/Icon";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import PhoneEnabledIcon from "@mui/icons-material/PhoneEnabled";
 import PlaceIcon from "@mui/icons-material/Place";
-import MonseratRegular from "../../assets/fonts/Montserrat-Regular.woff2";
-import MonseratBold from "../../assets/fonts/Montserrat-Bold.woff2";
-import LatoSemiBold from "../../assets/fonts/latosemibold.woff2";
-import LatoRegular from "../../assets/fonts/latoregular.woff2";
-import { ThemeProvider, createTheme } from "@mui/material/styles";
-import Typography from "@mui/material/Typography";
-// IMPORT IMAGE
+import telegram from './vozvrat/img/telegram.svg';
 import FooterLogo from "../../assets/img/footer-logo.png";
 import Image1 from "../../assets/img/image-1.png";
 import Image2 from "../../assets/img/image-2.png";
@@ -107,13 +95,27 @@ function Footer() {
             <div className="footer__column-contacts">
               <div className="footer__column-title">Контакты</div>
               <div className="footer__column-workingMode">
-                <div className="footer__column-workingMode-icon contacts-icon">
+                <div className="footer__column-workingMode-icon contacts-icon contacts-icons">
                   <AccessTimeIcon fontSize="medium" />
+                  Режим работы: <br />
+                  с 11:00 до 23:00 <br />
+                  ежедневно без выходных
                 </div>
-                Режим работы: <br />
-                с 11:00 до 23:00 <br />
-                ежедневно без выходных
+                <Link
+                  className='footer__info_item_mail_text'
+                  to="https://t.me/dali_hinkali/" target="_blank"
+                  rel="noreferrer">
+                  <img src={telegram} alt="svg" />
+                </Link>
+
+                {/* <Link
+                  className='footer__info_item_mail_text'
+                  to="https://t.me/dali_hinkali/" target="_blank"
+                  rel="noreferrer">
+                  <img src={whatsapp} alt="svg" />
+                </Link> */}
               </div>
+
               <div className="footer__column-address lato-semibold">
                 <div className="footer__column-address-icon contacts-icon">
                   <PlaceIcon fontSize="medium" />
