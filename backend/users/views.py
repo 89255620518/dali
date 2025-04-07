@@ -148,7 +148,7 @@ def send_banquet(request):
     try:
 
         # Получение данных
-        date_time_str = request.data.get('date_time', '')
+        date_time = request.data.get('date_time', '')
         first_name = request.data.get('first_name', '')
         phone = request.data.get('phone', '')
         email_user = request.data.get('email_user', '')
@@ -157,7 +157,7 @@ def send_banquet(request):
         additional_services = request.data.get('additional_services', '')
 
         required_fields = (
-            date_time_str,
+            date_time,
             first_name,
             phone,
             email_user,
@@ -174,7 +174,7 @@ def send_banquet(request):
 
         # Форматирование даты
         try:
-            dt = datetime.strptime(date_time_str, "%Y-%m-%dT%H:%M")
+            dt = datetime.strptime(date_time, "%Y-%m-%dT%H:%M")
             formatted_date = dt.strftime("%d %B %Y (%A), %H:%M")
         except ValueError:
             return Response(
@@ -184,24 +184,24 @@ def send_banquet(request):
 
         # Формирование сообщений
         admin_message = (
-            f"БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}\n\n"
+            f"📋 БРОНИРОВАНИЕ БАНКЕТА ОТ {first_name}\n\n"
             f"📞 НОМЕР ТЕЛЕФОНА: {phone}\n"
             f"📧 ПОЧТА: {email_user}\n"
             f"🏛 ЗАЛ: {hall}\n"
             f"👥 КОЛИЧЕСТВО ГОСТЕЙ: {count_people}\n"
             f"📅 ДАТА И ВРЕМЯ: {formatted_date}\n\n"
-            f"⚙ ДОП. УСЛУГИ: {additional_services}"
+            f"💬 ДОП. УСЛУГИ: {additional_services}"
         )
 
         user_message = (
-            f"Здравствуйте, {first_name}!\n\n"
-            f"✅ Ваш банкет успешно забронирован!\n\n"
-            f"Детали брони:\n"
-            f"🏛 Зал: {hall}\n"
+            f"👋 Здравствуйте, {first_name}!\n\n"
+            f"🎉 Ваш банкет успешно забронирован! 🎉\n\n"
+            f"🔍 Детали брони:\n"
+            f"🏰 Зал: {hall}\n"
             f"👥 Гостей: {count_people}\n"
             f"📅 Дата и время: {formatted_date}\n"
-            f"⚙ Доп. услуги: {additional_services}\n\n"
-            f"Спасибо за выбор нашего заведения!"
+            f"💬 Доп. услуги: {additional_services}\n\n"
+            f"🌟 Спасибо за выбор нашего заведения! 😊"
         )
 
         # Отправка писем
