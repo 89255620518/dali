@@ -11,7 +11,6 @@ export default function Basket({ basketItems, setBasketItems }) {
   //
   const [karzinkaTovar, setkarzinkaTovar] = useState([]);
   const [oplata, setOplata] = useState("");
-  const tokenTwo = localStorage.getItem("token");
   const [error, setError] = useState("");
   const [goodDisc, setGoodsDisc] = useState("");
   const [goodId, setGoodId] = useState([]);
@@ -33,6 +32,7 @@ export default function Basket({ basketItems, setBasketItems }) {
   const [delTime, setDelTime] = useState(localStorage.getItem("delTime") || "");
   const [delTimeSum, setDelTimeSum] = useState(localStorage.getItem("delTimeSum") || "");
   const [errorMessage, setErrorMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const [uData, setUData] = useState({
     email: "",
     first_name: "",
@@ -179,6 +179,7 @@ export default function Basket({ basketItems, setBasketItems }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsLoading(true);
     setError('');
 
     try {
@@ -262,8 +263,13 @@ export default function Basket({ basketItems, setBasketItems }) {
       } else {
         setError('Произошла ошибка при обработке заказа. Пожалуйста, попробуйте позже.');
       }
-    } 
+    } finally {
+      setIsLoading(false);
+    }
   };
+
+  const currentHour = new Date().getHours();
+  const isNonWorkingHours = currentHour >= 23 || currentHour < 11;
 
   return (
     <>
@@ -482,11 +488,23 @@ export default function Basket({ basketItems, setBasketItems }) {
                   <p className={b.basket__item__footer__price}>
                     {totalCartPrice} руб.
                   </p>
-                  <button
+                  {/* <button
                     className={b.basket__item__footer__button}
                     onClick={handleSubmit}
                   >
                     Оформить заказ
+                  </button> */}
+                  <button 
+                    className={b.basket__item__footer__button} 
+                    type="submit"
+                    // onClick={handleSubmit}
+                    disabled={isLoading || karzinkaTovar.length === 0 || isNonWorkingHours}
+                  >
+                    {isLoading ? 'Обработка...' : 
+                      isNonWorkingHours 
+                        ? 'Заказ можно оформить с 11:00 до 22:00' 
+                        : 'Оформить'
+                    }
                   </button>
                 </div>
                 <div
