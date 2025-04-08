@@ -171,10 +171,10 @@ const MainReserve = () => {
       }
 
       if (e.target.value === "Зал") {
-        setHall("Зал");
+        setHall("hall");
         setIsModalOpen(true);
       } else if (e.target.value === "Веранда") {
-        setHall("Веранда");
+        setHall("veranda");
 
         setIsModalOpen(true);
       } else {

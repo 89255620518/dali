@@ -223,9 +223,15 @@
   }
 } */
 
-@media (max-width: 400px) {
+@media (max-width: 350px) {
   .contacts-icons {
     width: 90% !important
+  }
+}
+
+@media (min-width: 351px) and (max-width: 400px) {
+  .contacts-icons {
+    width: 78% !important
   }
 }
 
