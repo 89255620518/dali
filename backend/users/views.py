@@ -160,8 +160,9 @@ def send_preorder(request):
         message = (
             f"Предзаказ ОТ {last_name} {first_name}\n\n"
             f"НАЗВАНИЕ ЗАКАЗА: {description}\n\n"
-            f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\nЗАКАЗ:\n"
+            f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\n"
             f"КОММЕНТАРИИ: {comments}\n\n"
+            f"ЗАКАЗ:\n"
         )
 
         for i, goods in enumerate(goods_list):
