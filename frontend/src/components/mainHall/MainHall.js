@@ -232,7 +232,6 @@ const MainReserve = () => {
                           label="Выбрать дату"
                           variant="standard"
                           onChange={handler.date}
-                          format="D MMMM YYYY"
                         />
                         <TimePicker
                           // !Убрать border у data and time

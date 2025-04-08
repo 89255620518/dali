@@ -185,7 +185,6 @@ def send_banquet(request):
     )
 
     try:
-        # Отправка писем
         send_mail(
             f"Бронирование банкета от {first_name}",
             admin_message,
