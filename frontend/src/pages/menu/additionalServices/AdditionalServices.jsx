@@ -1,47 +1,38 @@
 import React, { useState } from "react";
+import axios from "axios";
 import AddServices from "../../../assets/img/addServices.png";
-
 import styles from "./AdditionalServices.module.css";
 import "../../../assets/general-styles/styles.css";
 import Footer from "../../../components/footer/footer";
 import Regsuccessfully from "./regsuccessfully/Regsuccessfully";
-import { addetionalServiseApi } from "../../../api/reserveApi";
 
 export default function AdditionalServices() {
   const [successCard, setSuccessCard] = useState(false);
+  const token = localStorage.getItem("token");
+  const isTokenValid = token && token.length > 5;
+  const [comments, setComment] = useState('');
 
   const services = [
-    { name: "Поросенок", price: 3000, id: 1 },
-    { name: "Кролик", price: 1500, id: 2 },
-    { name: "Индейка", price: 1500, id: 3 },
-    { name: "Утка", price: 1500, id: 4 },
-    { name: "Гусь", price: 1500, id: 5 },
+    { title: "Поросенок", price: 3000, id: 183 },
+    { title: "Кролик", price: 1500, id: 184 },
+    { title: "Индейка", price: 1500, id: 185 },
+    { title: "Утка", price: 1500, id: 186 },
+    { title: "Гусь", price: 1500, id: 187 },
   ];
-  const [goods_id, setGoods_id] = useState([]);
-
+  
   const [counters, setCounters] = useState(services.map(() => 0));
-  const [price, setPrice] = useState(services.map(() => 0));
 
   const incrementCounter = (index) => {
     const newCounters = [...counters];
     newCounters[index]++;
     setCounters(newCounters);
-
-    const newPrices = [...price];
-    newPrices[index] = newCounters[index] * services[index].price;
-    setPrice(newPrices);
-
-    setGoods_id((prev) => [...prev, services[index].id]);
   };
+
   const decrementCounter = (index) => {
     const newCounters = [...counters];
-    newCounters[index] = newCounters[index] > 0 ? newCounters[index] - 1 : 0;
-    setCounters(newCounters);
-
-    const newCounters2 = [...counters];
-
-    if ((newCounters2[index] = 0)) {
-      setGoods_id(goods_id.filter((item) => item !== services[index].id));
+    if (newCounters[index] > 0) {
+      newCounters[index]--;
+      setCounters(newCounters);
     }
   };
 
@@ -50,38 +41,59 @@ export default function AdditionalServices() {
       return total + counter * services[index].price;
     }, 0);
   };
-  const [description, setDescription] = useState("");
-  const createPreorder = (e) => {
-    const isAnyServiceAdded = counters.some((count) => count > 0);
-    if (!isAnyServiceAdded) {
+
+  const getOrderItems = () => {
+    return services
+      .map((service, index) => ({
+        ...service,
+        id: service.id,
+        count: counters[index],
+        total: counters[index] * service.price
+      }))
+      .filter(item => item.count > 0);
+  };
+
+  const createPreorder = async (e) => {
+    const orderItems = getOrderItems();
+    
+    if (orderItems.length === 0) {
       alert("Пожалуйста сначала добавьте услуги!!!");
       return;
     }
-    const token = localStorage.getItem("token");
-    const data = {
-      description: description,
-      goods_id: goods_id,
-      count_goods: counters,
-      price_goods: price,
-      final_price: `${getTotal()}`,
-    };
-    addetionalServiseApi(token, data)
-      .then((data) => setSuccessCard(true))
-      .then(() => {
-        setTimeout(() => {
-          setSuccessCard(false);
-        }, 2500);
-      })
-      .catch((err) => alert(err));
-  };
 
-  const handleOrder = () => {
-    setSuccessCard(true);
+    if (!isTokenValid) {
+      alert("Пожалуйста зарегистрируйтесь!!");
+      return;
+    }
 
-    setTimeout(() => {
-      setCounters(services.map(() => 0));
-      setSuccessCard(false);
-    }, 2000);
+    try {
+      await axios.post(
+        'https://dali-khinkali.ru/api/send-preorder/',
+        {
+          description: orderItems.map(item => item.title).join(', '),
+          goods_id: orderItems.map(item => item.id),
+          count_goods: orderItems.map(item => item.count),
+          price_goods: orderItems.map(item => item.price),
+          comments: comments,
+          final_price: getTotal().toString(),
+        },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            authorization: `Token ${token}`,
+          },
+        }
+      );
+      
+      setSuccessCard(true);
+      setTimeout(() => {
+        setSuccessCard(false);
+        setCounters(services.map(() => 0));
+        setComment('');
+      }, 2500);
+    } catch (err) {
+      alert(err.message);
+    }
   };
 
   return (
@@ -112,10 +124,10 @@ export default function AdditionalServices() {
           <div>
             <ul className={styles.AddServicesSelect}>
               {services.map((service, index) => (
-                <div className={styles.boxRow}>
+                <div className={styles.boxRow} key={service.id}>
                   <div className={styles.rowAddServices}>
-                    <li key={index} className={styles.serviceNameBox}>
-                      {service.name} - {service.price} руб
+                    <li className={styles.serviceNameBox}>
+                      {service.title} - {service.price} руб
                     </li>
                     <li className={styles.liCount} style={{ listStyle: "none" }}>
                       <button
@@ -148,14 +160,12 @@ export default function AdditionalServices() {
                 cols="30"
                 rows="10"
                 placeholder="Комментарий к заказу"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
+                value={comments}
+                onChange={(e) => setComment(e.target.value)}
               />
 
               {successCard ? (
-                <div>
-                  <Regsuccessfully />
-                </div>
+                <Regsuccessfully />
               ) : (
                 <button
                   className={styles.btnAddServies}

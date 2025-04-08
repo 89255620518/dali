@@ -122,6 +122,73 @@ def send_order(request):
 
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
+def send_preorder(request):
+    try:
+        user = request.user
+
+        comments = request.data.get('comments', '')
+        description = request.data.get('description', '')
+        goods_ids = request.data.get('goods_id', [])
+        count_goods = request.data.get('count_goods', [])
+        price_goods = request.data.get('price_goods', [])
+        final_price = request.data.get('final_price', '')
+
+        if not all([
+            request.data.get('goods_id'),
+            request.data.get('count_goods'),
+            request.data.get('price_goods'),
+            request.data.get('final_price')
+        ]):
+            return Response(
+                {'error': 'Missing required fields'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        if len(set(map(len, [goods_ids, count_goods, price_goods]))) > 1:
+            return Response(
+                {'error': 'Несовпадение длины массивов данных'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        goods_list = Goods.objects.filter(pk__in=goods_ids)
+
+        first_name = user.first_name
+        last_name = user.last_name
+        phone = user.phone
+        email_user = user.email
+
+        message = (
+            f"Предзаказ ОТ {last_name} {first_name}\n\n"
+            f"НАЗВАНИЕ ЗАКАЗА: {description}\n\n"
+            f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\nЗАКАЗ:\n"
+            f"КОММЕНТАРИИ: {comments}\n\n"
+        )
+
+        for i, goods in enumerate(goods_list):
+            message += (
+                f"ТОВАР {i + 1}:\n"
+                f"НАЗВАНИЕ: {goods.title}\n"
+                f"КОЛИЧЕСТВО: {count_goods[i]}\n"
+                f"ЦЕНА: {price_goods[i]}\n\n"
+            )
+        message += f"ОБЩАЯ СУММА: {final_price}"
+        send_mail(
+            f"ПРЕДЗАКАЗ ОТ {last_name} {first_name}",
+            message,
+            settings.DEFAULT_FROM_EMAIL,
+            [settings.DEFAULT_FROM_EMAIL],
+            fail_silently=False,
+        )
+        return Response({'success': 'Сообщение успешно отправлено'})
+    except Exception:
+        return Response(
+            {'error': 'Internal server error'},
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        )
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
 def send_taxi(request):
     date = request.data.get('date', '')
     time = request.data.get('time', '')
