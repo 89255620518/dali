@@ -8,8 +8,6 @@ import { useEffect, useState } from "react";
 import { categoriesApi } from "../../api/categories";
 import styles from "./CustomSlider.module.css";
 import "../../assets/general-styles/styles.css";
-import Images from './Images.js';
-import axios from "axios";
 
 const SubMenu = ({ basketItems, setBasketItems }) => {
   const [usableSlider, setSlider] = useState([]);
