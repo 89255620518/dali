@@ -93,7 +93,6 @@ const BasketComponent = ({
     setPriceGoods(countGoods);
     let totalprice = priceGoods.reduce((prev, price) => prev + price, 0);
     setFinalPrice(totalprice);
-    console.log(setFinalPrice(totalprice), 'ssss')
 
   }, [basketItems, priceGoods]);
 
@@ -217,6 +216,7 @@ const BasketComponent = ({
                   background: "black",
                 }}
                 to="/menu"
+                onClick={closeModal}
               >
                 меню
               </Link>

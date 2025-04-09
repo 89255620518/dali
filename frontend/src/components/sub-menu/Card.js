@@ -1,17 +1,16 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import styles from "./CustomSlider.module.css";
 import "../../assets/general-styles/styles.css";
-import BasketButton from "../basketButton/basketButton";
 import axios from "axios";
 
-const Card = ({ elem, settings, Slider, setBasketItems, basketItems }) => {
+const Card = ({ elem, Slider, setBasketItems, basketItems }) => {
 
   const scrollRef = useRef();
-  const [add, setAdd] = useState(false);
   const token = localStorage.getItem("token");
   const isTokenValid = token && token.length > 5;
   const currentItem = basketItems.find(item => item.goods.id === elem.id);
   const currentCount = currentItem ? currentItem.count : 0;
+
 
   useEffect(() => {
     const updateCartOnServer = async () => {
@@ -144,11 +143,6 @@ const Card = ({ elem, settings, Slider, setBasketItems, basketItems }) => {
         </div>
         <div className="btns">
           <p className="price">{elem.price} руб.</p>
-          {/* <BasketButton
-            elem={elem}
-            basketItems={basketItems}
-            setBasketItems={setBasketItems}
-          /> */}
           <form className={styles.formBtn} onSubmit={(event) => event.preventDefault()}>
             {
               currentCount ? (

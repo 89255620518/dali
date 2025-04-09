@@ -2,6 +2,11 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "./footer.css";
 import banks from '../footer/vozvrat/img/HorizontalLogos.9c850e744db952adc611.png'
+import vkIcon from '../footer/vozvrat/img/vk.svg';
+import rutube from '../footer/vozvrat/img/rutube.svg';
+import rrIcon from '../footer/vozvrat/img/rr.svg';
+
+
 
 import Grid from "@mui/material/Grid";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
@@ -156,6 +161,7 @@ function Footer() {
                 {" "}
                 +7 (968) 091-55-51{" "}
               </a>
+
               <a
                 className="footer__column-phone lato-semibold"
                 href="tel:+79680915551"
@@ -166,6 +172,38 @@ function Footer() {
                 {" "}
                 +7 (968) 091-55-52{" "}
               </a>
+
+              <div className="footer__info_item_mail">
+                <Link
+                  className="footer__info_item_mail_texts"
+                  to="https://vk.com/dali_hinkali/" target="_blank"
+                  rel="noreferrer">
+                  <img src={vkIcon} alt="svg" />
+                </Link>
+
+                <Link
+                  className="footer__info_item_mail_texts"
+                  to="https://dali-khinkali.ru/" target="_blank"
+                  rel="noreferrer">
+                  <img src={rutube} alt="svg" />
+                </Link>
+
+                {/* <Link
+                  className="footer__info_item_mail_text"
+                  to="https://dali-khinkali.ru/" target="_blank"
+                  rel="noreferrer">
+                  <img src={rrIcon} alt="svg" />
+                </Link> */}
+
+                {/* <Link
+                    className={f.footer__info_item_mail_text}
+                    to="https://tyteda.ru/" target="_blank"
+                    rel="noreferrer">
+                      <img src={tiktokIcon} alt="svg" />
+                  </Link> */}
+              </div>
+
+
             </div>
             <div className="footer__column-projects">
               <div className="footer__column-title">Наши проекты</div>

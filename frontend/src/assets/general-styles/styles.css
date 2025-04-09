@@ -306,6 +306,10 @@ body.slick-prev:before,
     left: -30px;
   }
 
+  ._container .slick-slide[data-index="0"] {
+    transform: translate3d(0px, 0px, 0px) !important;
+  }
+
   ._container .slick-next {
     right: -37px;
   }
