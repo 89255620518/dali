@@ -183,7 +183,7 @@ function Footer() {
 
                 <Link
                   className="footer__info_item_mail_texts"
-                  to="https://dali-khinkali.ru/" target="_blank"
+                  to="https://rutube.ru/channel/60860525/" target="_blank"
                   rel="noreferrer">
                   <img src={rutube} alt="svg" />
                 </Link>
