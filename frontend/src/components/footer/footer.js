@@ -4,7 +4,6 @@ import "./footer.css";
 import banks from '../footer/vozvrat/img/HorizontalLogos.9c850e744db952adc611.png'
 import vkIcon from '../footer/vozvrat/img/vk.svg';
 import rutube from '../footer/vozvrat/img/rutube.svg';
-import rrIcon from '../footer/vozvrat/img/rr.svg';
 
 
 
@@ -106,12 +105,6 @@ function Footer() {
                   с 11:00 до 23:00 <br />
                   ежедневно без выходных
                 </div>
-                <Link
-                  className='footer__info_item_mail_text'
-                  to="https://t.me/dali_hinkali/" target="_blank"
-                  rel="noreferrer">
-                  <img src={telegram} alt="svg" />
-                </Link>
 
                 {/* <Link
                   className='footer__info_item_mail_text'
@@ -186,6 +179,13 @@ function Footer() {
                   to="https://rutube.ru/channel/60860525/" target="_blank"
                   rel="noreferrer">
                   <img src={rutube} alt="svg" />
+                </Link>
+
+                <Link
+                  className='footer__info_item_mail_texts'
+                  to="https://t.me/dali_hinkali/" target="_blank"
+                  rel="noreferrer">
+                  <img src={telegram} alt="svg" />
                 </Link>
 
                 {/* <Link
