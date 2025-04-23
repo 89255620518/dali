@@ -97,13 +97,22 @@ def send_order(request):
             f"КОММЕНТАРИИ: {comments}\n\n"
         )
 
-        for i, goods in enumerate(goods_list):
-            message += (
-                f"ТОВАР {i + 1}:\n"
-                f"НАЗВАНИЕ: {goods.title}\n"
-                f"КОЛИЧЕСТВО: {count_goods[i]}\n"
-                f"ЦЕНА: {price_goods[i]}\n\n"
-            )
+        for i, goods_id in enumerate(goods_ids):
+            try:
+                goods = Goods.objects.get(pk=goods_id)
+                message += (
+                    f"ТОВАР {i + 1}:\n"
+                    f"НАЗВАНИЕ: {goods.title}\n"
+                    f"КОЛИЧЕСТВО: {count_goods[i]}\n"
+                    f"ЦЕНА: {price_goods[i]}\n\n"
+                )
+            except Goods.DoesNotExist:
+                message += (
+                    f"ТОВАР {i + 1}:\n"
+                    f"НАЗВАНИЕ: Товар не найден (ID: {goods_id})\n"
+                    f"КОЛИЧЕСТВО: {count_goods[i]}\n"
+                    f"ЦЕНА: {price_goods[i]}\n\n"
+                )
         message += f"ОБЩАЯ СУММА: {final_price}"
         send_mail(
             f"ЗАКАЗ НА ДОСТАВКУ ОТ {last_name} {first_name}",
