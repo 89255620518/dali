@@ -81,8 +81,6 @@ def send_order(request):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        goods_list = Goods.objects.filter(pk__in=goods_ids)
-
         first_name = user.first_name
         last_name = user.last_name
         phone = user.phone
