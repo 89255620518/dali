@@ -413,6 +413,19 @@ export default function Basket({ basketItems, setBasketItems }) {
                   </select>
                 </label>
 
+                {/* <label className={b.basket__item__form__label}>
+                  <p className={b.basket__item__form__label__text}></p>
+                  <input
+                    type="time"
+                    className={b.basket__item__form__label__time}
+                    value={delTimeSum}
+                    onChange={handleTimeChange}
+                    min={getMinTime()}
+                  />
+                </label>
+                {errorMessage && (
+                  <p style={{ color: "red", marginTop: "5px" }}>{errorMessage}</p>
+                )} */}
                 <label className={b.basket__item__form__label}>
                   <p className={b.basket__item__form__label__text}></p>
                   <input
