@@ -4,7 +4,6 @@ import axios from "axios";
 import "../../assets/general-styles/styles.css";
 
 const BasketButton = ({ elem, basketItems = [], setBasketItems }) => {
-    const [add, setAdd] = useState(false);
     const [showAlert, setShowAlert] = useState(false);
     const token = localStorage.getItem("token");
     const isTokenValid = token && token.length > 5;
@@ -12,7 +11,8 @@ const BasketButton = ({ elem, basketItems = [], setBasketItems }) => {
     const currentCount = currentItem ? currentItem.count : 0;
 
     // Проверяем, является ли товар хинкали (по ID или названию)
-    const isKhinkali = [82, 174, 81, 83].includes(elem.id) || elem.title.startsWith("Хинкали");
+    const isKhinkali = [82, 174, 81, 83].includes(elem.id) ||
+        (elem.title && elem.title.startsWith("Хинкали"));
     const minKhinkaliCount = 5; // Минимальное количество для хинкали
 
     useEffect(() => {

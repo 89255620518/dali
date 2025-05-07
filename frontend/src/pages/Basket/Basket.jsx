@@ -167,7 +167,7 @@ export default function Basket({ basketItems, setBasketItems }) {
     const totalMinutes = hours * 60 + minutes;
 
     if (totalMinutes >= 23 * 60 || totalMinutes < 12 * 60) {
-      setErrorMessage("время доставки (11:00-23:00).");
+      setErrorMessage("время доставки (12:00-23:00).");
       return;
     }
 

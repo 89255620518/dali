@@ -14,6 +14,7 @@ import Sauces from "../../../pages/menu/sauces/Sauces";
 import Bread from "../../../pages/menu/bread/Bread";
 import Dessert from "../../../pages/menu/dessert/Dessert";
 import Bakery from "../../../pages/menu/bakery/Bakery";
+import Khinkali from "../../../pages/menu/khinkali/khinkali";
 import BasketButton from "../../basketButton/basketButton";
 
 const Pages = [
@@ -24,6 +25,7 @@ const Pages = [
   { name: "Выпечка", url: "" },
   { name: "Горячие блюда", url: "" },
   { name: "Блюда на мангале", url: "" },
+  { name: "Хинкали", url: "" },
   { name: "Соусы", url: "" },
   { name: "Хлеб", url: "" },
   { name: "Десерты", url: "" },
@@ -130,6 +132,17 @@ function HeaderModal({
             <BasketButton elem={{ id: 'dishesOnTheGrill-id', name: 'Блюда на мангале' }} {...itemProps} />
           </div>
         );
+        case "Хинкали":
+          return (
+            // <DishesOnTheGrill
+            //   basketItems={basketItems}
+            //   setBasketItems={setBasketItems}
+            // />
+            <div>
+            <Khinkali {...itemProps} />
+              <BasketButton elem={{ id: 'dishesOnTheGrill-id', name: 'Хинкали' }} {...itemProps} />
+            </div>
+          );
       case "Соусы":
         return (
           // <Sauces basketItems={basketItems} setBasketItems={setBasketItems} />
