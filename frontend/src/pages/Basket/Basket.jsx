@@ -54,6 +54,8 @@ export default function Basket({ basketItems, setBasketItems }) {
       .catch(() => setkarzinkaTovar([]));
   }, []);
 
+  
+
   const getFullAddress = () => {
     return `${city}, ${street}, д. ${house}${entrance ? ', подъезд ' + entrance : ''}${apartment ? ', кв. ' + apartment : ''}`;
   };

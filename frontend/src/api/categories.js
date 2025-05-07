@@ -61,6 +61,10 @@ export const categoriesApi = {
     const all = await categoriesApi.getAll();
     return all.filter((el) => el.type === "Напитки");
   },
+  getKhinkali: async () => {
+    const all = await categoriesApi.getAll();
+    return all.filter((el) => el.type === "Хинкали");
+  },
   getSlider: async () => {
     const all = await categoriesApi.getAll();
     return all.filter((el) => el.type === "Новинки");

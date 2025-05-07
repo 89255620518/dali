@@ -5,25 +5,32 @@ import styles from "../Header.module.css";
 const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
   const [productCounts, setProductCounts] = useState(product.count);
   const token = sessionStorage.getItem("auth_token");
-  useEffect(() => {
-
-  }, [basketItems, product, setBasketItems]);
-
+  const [showAlert, setShowAlert] = useState(false);
   const [deleted, setDeleted] = useState(false);
+
+  // Проверяем, является ли товар хинкали (по ID или названию)
+  const isKhinkali = [82, 174, 81, 83].includes(product.goods.id) ||
+    product.goods.title.startsWith("Хинкали");
+  const minKhinkaliCount = 5;
+
+  const showMinAlert = () => {
+    setShowAlert(true);
+    setTimeout(() => setShowAlert(false), 3000);
+  };
 
   const handler = {
     delete: () => {
       basketApi
         .delete(product.goods.id, token)
         .then((data) => {
-          // setDeleted(true)
+          setDeleted(true);
         })
         .then(() => {
           setBasketItems(basketItems.filter((item) => item !== product));
         });
     },
+
     increase: () => {
-      // API
       basketApi
         .countPatch(product.goods.id, token, product.count + 1)
         .then((data) => {
@@ -33,19 +40,23 @@ const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
           const newBasket = basketItems.map((el) => {
             if (el.goods.id === product.goods.id) {
               return { ...el, count: el.count + 1 };
-            } else {
-              return { ...el };
             }
+            return el;
           });
           setBasketItems(newBasket);
         })
         .catch((err) => console.log(err));
     },
 
-
     decrease: () => {
-      // productCounts > 1;
+      // Для хинкали проверяем минимальное количество
+      if (isKhinkali && product.count <= minKhinkaliCount) {
+        showMinAlert();
+        handler.delete();
+        return;
+      }
 
+      // Для обычных товаров
       if (product.count > 1) {
         basketApi
           .countPatch(product.goods.id, token, product.count - 1)
@@ -56,9 +67,8 @@ const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
             const newBasket = basketItems.map((el) => {
               if (el.goods.id === product.goods.id) {
                 return { ...el, count: el.count - 1 };
-              } else {
-                return { ...el };
               }
+              return el;
             });
             setBasketItems(newBasket);
           })
@@ -67,7 +77,7 @@ const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
         handler.delete();
       }
     },
-  }
+  };
 
   const imgSrc = product.goods?.images?.[0]?.images;
   const [img, setImg] = useState(imgSrc || '');
@@ -75,18 +85,8 @@ const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
   useEffect(() => {
     if (imgSrc && !imgSrc.split("://").includes("http")) {
       setImg(`https://dali-khinkali.ru${imgSrc}`);
-      console.log(img, "image");
     }
   }, [img, imgSrc]);
-
-  // const [img, setImg] = useState(product.goods.images[0].images);
-  // useEffect(() => {
-  //   if (!product.goods.images[0].images.split("://").includes("http")) {
-  //     setImg(`https://dali-khinkali.ru${product.goods.images[0].images}`);
-
-  //     console.log(img, "image");
-  //   }
-  // }, [img, product.goods.images]);
 
   return (
     <>
@@ -94,11 +94,15 @@ const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
         <div key={product.goods.id}>
           <div className={styles.productTitlePriceRow}>
             <div className={styles.imgBasket}>
-              {/* <img src={`${img}`} alt='' /> */}
               <img src={img} alt={product.goods.title || 'Product Image'} />
               <div className={styles.titlePrice}>
                 <p className={styles.price}>{product.goods.price} руб.</p>
                 <div className={styles.cardTitle}>{product.goods.title}</div>
+                {isKhinkali && (
+                  <div className={styles.minOrderText}>
+                    Минимальный заказ: {minKhinkaliCount} шт.
+                  </div>
+                )}
               </div>
             </div>
             <div className={styles.boxCounter}>
@@ -111,25 +115,23 @@ const BasketItemComponent = ({ product, setBasketItems, basketItems }) => {
               </button>
             </div>
           </div>
-          <span
-            style={{
-              background: "#D9D9D9",
-              width: "100%",
-              height: "2px",
-              display: "block",
-              margin: "25px 0 27px 0",
-            }}
-          ></span>
+          <span className={styles.divider}></span>
+
+          {/* Красивый алерт */}
+          {showAlert && (
+            <div className={styles.alertOverlay}>
+              <div className={styles.alertBox}>
+                <div className={styles.alertContent}>
+                  <span className={styles.alertIcon}>⚠️</span>
+                  <p>Минимальное количество хинкали - {minKhinkaliCount} шт. Товар удален из корзины.</p>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
-      ) : (
-        ""
-      )
-      }
-
+      ) : null}
     </>
-  )
-}
-
-
+  );
+};
 
 export default BasketItemComponent;

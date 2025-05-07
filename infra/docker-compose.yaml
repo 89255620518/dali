@@ -20,7 +20,7 @@ services:
       - static_value:/app/backend_static/  # ✅ Верно для статики
       - media_value:/app/backend_media/    # 🛑 ИСПРАВЬТЕ ЭТО! (было /app/)
     environment:
-      - MEDIA_ROOT=/app/backend_media/    # Явное указание пути для Django
+      - MEDIA_ROOT=/app/backend_media/     # Явное указание пути для Django
 
   nginx:
     image: nginx:1.21.3-alpine

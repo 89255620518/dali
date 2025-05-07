@@ -13,6 +13,7 @@ import Sauces from "./sauces/Sauces";
 import Bread from "./bread/Bread";
 import Dessert from "./dessert/Dessert";
 import { Helmet } from "react-helmet";
+import Khinkali from "./khinkali/khinkali";
 
 const Pages = [
   { name: "Салаты", url: "" },
@@ -22,6 +23,7 @@ const Pages = [
   { name: "Выпечка", url: "" },
   { name: "Горячие блюда", url: "" },
   { name: "Блюда на мангале", url: "" },
+  { name: "Хинкали", url: "" },
   { name: "Соусы", url: "" },
   { name: "Хлеб", url: "" },
   { name: "Десерты", url: "" },
@@ -90,7 +92,10 @@ const Menu = ({ basketItems, setBasketItems }) => {
         return (
           <Beverage basketItems={basketItems} setBasketItems={setBasketItems} />
         );
-
+      case "Хинкали":
+        return (
+          <Khinkali basketItems={basketItems} setBasketItems={setBasketItems} />
+        );
       default:
         return "Такого блюда нет";
     }

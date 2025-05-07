@@ -1,7 +1,6 @@
 import b from "./Basket.module.scss";
 import h from "./Header.module.scss";
 import X from "./del.svg";
-import axios from "axios";
 import basketApi from "../../../src/api/basketItemsApi";
 import { useEffect, useState } from "react";
 
@@ -19,6 +18,16 @@ export default function BasketTovar({
   // const [count, setCount] = useState(info.count || 1);
 
   const [productCounts, setProductCounts] = useState(info.count);
+  const [showAlert, setShowAlert] = useState(false);
+
+  const isKhinkali = [82, 174, 81, 83].includes(info.goods.id) ||
+    info.goods.title.startsWith("Хинкали");
+  const minKhinkaliCount = 5;
+
+  const showMinAlert = () => {
+    setShowAlert(true);
+    setTimeout(() => setShowAlert(false), 3000);
+  };
 
   const tokenTwo = localStorage.getItem("token");
   useEffect(() => {
@@ -48,6 +57,12 @@ export default function BasketTovar({
       }
     },
     decrease: async () => {
+      if (isKhinkali && info.count <= minKhinkaliCount) {
+        showMinAlert();
+        handler.delete();
+        return;
+      }
+
       if (info.count > 1) {
         try {
           await basketApi.countPatch(info.goods.id, tokenTwo, info.count - 1);
@@ -85,9 +100,13 @@ export default function BasketTovar({
         <div className={b.map__item__info}>
           <p>{info.goods.title}</p>
           <p>{info.goods.price * info.count} руб.</p>
+          {isKhinkali && (
+            <div className={h.minOrderText}>
+              Минимальный заказ: {minKhinkaliCount} шт.
+            </div>
+          )}
         </div>
       </div>
-
       <div className={h.nav__kar__item__fun}>
         <div
           className={h.nav__kar__item__fun__add}
@@ -109,6 +128,16 @@ export default function BasketTovar({
           onClick={handler.delete}
         />
       </div>
+      {showAlert && (
+        <div className={h.alertOverlay}>
+          <div className={h.alertBox}>
+            <div className={h.alertContent}>
+              <span className={h.alertIcon}>⚠️</span>
+              <p>Минимальное количество хинкали - {minKhinkaliCount} шт. Товар удален из корзины.</p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
