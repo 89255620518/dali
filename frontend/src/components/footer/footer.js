@@ -36,7 +36,7 @@ function Footer() {
     // { src: Image4, link: "#" },
     { src: Image5, link: "https://xn--80aamqmn7eb2e.xn--p1ai/" },
     { src: Image6, link: "http://frantsuz-shop.ru/" },
-    { src: Image7, link: "https://pominki-dostavka.ru/" },
+    { src: Image7, link: "https://dostavka-pominki.ru/" },
     { src: Image8, link: "https://tyteda.ru/" },
     { src: Image9, link: "https://poyuvsegda.ru" },
     // { src: Image10, link: "#" },
