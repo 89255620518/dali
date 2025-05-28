@@ -34,7 +34,7 @@ function Footer() {
     { src: Image2, link: "https://comicadze.ru/" },
     { src: Image3, link: "https://corp-pitanie.tyteda.ru/" },
     // { src: Image4, link: "#" },
-    { src: Image5, link: "https://xn--80aamqmn7eb2e.xn--p1ai/" },
+    { src: Image5, link: "https://shashlandia.ru/" },
     { src: Image6, link: "http://frantsuz-shop.ru/" },
     { src: Image7, link: "https://dostavka-pominki.ru/" },
     { src: Image8, link: "https://tyteda.ru/" },
