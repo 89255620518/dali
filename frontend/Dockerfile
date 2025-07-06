@@ -1,15 +1,16 @@
-FROM node:18.14.2-alpine as build
-
+# 1. Строим React
+FROM node:18-alpine AS build
 WORKDIR /app
 
-COPY package*.json ./
-
-RUN npm install
-
 COPY . .
-
+RUN npm install
 RUN npm run build
-CMD cp -r build result_build
-ENV NODE_ENV=production
 
-CMD ["npm", "start"]
+# 2. Отдаём сборку через nginx
+FROM nginx:alpine
+COPY --from=build /app/build /usr/share/nginx/html
+
+# Порт для HTTP
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
