@@ -275,7 +275,9 @@ class Reservation(models.Model):
             return
 
         formatted_date = self.format_datetime()
-        room_type_display = dict(self.ROOM_TYPES).get(self.room_type, self.room_type)
+        room_type_display = dict(self.ROOM_TYPES).get(
+            self.room_type, self.room_type
+        )
 
         # Сообщение для администратора
         admin_subject = f"Новое бронирование стола от {self.name}"
@@ -312,7 +314,7 @@ class Reservation(models.Model):
                 admin_subject,
                 admin_message,
                 settings.DEFAULT_FROM_EMAIL,
-                [settings.DEFAULT_FROM_EMAIL],  # Убедитесь, что это настроено в settings.py
+                [settings.DEFAULT_FROM_EMAIL],
                 fail_silently=False,
             )
 
@@ -326,6 +328,7 @@ class Reservation(models.Model):
             )
         except Exception as e:
             print(f"Ошибка при отправке email: {str(e)}")
+
 
 @receiver(post_save, sender=Reservation)
 def reservation_created(sender, instance, created, **kwargs):
