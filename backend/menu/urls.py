@@ -21,7 +21,7 @@ urlpatterns = [
     path('api/', include('goods.urls')),
     path('api/', include('users.urls')),
     path('admin/', admin.site.urls),
-    
+
     # Swagger/Redoc URLs
     re_path(r'^swagger(?P<format>\.json|\.yaml)$',
             schema_view.without_ui(cache_timeout=0), name='schema-json'),
