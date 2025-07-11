@@ -1,210 +1,103 @@
-import React, { useState } from "react";
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
-
-import "./App.css";
-import Header from "./components/header/Header";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Main from "./pages/main/Main";
-import Menu from "./pages/menu/Menu";
-import axios from "axios";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
-import Drinks from "./pages/menu/beverages/Beverages";
-import Lunch from "./pages/menu/business-lunch/Business-lunch";
-import MenuBanner from "./pages/menu/Menu";
-import AddServicesBanner from "./pages//menu/additionalServices/AdditionalServices";
-import { PrivacyPolicy } from "./components/footer/privacyPolicy/PrivacyPolicy";
-import Delivery from "./components/delivery/Delivery";
-import { HeaderKalyan } from "./components/omar-xayam/kalyan/HeaderKalyan";
-import Basket from "./pages/Basket/Basket";
-import { Vozvrat } from "./components/footer/vozvrat/Vozvrat";
-import { PayRull } from './components/footer/vozvrat/PayRull'
-import YandexMetrika from "./components/yandexMetrika/yandexMetrika";
+import './App.css';
 import { Helmet } from "react-helmet";
-import OplataInfo from "./components/footer/vozvrat/OplataInfo";
-import SubMenu from "./components/sub-menu/Sub-menu";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Header from './component/Header/header';
+import Footer from './component/Footer/footer';
+import HomePage from './pages';
+// import AdminPage from './pages/admin';
+import CabinetPage from './pages/cabinet';
+import LoginPage from './pages/login';
+import RegisterPage from './pages/register';
+import BasketPage from './pages/basket';
+import { useState, useCallback, useRef } from 'react';
+import MenuPage from './pages/Menu';
+import TelegramWebAppInit from './component/TelegramWebAppInit/TelegramWebAppInit';
+import PayPage from './pages/pay';
+import OplataInfoPage from './pages/oplataInfo';
+import VozvratPage from './pages/vozvrat';
+import KonfidiPage from './pages/konfidi';
+import BiznesLanchPage from './pages/biznesLanch';
+import AdditionalServicesPage from './pages/additionalServices';
+import { AuthProvider } from './useContext/AuthContext';
+import { BasketProvider } from './useContext/basketContext';
+
+const routes = [
+  // { path: '/admin', element: <AdminPage /> },
+  { path: '/cabinet', element: <CabinetPage /> },
+  { path: '/login', element: <LoginPage /> },
+  { path: '/register', element: <RegisterPage /> },
+  { path: '/basket', element: <BasketPage /> },
+  { path: '/menu', element: <MenuPage /> },
+  { path: '/pay', element: <PayPage /> },
+  { path: '/payInfo', element: <OplataInfoPage /> },
+  { path: '/vozvrat', element: <VozvratPage /> },
+  { path: '/lanch', element: <BiznesLanchPage /> },
+  { path: '/services', element: <AdditionalServicesPage /> },
+  { path: '/policy', element: <KonfidiPage /> }
+];
+
 function App() {
-  const [add, setAdd] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const tableRef = useRef(null);
+  const hallRef = useRef(null);
+  const taxiRef = useRef(null);
+  const deliveryRef = useRef(null);
+  const contactsRef = useRef(null)
 
-  const [basketItems, setBasketItems] = useState([]);
+  const modalOpen = useCallback(() => {
+    document.body.classList.add('no-scroll');
+    setIsModalOpen(true);
+  }, []);
 
-  function setBasketItemsFunction(perremenay) {
-    setBasketItems(perremenay);
-  }
-  const token = sessionStorage.getItem("auth_token");
-  async function addToCart(id, token) {
-    try {
-      const res = await axios.post(
-        `https://dali-khinkali.ru/api/goods/${id}/shopping_cart/`,
-        null,
-        {
-          headers: {
-            authorization: `Token ${token}`,
-          },
-        }
-      );
-    } catch (err) {
-      console.log(err);
-    }
-
-    setAdd(true);
-  }
-
-  const theme = createTheme({
-    palette: {
-      info: {
-        main: "#C59D5F",
-      },
-      black: {
-        main: "#000",
-      },
-      white: {
-        main: "#fff",
-      },
-    },
-    typography: {
-      subtitle1: {
-        fontSize: "2rem",
-      },
-    },
-  });
-
-  const pages = [
-    { component: <HeaderKalyan />, url: "/kalyan" },
-    { component: <Vozvrat />, url: "/vozvrat" },
-    { component: <PayRull />, url: "/payRull" },
-    { component: <OplataInfo />, url: "/payInfo" },
-    {
-      component: (
-        <Delivery
-          basketItems={basketItems}
-          setBasketItems={setBasketItemsFunction}
-        />
-      ),
-      url: "/menu",
-    },
-    {
-      component: (
-        <Main
-          basketItems={basketItems}
-          setBasketItems={setBasketItemsFunction}
-        />
-      ),
-      url: "/home",
-    },
-    {
-      component: (
-        <Menu
-          basketItems={basketItems}
-          setBasketItems={setBasketItemsFunction}
-        />
-      ),
-      url: "/menu/",
-    },
-    {
-      component: (
-        <MenuBanner
-          basketItems={basketItems}
-          setBasketItems={setBasketItemsFunction}
-        />
-      ),
-      url: "/main-menu",
-    },
-    {
-      component: (
-        <Lunch
-          basketItems={basketItems}
-          setBasketItems={setBasketItemsFunction}
-        />
-      ),
-      url: "/business-lunch",
-    },
-    {
-      component: (
-        <Drinks
-          basketItems={basketItems}
-          setBasketItems={setBasketItemsFunction}
-        />
-      ),
-      url: "/drinks",
-    },
-    {
-      component: (
-        <AddServicesBanner
-          basketItems={basketItems}
-          setBasketItems={setBasketItemsFunction}
-        />
-      ),
-      url: "/additionalServices",
-    },
-    {
-      component:
-        <PrivacyPolicy />,
-      url: "/privacyPolicy"
-    },
-    {
-      component: (
-        <SubMenu
-          basketItems={basketItems}
-          setBasketItems={setBasketItemsFunction}
-        />
-      ),
-      url: "/subMenu",
-    },
-
-  ];
-  const ScrollToTop = () => {
-    const { pathname } = useLocation();
-
-    useEffect(() => {
-      window.scrollTo(0, 0);
-    }, [pathname]);
-
-    return null;
-  };
+  const modalClosed = useCallback(() => {
+    document.body.classList.remove('no-scroll');
+    setIsModalOpen(false);
+  }, []);
 
   return (
-    <ThemeProvider theme={theme}>
-      <div className="App">
-        <Helmet>
-          <title>Дали-Хинкали кафе грузинской кухни с летней верандой</title>
-          <meta name="description" content="БВ Дали-Хинкали бесплатная доставка по Орехово-Зуевскому району" />
-          <meta name="yandex-verification" content="c2e397d2d61662dc" />
-        </Helmet>
-        <YandexMetrika />
-        <Router>
+    <AuthProvider>
+      <BasketProvider>
+        <TelegramWebAppInit>
           <Helmet>
             <title>Дали-Хинкали кафе грузинской кухни с летней верандой</title>
-            <meta name="description" content="В Дали-Хинкали бесплатная доставка по Орехово-Зуевскому району" />
+            <meta name="description" content="БВ Дали-Хинкали бесплатная доставка по Орехово-Зуевскому району" />
             <meta name="yandex-verification" content="c2e397d2d61662dc" />
           </Helmet>
-          <ScrollToTop />
-          <Header
-            basketItems={basketItems}
-            setBasketItems={setBasketItemsFunction}
-          />
-          <Routes>
-            <Route path="/" description="В Дали-Хинкали бесплатная доставка по Орехово-Зуевскому району" element={
-              <Main
-                basketItems={basketItems}
-                setBasketItems={setBasketItemsFunction} />} />
-            <Route
-              path="/Basket" description="В Дали-Хинкали бесплатная доставка по Орехово-Зуевскому району"
-              element={
-                <Basket
-                  basketItems={basketItems}
-                  setBasketItems={setBasketItemsFunction}
-                />
-              }
+
+          <Router>
+            <Header
+              modalOpen={modalOpen}
+              modalClosed={modalClosed}
+              isModalOpen={isModalOpen}
+              tableRef={tableRef}
+              hallRef={hallRef}
+              taxiRef={taxiRef}
+              deliveryRef={deliveryRef}
+              contactsRef={contactsRef}
             />
 
-            {pages.map((page) => (
-              <Route key={page.url} path={page.url} element={page.component} />
-            ))}
-          </Routes>
-        </Router>
-      </div>
-    </ThemeProvider>
+            <Routes>
+              <Route
+                path="/"
+                element={<HomePage
+                  tableRef={tableRef}
+                  hallRef={hallRef}
+                  taxiRef={taxiRef}
+                  deliveryRef={deliveryRef}
+                  contactsRef={contactsRef}
+                />}
+                description="В Дали-Хинкали бесплатная доставка по Орехово-Зуевскому району"
+              />
+              {routes.map((route, index) => (
+                <Route key={index} path={route.path} element={route.element} />
+              ))}
+            </Routes>
+
+            <Footer contactsRef={contactsRef} />
+          </Router>
+        </TelegramWebAppInit>
+      </BasketProvider>
+    </AuthProvider>
   );
 }
 

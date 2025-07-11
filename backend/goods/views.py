@@ -8,13 +8,24 @@ from rest_framework.response import Response
 from rest_framework.validators import ValidationError
 
 from .filters import GoodsFilter
-from .models import (Favorite, Goods, Order, OrderItem, Reservation,
-                     ShoppingCart)
+from .models import (
+    Favorite,
+    Goods,
+    Order,
+    OrderItem,
+    Reservation,
+    ShoppingCart
+)
 from .pagination import CustomPagination
 from .permissions import IsAdminOrReadOnly
-from .serializers import (FavoriteSerializer, GoodsSerializer, OrderSerializer,
-                          ReservationSerializer, ShoppingCartSerializer,
-                          ShortGoodsSerializer)
+from .serializers import (
+    FavoriteSerializer,
+    GoodsSerializer,
+    OrderSerializer,
+    ReservationSerializer,
+    ShoppingCartSerializer,
+    ShortGoodsSerializer
+)
 
 
 class GoodsViewSet(viewsets.ModelViewSet):
@@ -120,8 +131,13 @@ class GoodsViewSet(viewsets.ModelViewSet):
         for item in shopping_cart:
             total_price += item.price
             order_items_to_create.append(
-                OrderItem(order=None, goods=item.goods, count=item.count,
-                          price=item.price))
+                OrderItem(
+                    order=None,
+                    goods=item.goods,
+                    count=item.count,
+                    price=item.price
+                )
+            )
 
         total_price += delivery_cost
 

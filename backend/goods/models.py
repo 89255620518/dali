@@ -222,7 +222,9 @@ class Reservation(models.Model):
     user = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
-        verbose_name='Бронирующий'
+        verbose_name='Бронирующий',
+        null=True,
+        blank=True
     )
     room_type = models.CharField(
         max_length=50,
@@ -235,8 +237,9 @@ class Reservation(models.Model):
         verbose_name='Дата и время бронирования'
     )
     num_people = models.IntegerField(verbose_name='Количество человек')
-    name = models.CharField(max_length=255, verbose_name='Имя * бронирующего')
-    phone = models.CharField(max_length=15, verbose_name='Телефон')
+    name = models.CharField(max_length=255, verbose_name='Имя бронирующего')
+    email = models.EmailField(verbose_name='Email бронирующего')
+    phone = models.CharField(max_length=20, verbose_name='Телефон')
     comment = models.TextField(
         verbose_name='Комментарий',
         blank=True,
@@ -245,7 +248,7 @@ class Reservation(models.Model):
     status = models.CharField(
         max_length=20,
         choices=STATUS_CHOICES,
-        default='available',
+        default='booked',
         verbose_name='Статус'
     )
 
@@ -255,56 +258,79 @@ class Reservation(models.Model):
         ordering = ['-pk']
 
     def __str__(self):
-        return (f"Резерв стола пользователем: {self.user.email} "
-                f"для {self.num_people} человек на {self.date_time}")
+        return (f"Бронирование стола №{self.table_number} "
+                f"на {self.date_time} ({self.num_people} чел.)")
 
     def format_datetime(self):
-        original_format = "%a %b %d %Y %H:%M"
-        new_format = "%d %B %Y %H:%M"
-
-        # Преобразуем строку в объект datetime
-        dt = datetime.strptime(self.date_time, original_format)
-
-        # Преобразуем объект datetime обратно в строку в новом формате
-        return dt.strftime(new_format)
+        try:
+            # Формат даты из фронтенда: "YYYY-MM-DD HH:mm:ss"
+            dt = datetime.strptime(self.date_time, "%Y-%m-%d %H:%M:%S")
+            return dt.strftime("%d.%m.%Y в %H:%M")
+        except ValueError:
+            return self.date_time
 
     def send_confirmation_email(self):
+        if not self.email:
+            print("Email не указан, пропускаем отправку")
+            return
+
         formatted_date = self.format_datetime()
-        admin_message = (f"📋 БРОНИРОВАНИЕ СТОЛА ОТ {self.name}\n\n"
-                         f"📞 НОМЕР ТЕЛЕФОНА: {self.phone}\n"
-                         f"📧 ПОЧТА: {self.user.email}\n"
-                         f"🏰 ТИП ПОМЕЩЕНИЯ: {self.room_type}\n"
-                         f"🔢 НОМЕР СТОЛА: {self.table_number}\n"
-                         f"👥 КОЛИЧЕСТВО ГОСТЕЙ: {self.num_people}\n"
-                         f"📅 ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {formatted_date}\n"
-                         f"💬 КОММЕНТАРИЙ: {self.comment}")
-
-        user_message = (f"👋 Здравствуйте, {self.name}!\n\n"
-                        f"✅ Ваш стол успешно забронирован!\n"
-                        f"📅 ДАТА И ВРЕМЯ БРОНИРОВАНИЯ: {formatted_date}\n\n"
-                        f"🏰 ТИП ПОМЕЩЕНИЯ: {self.room_type}\n"
-                        f"🔢 НОМЕР СТОЛА: {self.table_number}\n"
-                        f"👥 КОЛИЧЕСТВО ГОСТЕЙ: {self.num_people}\n"
-                        f"💬 КОММЕНТАРИЙ: {self.comment}\n"
-                        f"🌟 Спасибо за выбор нашего заведения!")
-
-        send_mail(
-            f"БРОНИРОВАНИЕ СТОЛА ОТ {self.name}",
-            admin_message,
-            settings.DEFAULT_FROM_EMAIL,
-            [settings.DEFAULT_FROM_EMAIL],
-            fail_silently=False,
+        room_type_display = dict(self.ROOM_TYPES).get(
+            self.room_type, self.room_type
         )
-        send_mail(
-            "Подтверждение бронирования стола",
-            user_message,
-            settings.DEFAULT_FROM_EMAIL,
-            [self.user.email],
-            fail_silently=False,
+
+        # Сообщение для администратора
+        admin_subject = f"Новое бронирование стола от {self.name}"
+        admin_message = (
+            f"Детали бронирования:\n\n"
+            f"👤 Имя: {self.name}\n"
+            f"📞 Телефон: {self.phone}\n"
+            f"📧 Email: {self.email}\n"
+            f"🏰 Тип помещения: {room_type_display}\n"
+            f"🔢 Номер стола: {self.table_number}\n"
+            f"👥 Количество гостей: {self.num_people}\n"
+            f"📅 Дата и время: {formatted_date}\n"
+            f"💬 Комментарий: {self.comment or 'нет'}"
         )
+
+        # Сообщение для пользователя
+        user_subject = "Подтверждение бронирования стола"
+        user_message = (
+            f"Уважаемый(ая) {self.name},\n\n"
+            f"Ваше бронирование успешно оформлено!\n\n"
+            f"Детали бронирования:\n"
+            f"🏰 Тип помещения: {room_type_display}\n"
+            f"🔢 Номер стола: {self.table_number}\n"
+            f"👥 Количество гостей: {self.num_people}\n"
+            f"📅 Дата и время: {formatted_date}\n\n"
+            f"💬 Ваш комментарий: {self.comment or 'нет'}\n\n"
+            f"Спасибо за выбор нашего заведения!\n"
+            f"При возникновении вопросов свяжитесь с нами по телефону."
+        )
+
+        try:
+            # Отправка администратору
+            send_mail(
+                admin_subject,
+                admin_message,
+                settings.DEFAULT_FROM_EMAIL,
+                [settings.DEFAULT_FROM_EMAIL],
+                fail_silently=False,
+            )
+
+            # Отправка пользователю
+            send_mail(
+                user_subject,
+                user_message,
+                settings.DEFAULT_FROM_EMAIL,
+                [self.email],
+                fail_silently=False,
+            )
+        except Exception as e:
+            print(f"Ошибка при отправке email: {str(e)}")
 
 
 @receiver(post_save, sender=Reservation)
 def reservation_created(sender, instance, created, **kwargs):
-    if created:
+    if created and instance.status == 'booked':
         instance.send_confirmation_email()
