@@ -1,6 +1,18 @@
 version: '3.8'
 
 services:
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: dali
+      POSTGRES_USER: dali_user
+      POSTGRES_PASSWORD: 20031956
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: always
+
   frontend:
     image: y4r1k/dali-khinkali-frontend:latest
     ports:
@@ -17,10 +29,17 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - static_value:/app/backend_static/  # ✅ Верно для статики
-      - media_value:/app/backend_media/    # 🛑 ИСПРАВЬТЕ ЭТО! (было /app/)
+      - static_value:/app/backend_static/
+      - media_value:/app/backend_media/
     environment:
-      - MEDIA_ROOT=/app/backend_media/     # Явное указание пути для Django
+      - MEDIA_ROOT=/app/backend_media/
+      - DATABASE_HOST=postgres
+      - DATABASE_NAME=dali
+      - DATABASE_USER=dali_user
+      - DATABASE_PASSWORD=20031956
+      - DATABASE_PORT=5432
+    depends_on:
+      - postgres
 
   nginx:
     image: nginx:1.21.3-alpine
@@ -33,13 +52,14 @@ services:
       - ./nginx/dali-khinkali.key:/etc/nginx/dali-khinkali.key
       - frontend_build:/usr/share/nginx/html/
       - static_value:/var/html/backend_static/
-      - media_value:/var/html/backend_media/  # 🛑 ИСПРАВЬТЕ ЭТО! (было /backend_media/backend_media)
+      - media_value:/var/html/backend_media/
     restart: always
     depends_on:
       - backend
       - frontend
 
 volumes:
+  postgres_data:
   frontend_build:
   static_value:
   media_value:
