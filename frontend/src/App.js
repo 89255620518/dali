@@ -20,6 +20,7 @@ import BiznesLanchPage from './pages/biznesLanch';
 import AdditionalServicesPage from './pages/additionalServices';
 import { AuthProvider } from './useContext/AuthContext';
 import { BasketProvider } from './useContext/basketContext';
+import YandexMetrika from './component/yandexMetrika/yandexMetrika';
 
 const routes = [
   // { path: '/admin', element: <AdminPage /> },
@@ -63,6 +64,7 @@ function App() {
             <meta name="description" content="БВ Дали-Хинкали бесплатная доставка по Орехово-Зуевскому району" />
             <meta name="yandex-verification" content="c2e397d2d61662dc" />
           </Helmet>
+          <YandexMetrika />
 
           <Router>
             <Header
