@@ -1,0 +1,14 @@
+# Virtual environment
+venv~/
+
+# System files
+.DS_Store
+
+# Media files (included in image)
+# backend_media/
+
+# Static files (can be collected separately)
+backend_static/
+
+# Git
+.gitignore 
