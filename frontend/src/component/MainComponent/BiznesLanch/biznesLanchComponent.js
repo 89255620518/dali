@@ -22,7 +22,7 @@ const BiznesLanchComponent = () => {
             setLoading(true);
             const response = await api.goods.getAll();
             // Фильтруем только товары с категорией "Новинки"
-            const novelties = response?.results?.filter(item => item.type === 'Бизнес-Ланч') || [];
+            const novelties = response?.results?.filter(item => item.type === 'Бизнес ланч') || [];
             setMenuItems(novelties);
             setError(null);
         } catch (err) {

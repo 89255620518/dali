@@ -17,6 +17,8 @@ const ReserveTable = ({ tableRef }) => {
     const [formData, setFormData] = useState({
         room_type: '',
         table_number: '',
+        date: '',
+        time: '',
         date_time: '',
         num_people: '',
         name: '',
@@ -45,7 +47,6 @@ const ReserveTable = ({ tableRef }) => {
         email: false
     });
 
-    // Обработчик выбора стола
     const handleTableSelect = useCallback((tableNumber) => {
         setFormData(prev => ({
             ...prev,
@@ -57,7 +58,6 @@ const ReserveTable = ({ tableRef }) => {
         }));
     }, []);
 
-    // Форматирование и валидация телефона
     const handlePhoneChange = useCallback((value) => {
         let cleaned = value.replace(/[^\d+]/g, '');
         if (!cleaned.startsWith('+7')) {
@@ -85,7 +85,6 @@ const ReserveTable = ({ tableRef }) => {
         return '';
     }, []);
 
-    // Валидация полей
     const validateField = (name, value) => {
         switch (name) {
             case 'room_type':
@@ -93,10 +92,10 @@ const ReserveTable = ({ tableRef }) => {
             case 'table_number':
                 return value ? '' : 'Пожалуйста, выберите стол';
             case 'date_time':
-                if (!value) return 'Пожалуйста, выберите дату и время';
-                const [datePart, timePart] = value.split(' ');
-                const [year, month, day] = datePart.split('-').map(Number);
-                const [hours, minutes] = timePart.split(':').map(Number);
+                if (!formData.date || !formData.time) return 'Пожалуйста, выберите дату и время';
+                
+                const [year, month, day] = formData.date.split('-').map(Number);
+                const [hours, minutes] = formData.time.split(':').map(Number);
                 const selectedDate = new Date(year, month - 1, day, hours, minutes);
 
                 if (selectedDate < new Date()) {
@@ -123,7 +122,6 @@ const ReserveTable = ({ tableRef }) => {
         }
     };
 
-    // Автоматическая валидация при изменении данных
     useEffect(() => {
         const newErrors = {};
         Object.keys(formData).forEach(key => {
@@ -132,10 +130,8 @@ const ReserveTable = ({ tableRef }) => {
             }
         });
         setErrors(newErrors);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [formData]);
 
-    // Обработчик изменений в форме
     const handleChange = (e) => {
         const { name, value } = e.target;
 
@@ -147,13 +143,15 @@ const ReserveTable = ({ tableRef }) => {
             }));
         }
         else if (name === 'date' || name === 'time') {
-            // Объединяем дату и время для отправки на бэкенд
-            const newFormData = { ...formData };
-            if (name === 'date') newFormData.date = value;
-            if (name === 'time') newFormData.time = value;
+            const newFormData = {
+                ...formData,
+                [name]: value
+            };
 
             if (newFormData.date && newFormData.time) {
                 newFormData.date_time = `${newFormData.date} ${newFormData.time}:00`;
+            } else {
+                newFormData.date_time = '';
             }
 
             setFormData(newFormData);
@@ -165,7 +163,6 @@ const ReserveTable = ({ tableRef }) => {
             }));
         }
 
-        // Открываем модальное окно для выбора стола при выборе зала
         if (name === 'room_type') {
             setFormData(prev => ({ ...prev, table_number: '' }));
             if (value === 'hall') {
@@ -194,11 +191,12 @@ const ReserveTable = ({ tableRef }) => {
         }));
     };
 
-    // Сброс формы
     const resetForm = useCallback(() => {
         setFormData({
             room_type: '',
             table_number: '',
+            date: '',
+            time: '',
             date_time: '',
             num_people: '',
             name: '',
@@ -217,28 +215,24 @@ const ReserveTable = ({ tableRef }) => {
         });
     }, []);
 
-    // Отправка формы
     const handleSubmit = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
 
-        //Проверка авторизации
         if (!token) {
             setAuthMessage('Для бронирования стола необходимо авторизоваться');
             setIsSubmitting(false);
             return;
         } else {
-            setAuthMessage(''); // Сбрасываем сообщение если пользователь авторизован
+            setAuthMessage('');
         }
 
-        // Проверка всех полей
         const newTouched = {};
         Object.keys(touched).forEach(key => {
             newTouched[key] = true;
         });
         setTouched(newTouched);
 
-        // Проверка ошибок
         const hasErrors = Object.values(errors).some(error => error !== '');
         if (hasErrors) {
             setIsSubmitting(false);
@@ -278,15 +272,10 @@ const ReserveTable = ({ tableRef }) => {
         }
     };
 
-    // Получение класса для поля ввода в зависимости от валидности
     const getFieldClass = (fieldName) => {
         if (!touched[fieldName]) return styles.input;
         return errors[fieldName] ? styles.inputError : styles.inputValid;
     };
-
-    // Разделение даты и времени для отображения в форме
-    const dateValue = formData.date_time ? formData.date_time.split(' ')[0] : '';
-    const timeValue = formData.date_time ? formData.date_time.split(' ')[1]?.substring(0, 5) : '';
 
     return (
         <div className={styles.containerReserveTable} ref={tableRef}>
@@ -313,7 +302,6 @@ const ReserveTable = ({ tableRef }) => {
                         )}
                     </div>
 
-                    {/* Поле для отображения выбранного стола */}
                     {formData.room_type && (
                         <div className={styles.formGroup}>
                             <label htmlFor="table_number" className={styles.label}>Выбранный стол: *</label>
@@ -349,7 +337,7 @@ const ReserveTable = ({ tableRef }) => {
                                 type="date"
                                 id="date"
                                 name="date"
-                                value={dateValue}
+                                value={formData.date}
                                 onChange={handleChange}
                                 onBlur={handleBlur}
                                 className={getFieldClass('date_time')}
@@ -362,7 +350,7 @@ const ReserveTable = ({ tableRef }) => {
                                 type="time"
                                 id="time"
                                 name="time"
-                                value={timeValue}
+                                value={formData.time}
                                 onChange={handleChange}
                                 onBlur={handleBlur}
                                 className={getFieldClass('date_time')}
@@ -487,7 +475,6 @@ const ReserveTable = ({ tableRef }) => {
                 </form>
             </div>
 
-            {/* Модальные окна для выбора столов */}
             {isModalOpen && currentModal === 'zal' && (
                 <Zal closeModal={closeModal} handler={handleTableSelect} />
             )}

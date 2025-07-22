@@ -240,19 +240,6 @@ const MenuComponent = () => {
                     </button>
                 )}
             </div>
-
-            {filteredItems.length > cardsPerView && (
-                <div className={styles.pagination}>
-                    {Array.from({ length: Math.ceil(filteredItems.length / cardsPerView) }).map((_, index) => (
-                        <button
-                            key={index}
-                            className={`${styles.paginationDot} ${index === Math.floor(currentIndex / cardsPerView) ? styles.active : ''}`}
-                            onClick={() => setCurrentIndex(index * cardsPerView)}
-                            aria-label={`Перейти к слайду ${index + 1}`}
-                        />
-                    ))}
-                </div>
-            )}
         </div>
     );
 };

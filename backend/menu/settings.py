@@ -74,22 +74,32 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'menu.wsgi.application'
 
-if DEBUG:
+# Настройки базы данных
+# Проверяем переменные окружения для Docker
+DATABASE_HOST = os.environ.get('DB_HOST', os.environ.get('DATABASE_HOST', 'localhost'))
+DATABASE_NAME = os.environ.get('DB_NAME', os.environ.get('DATABASE_NAME', 'dali'))
+DATABASE_USER = os.environ.get('DB_USER', os.environ.get('DATABASE_USER', 'dali_user'))
+DATABASE_PASSWORD = os.environ.get('DB_PASSWORD', os.environ.get('DATABASE_PASSWORD', '20031956'))
+DATABASE_PORT = os.environ.get('DB_PORT', os.environ.get('DATABASE_PORT', '5432'))
+
+# Если есть переменные окружения для Docker - используем PostgreSQL
+if DATABASE_HOST != 'localhost':
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': DATABASE_NAME,
+            'USER': DATABASE_USER,
+            'PASSWORD': DATABASE_PASSWORD,
+            'HOST': DATABASE_HOST,
+            'PORT': DATABASE_PORT
+        }
+    }
+else:
+    # Для локальной разработки используем SQLite
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
             'NAME': BASE_DIR / 'db.sqlite3',
-        }
-    }
-else:
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': 'dali',
-            'USER': 'dali_user',
-            'PASSWORD': '20031956',
-            'HOST': '194.58.107.151',
-            'PORT': '5432'
         }
     }
 

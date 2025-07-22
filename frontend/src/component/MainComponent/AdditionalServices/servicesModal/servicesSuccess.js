@@ -7,7 +7,7 @@ const ServicesModal = () => {
         <div className={styles.successModal}>
             <div className={styles.successContent}>
                 <FaCheckCircle className={styles.successIcon} />
-                <h2 className={styles.successTitle}>БРОНИРОВАНИЕ ПРОШЛО УСПЕШНО</h2>
+                <h2 className={styles.successTitle}>ПРЕДЗАКАЗ ПРОШЛО УСПЕШНО</h2>
                 <p className={styles.successText}>Администратор свяжется с вами для подтверждения</p>
             </div>
         </div>

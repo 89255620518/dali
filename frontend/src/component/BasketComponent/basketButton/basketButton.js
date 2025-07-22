@@ -12,11 +12,12 @@ const BasketButton = ({ elem, currentCount: propCurrentCount, className }) => {
         addItem,
         removeItem,
         updateItem,
-        isKhinkali,
-        minKhinkaliCount = 5
     } = useBasket();
 
-    // Защита от undefined
+    const isKhinkali = [82, 174, 81, 83].includes(elem.id) ||
+        (elem.title && elem.title.startsWith("Хинкали"));
+    const minKhinkaliCount = 5;
+
     if (!elem || !elem.id) {
         console.error('Invalid elem prop in BasketButton:', elem);
         return null;
@@ -43,7 +44,13 @@ const BasketButton = ({ elem, currentCount: propCurrentCount, className }) => {
     const handleRemoveFromCart = async () => {
         try {
             if (elem?.id) {
-                await removeItem(elem.id);
+                // Для хинкали удаляем только если количество <= 5
+                if (isKhinkali && currentCount > minKhinkaliCount) {
+                    await updateItem(elem.id, minKhinkaliCount);
+                    showMinAlert();
+                } else {
+                    await removeItem(elem.id);
+                }
             }
         } catch (err) {
             console.error('Error removing item:', err);
@@ -54,13 +61,10 @@ const BasketButton = ({ elem, currentCount: propCurrentCount, className }) => {
         try {
             if (!elem?.id) return;
 
-            if (isKhinkali) {
-                if (currentCount === 0) {
-                    await addItem(elem.id, 5);
-                    showAddAlert();
-                } else {
-                    await updateItem(elem.id, currentCount + 1);
-                }
+            // Для хинкали первый клик добавляет 5 штук
+            if (isKhinkali && currentCount === 0) {
+                await addItem(elem.id, minKhinkaliCount);
+                showAddAlert();
             } else {
                 await addItem(elem.id, 1);
             }
@@ -76,17 +80,20 @@ const BasketButton = ({ elem, currentCount: propCurrentCount, className }) => {
         try {
             if (!elem?.id) return;
 
-            if (isKhinkali && currentCount <= minKhinkaliCount) {
-                showMinAlert();
+            const newQuantity = currentCount - 1;
+
+            // Для хинкали нельзя уменьшить ниже 5
+            if (isKhinkali && newQuantity < minKhinkaliCount) {
                 await handleRemoveFromCart();
+                showMinAlert()
                 return;
             }
 
-            const newQuantity = currentCount - 1;
             if (newQuantity < 1) {
                 await handleRemoveFromCart();
                 return;
             }
+
             await updateItem(elem.id, newQuantity);
         } catch (err) {
             console.error('Error decreasing item:', err);
@@ -98,7 +105,7 @@ const BasketButton = ({ elem, currentCount: propCurrentCount, className }) => {
             if (!elem?.id) return;
 
             if (isKhinkali && currentCount < minKhinkaliCount) {
-                await updateItem(elem.id, 5);
+                await updateItem(elem.id, minKhinkaliCount);
                 showAddAlert();
             } else {
                 await updateItem(elem.id, currentCount + 1);
@@ -146,13 +153,12 @@ const BasketButton = ({ elem, currentCount: propCurrentCount, className }) => {
                 )}
             </form>
 
-            {/* Alert components remain the same */}
             {showMiniAlert && (
                 <div className={styless.alertOverlay}>
                     <div className={styless.alertBox}>
                         <div className={styless.alertContent}>
                             <span className={styless.alertIcon}>⚠️</span>
-                            <p>Минимальное количество хинкали - {minKhinkaliCount} шт. Товар удален из корзины.</p>
+                            <p>Минимальное количество хинкали - {minKhinkaliCount} шт. Установлено минимальное количество.</p>
                         </div>
                     </div>
                 </div>
@@ -162,8 +168,8 @@ const BasketButton = ({ elem, currentCount: propCurrentCount, className }) => {
                 <div className={styless.alertOverlay}>
                     <div className={styless.alertBox}>
                         <div className={styless.alertContent}>
-                            <span className={styless.alertIcon}>⚠️</span>
-                            <p>Минимальное количество хинкали - {minKhinkaliCount} шт. Товар добавлен в корзину.</p>
+                            <span className={styless.alertIcon}>✅</span>
+                            <p>Добавлено минимальное количество хинкали - {minKhinkaliCount} шт.</p>
                         </div>
                     </div>
                 </div>

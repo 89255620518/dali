@@ -89,20 +89,26 @@ export const BasketProvider = ({ children }) => {
     const khinkaliIds = useMemo(() => [82, 174, 81, 83], []);
     const minKhinkaliCount = 5;
 
+    // Функция проверки, является ли товар хинкали (по ID или названию)
     const isKhinkali = useCallback(
-        (itemId, itemTitle) => khinkaliIds.includes(itemId) || (itemTitle?.startsWith("Хинкали")),
+        (itemId, itemTitle) =>
+            khinkaliIds.includes(itemId) || (itemTitle?.toLowerCase()?.includes("хинкали")),
         [khinkaliIds]
     );
 
     const addItem = useCallback(async (itemId, count = 1, itemTitle = "") => {
         if (!token) throw new Error("Требуется авторизация");
-        const finalCount = isKhinkali(itemId, itemTitle) ? Math.max(count, minKhinkaliCount) : count;
+
+        // Для хинкали устанавливаем минимальное количество
+        const finalCount = isKhinkali(itemId, itemTitle)
+            ? Math.max(count, minKhinkaliCount)
+            : count;
 
         try {
             await api.goods.addToCart(itemId, token, finalCount);
-            await loadBasket();
+            await loadBasket(); // Обновляем состояние корзины
         } catch (err) {
-            throw new Error(err.response?.data?.error || "Ошибка добавления");
+            throw new Error(err.response?.data?.error || "Ошибка при добавлении в корзину");
         }
     }, [token, loadBasket, isKhinkali]);
 
