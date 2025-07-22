@@ -191,3 +191,34 @@
         }
     }
 }
+
+.emptyContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 70px 40px 30px;
+}
+
+.emptyTitle {
+  text-align: center;
+  font-size: 2rem;
+  color: #333;
+}
+
+.emptyMessage {
+  text-align: center;
+}
+
+.emptyButton {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 1rem;
+}

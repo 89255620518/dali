@@ -17,7 +17,9 @@ if DEBUG:
 else:
     ALLOWED_HOSTS = [
         'dali-khinkali.ru',
-        '194.58.107.151',
+        '83.136.235.237',
+        '127.0.0.1',
+        'localhost',
     ]
 
 INSTALLED_APPS = [

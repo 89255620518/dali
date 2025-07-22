@@ -1,4 +1,4 @@
-class HttpClient {
+export class HttpClient {
   constructor(baseURL) {
     this.baseURL = baseURL;
     this.interceptors = {
@@ -22,6 +22,16 @@ class HttpClient {
         data = await response.json();
       } catch (e) {
         data = {};
+      }
+
+      // Обработка 401 ошибки и невалидного токена
+      if (response.status === 401) {
+        if (data.detail === "Недопустимый токен.") {
+          localStorage.removeItem('token');
+          window.location.href = '/login?session_expired=true';
+          return Promise.reject('Invalid token');
+        }
+        return Promise.reject('Unauthorized');
       }
 
       if (!response.ok) {

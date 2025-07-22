@@ -219,7 +219,7 @@ const BiznesLanchComponent = () => {
 
 const EmptyMenu = () => (
     <div className={styles.emptyContainer}>
-        <h2 className={styles.emptyTitle}>Новинок пока нет</h2>
+        <h2 className={styles.emptyTitle}>Меню пока пустое</h2>
         <p className={styles.emptyMessage}>Скоро появятся новые товары. Следите за обновлениями!</p>
         <button
             className={styles.emptyButton}
