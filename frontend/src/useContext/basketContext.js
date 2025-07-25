@@ -160,7 +160,7 @@ export const BasketProvider = ({ children }) => {
                 description: orderData.description || 'Заказ из корзины',
                 goods_id: items.map(item => item.id),
                 count_goods: items.map(item => item.quantity),
-                price_goods: items.map(item => item.price * item.quantity),
+                price_goods: items.map(item => item.price),
                 final_price: currentTotalPrice
             }, token);
 
