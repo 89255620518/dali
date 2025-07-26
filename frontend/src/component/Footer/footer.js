@@ -15,6 +15,7 @@ import dostavkaPom from "../../image/dostavkaPom.png";
 import reiting from "../../image/img11.png";
 import poyu from "../../image/img9.png";
 import shashlandia from "../../image/img1.png";
+import telegram from "../../image/telegram.svg";
 
 const Footer = ({ contactsRef }) => {
     const projects = [
@@ -67,6 +68,10 @@ const Footer = ({ contactsRef }) => {
                                     </a>
                                     <a href="https://rutube.ru/channel/60860525/" target="_blank" rel="noreferrer" className={styles.socialIcon}>
                                         <img src={rutube} alt="Rutube" />
+                                    </a>
+
+                                    <a className={styles.socialIcon} href="https://t.me/dali_hinkali/" target="_blank" rel="noreferrer">
+                                        <img src={telegram} alt="svg" />
                                     </a>
                                 </div>
                             </div>
