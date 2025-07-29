@@ -17,7 +17,7 @@ if DEBUG:
 else:
     ALLOWED_HOSTS = [
         'dali-khinkali.ru',
-        '83.136.235.237',
+        '82.146.48.177',
         '127.0.0.1',
         'localhost',
     ]
